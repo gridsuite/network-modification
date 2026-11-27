@@ -59,7 +59,7 @@ class GroovyScriptTest extends AbstractNetworkModificationTest {
         groovyScriptInfos.setScript("network.getGenerator('there is no generator').targetP=12\n");
         // apply groovy script with unknown generator
         exception = assertThrows(Exception.class, () -> groovyScriptInfos.toModification().apply(getNetwork()));
-        assertEquals("Cannot set property 'targetP' on null object",
+        assertEquals("Cannot invoke \"Object.getClass()\" because \"obj\" is null",
                 exception.getMessage());
     }
 }
