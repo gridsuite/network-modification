@@ -7,12 +7,15 @@
 
 package org.gridsuite.modification.modifications;
 
+import com.powsybl.commons.PowsyblException;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.commons.report.TypedValue;
 import com.powsybl.iidm.network.BusbarSection;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.iidm.network.extensions.*;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidity;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidityAdder;
 import lombok.*;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.ModificationType;
@@ -44,6 +47,8 @@ import static org.gridsuite.modification.utils.ModificationUtils.insertReportNod
 public class VoltageLevelModification extends AbstractEquipmentModification {
 
     public static final String ERROR_MESSAGE = "Voltage level '%s' : ";
+    private static final String INVALIDITY = "Voltage level invalidity";
+    private static final String INVALIDITY_TYPE = "Voltage level invalidity type";
 
     private AttributeModification<Double> nominalV;
     private AttributeModification<Double> lowVoltageLimit;
@@ -51,6 +56,8 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
     private AttributeModification<Double> ipMin;
     private AttributeModification<Double> ipMax;
     private List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements;
+    private AttributeModification<Boolean> invalidityOn;
+    private AttributeModification<VoltageLevelInvalidity.InvalidityType> invalidityType;
 
     @Builder
     public VoltageLevelModification(String equipmentId, List<FreePropertyInfos> properties,
@@ -58,7 +65,9 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
                                     AttributeModification<Double> lowVoltageLimit,
                                     AttributeModification<Double> highVoltageLimit, AttributeModification<Double> ipMin,
                                     AttributeModification<Double> ipMax,
-                                    List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements) {
+                                    List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements,
+                                    AttributeModification<Boolean> invalidityOn,
+                                    AttributeModification<VoltageLevelInvalidity.InvalidityType> invalidityType) {
         super(equipmentId, properties, equipmentName);
         this.nominalV = nominalV;
         this.lowVoltageLimit = lowVoltageLimit;
@@ -66,6 +75,8 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
         this.ipMin = ipMin;
         this.ipMax = ipMax;
         this.busbarSectionVMeasurements = busbarSectionVMeasurements;
+        this.invalidityOn = invalidityOn;
+        this.invalidityType = invalidityType;
     }
 
     @Override
@@ -102,6 +113,18 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
         if (highVoltageLimit != null) {
             checkIsNotNegativeValue(errorMessage, highVoltageLimit.getValue(), MODIFY_VOLTAGE_LEVEL_ERROR, "High voltage limit");
         }
+        checkInvalidity(network, errorMessage);
+    }
+
+    private void checkInvalidity(Network network, String errorMessage) {
+        if (isInvalidityOn() && !isInvalidityTypeSet()) {
+            throw new NetworkModificationException(MODIFY_VOLTAGE_LEVEL_ERROR, errorMessage + "Invalidity type is required when invalidity is on");
+        }
+        if (isOnlyInvalidityTypeModified()
+                && ModificationUtils.getInstance().getVoltageLevel(network, equipmentId).getExtension(VoltageLevelInvalidity.class) == null) {
+            throw new NetworkModificationException(MODIFY_VOLTAGE_LEVEL_ERROR,
+                    errorMessage + "Invalidity does not exist : it must be activated to modify its type");
+        }
     }
 
     private void checkIccValuesAgainstEquipmentInNetwork(Network network, boolean ipMinSet, boolean ipMaxSet) {
@@ -137,23 +160,35 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
 
         modifyVoltageLevelShortCircuit(ipMin, ipMax, subReportNode, voltageLevel);
         PropertiesUtils.applyProperties(voltageLevel, subReportNode, properties, "network.modification.VlProperties");
-        // busbar section voltage measurements
-        if (!CollectionUtils.isEmpty(busbarSectionVMeasurements)) {
-            ReportNode bbsReportNode = subReportNode.newReportNode()
-                    .withMessageTemplate("network.modification.stateEstimationData")
-                    .add();
-            busbarSectionVMeasurements.forEach(vMeas -> {
-                BusbarSection bbs = network.getBusbarSection(vMeas.getBusbarSectionId());
-                if (bbs != null) {
-                    List<ReportNode> measurementReports = new ArrayList<>();
-                    applyBusbarSectionVoltageMeasurement(bbs, vMeas, measurementReports);
-                    if (!measurementReports.isEmpty()) {
-                        ModificationUtils.getInstance().reportModifications(bbsReportNode, measurementReports,
-                                "network.modification.voltageLevel.busbarSection.measurements", Map.of("id", bbs.getId()));
-                    }
-                }
-            });
+        modifyStateEstimationData(network, voltageLevel, subReportNode);
+    }
+
+    private void modifyStateEstimationData(Network network, VoltageLevel voltageLevel, ReportNode subReportNode) {
+        if (CollectionUtils.isEmpty(busbarSectionVMeasurements) && !isInvalidityModified()) {
+            return;
         }
+        ReportNode stateEstimationReportNode = subReportNode.newReportNode()
+                .withMessageTemplate("network.modification.stateEstimationData")
+                .add();
+        modifyBusbarSectionVMeasurements(network, stateEstimationReportNode);
+        modifyInvalidity(voltageLevel, stateEstimationReportNode);
+    }
+
+    private void modifyBusbarSectionVMeasurements(Network network, ReportNode stateEstimationReportNode) {
+        if (CollectionUtils.isEmpty(busbarSectionVMeasurements)) {
+            return;
+        }
+        busbarSectionVMeasurements.forEach(vMeas -> {
+            BusbarSection bbs = network.getBusbarSection(vMeas.getBusbarSectionId());
+            if (bbs != null) {
+                List<ReportNode> measurementReports = new ArrayList<>();
+                applyBusbarSectionVoltageMeasurement(bbs, vMeas, measurementReports);
+                if (!measurementReports.isEmpty()) {
+                    ModificationUtils.getInstance().reportModifications(stateEstimationReportNode, measurementReports,
+                            "network.modification.voltageLevel.busbarSection.measurements", Map.of("id", bbs.getId()));
+                }
+            }
+        });
     }
 
     private void applyBusbarSectionVoltageMeasurement(BusbarSection bbs, BusbarSectionVMeasurementInfos vMeasInfo, List<ReportNode> reports) {
@@ -167,6 +202,66 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
             measurements = (Measurements<?>) bbs.newExtension(MeasurementsAdder.class).add();
         }
         upsertMeasurement(measurements, Measurement.Type.VOLTAGE, vValue, vValidity, reports);
+    }
+
+    private boolean isInvalidityOn() {
+        return invalidityOn != null && Boolean.TRUE.equals(invalidityOn.getValue());
+    }
+
+    private boolean isInvalidityRemoved() {
+        return invalidityOn != null && Boolean.FALSE.equals(invalidityOn.getValue());
+    }
+
+    private boolean isInvalidityTypeSet() {
+        return invalidityType != null && invalidityType.getValue() != null;
+    }
+
+    private boolean isOnlyInvalidityTypeModified() {
+        return isInvalidityTypeSet() && !isInvalidityOn() && !isInvalidityRemoved();
+    }
+
+    private boolean isInvalidityModified() {
+        return isInvalidityOn() || isInvalidityRemoved() || isInvalidityTypeSet();
+    }
+
+    private void modifyInvalidity(VoltageLevel voltageLevel, ReportNode stateEstimationReportNode) {
+        VoltageLevelInvalidity invalidity = voltageLevel.getExtension(VoltageLevelInvalidity.class);
+        if (isInvalidityRemoved()) {
+            removeInvalidity(voltageLevel, invalidity, stateEstimationReportNode);
+        } else if (isInvalidityTypeSet() && (isInvalidityOn() || invalidity != null)) {
+            addOrUpdateInvalidity(voltageLevel, invalidity, stateEstimationReportNode);
+        }
+    }
+
+    private void addOrUpdateInvalidity(VoltageLevel voltageLevel, VoltageLevelInvalidity invalidity, ReportNode stateEstimationReportNode) {
+        VoltageLevelInvalidity.InvalidityType oldInvalidityType = invalidity != null ? invalidity.getInvalidityType() : null;
+        VoltageLevelInvalidity.InvalidityType newInvalidityType = invalidityType.getValue();
+        try {
+            voltageLevel.newExtension(VoltageLevelInvalidityAdder.class)
+                    .withInvalidityType(newInvalidityType)
+                    .add();
+            if (isInvalidityOn()) {
+                insertReportNode(stateEstimationReportNode,
+                        ModificationUtils.getInstance().buildModificationReport(invalidity != null, true, INVALIDITY));
+            }
+            insertReportNode(stateEstimationReportNode,
+                    ModificationUtils.getInstance().buildModificationReport(oldInvalidityType, newInvalidityType, INVALIDITY_TYPE));
+        } catch (PowsyblException e) {
+            stateEstimationReportNode.newReportNode()
+                    .withMessageTemplate("network.modification.voltageLevel.invalidityExtensionAddError")
+                    .withUntypedValue("id", equipmentId)
+                    .withUntypedValue("message", e.getMessage())
+                    .withSeverity(TypedValue.ERROR_SEVERITY)
+                    .add();
+        }
+    }
+
+    private void removeInvalidity(VoltageLevel voltageLevel, VoltageLevelInvalidity invalidity, ReportNode stateEstimationReportNode) {
+        if (invalidity != null) {
+            voltageLevel.removeExtension(VoltageLevelInvalidity.class);
+        }
+        insertReportNode(stateEstimationReportNode,
+                ModificationUtils.getInstance().buildModificationReport(invalidity != null, false, INVALIDITY));
     }
 
     @Override

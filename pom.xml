@@ -48,6 +48,8 @@
         <checkstyle.version>13.8.0</checkstyle.version>
         <powsybl-ws-dependencies.version>2.34.0</powsybl-ws-dependencies.version>
         <gridsuite-filter.version>2.0.0</gridsuite-filter.version>
+        <!-- FIXME: to be removed at next gridsuite-dependencies upgrade  -->
+        <gridsuite-powsybl-extras.version>0.1.0</gridsuite-powsybl-extras.version>
         <swagger-annotations.version>2.2.36</swagger-annotations.version>
         <sonar.organization>gridsuite</sonar.organization>
         <sonar.projectKey>org.gridsuite:network-modification</sonar.projectKey>
@@ -96,6 +98,12 @@
                <artifactId>gridsuite-filter</artifactId>
                <version>${gridsuite-filter.version}</version>
             </dependency>
+            <!-- FIXME: to be removed at next gridsuite-dependencies upgrade  -->
+            <dependency>
+                <groupId>org.gridsuite</groupId>
+                <artifactId>gridsuite-powsybl-extras</artifactId>
+                <version>${gridsuite-powsybl-extras.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -105,6 +113,11 @@
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations-jakarta</artifactId>
             <version>${swagger-annotations.version}</version>
+        </dependency>
+        <!-- FIXME: to be removed at next gridsuite-dependencies upgrade  -->
+        <dependency>
+            <groupId>org.gridsuite</groupId>
+            <artifactId>gridsuite-powsybl-extras</artifactId>
         </dependency>
         <dependency>
             <groupId>org.gridsuite</groupId>
