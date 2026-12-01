@@ -49,12 +49,12 @@ import static org.gridsuite.modification.utils.ModificationUtils.isRegulatingTer
 @NoArgsConstructor(access = AccessLevel.PRIVATE)
 public class StaticVarCompensatorModification extends AbstractInjectionModification {
 
-    public static final java.lang.String STANDBY = "Standby";
-    public static final java.lang.String FIXED_PART_OF_SUSCEPTANCE = "Fixed part of susceptance";
-    public static final java.lang.String LOW_VOLTAGE_SET_POINT = "Low voltage set point";
-    public static final java.lang.String HIGH_VOLTAGE_SET_POINT = "High voltage set point";
-    public static final java.lang.String LOW_VOLTAGE_THRESHOLD = "Low voltage threshold";
-    public static final java.lang.String HIGH_VOLTAGE_THRESHOLD = "High voltage threshold";
+    public static final java.lang.String STANDBY_FIELD = "Standby";
+    public static final java.lang.String FIXED_PART_OF_SUSCEPTANCE_FIELD = "Fixed part of susceptance";
+    public static final java.lang.String LOW_VOLTAGE_SET_POINT_FIELD = "Low voltage set point";
+    public static final java.lang.String HIGH_VOLTAGE_SET_POINT_FIELD = "High voltage set point";
+    public static final java.lang.String LOW_VOLTAGE_THRESHOLD_FIELD = "Low voltage threshold";
+    public static final java.lang.String HIGH_VOLTAGE_THRESHOLD_FIELD = "High voltage threshold";
     private AttributeModification<Double> maxSusceptance;
     private AttributeModification<Double> minSusceptance;
     private AttributeModification<Double> maxQAtNominalV;
@@ -228,7 +228,7 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
         Double finalHighVoltageThreshold = getFinalValue(highVoltageThreshold, previousHighVoltageThreshold);
         boolean finalStandby = getFinalStandby(standbyAutomaton);
 
-        checkIsSet(finalB0, errorMessage, "fixed part of susceptance");
+        checkIsSet(finalB0, errorMessage, FIXED_PART_OF_SUSCEPTANCE_FIELD);
         checkIsSet(finalLowVoltageSetpoint, errorMessage, "low voltage set point");
         checkIsSet(finalHighVoltageSetpoint, errorMessage, "high voltage set point");
         checkIsSet(finalLowVoltageThreshold, errorMessage, "low voltage threshold");
@@ -412,16 +412,16 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
                 .withLowVoltageThreshold(lowVoltageThreshold.getValue())
                 .withHighVoltageThreshold(highVoltageThreshold.getValue())
                 .add();
-        reports.add(ModificationUtils.getInstance().buildModificationReport(null, newStandby, STANDBY));
+        reports.add(ModificationUtils.getInstance().buildModificationReport(null, newStandby, STANDBY_FIELD));
         if (b0 != null) {
-            reports.add(ModificationUtils.getInstance().buildModificationReport(null, newB0, FIXED_PART_OF_SUSCEPTANCE));
+            reports.add(ModificationUtils.getInstance().buildModificationReport(null, newB0, FIXED_PART_OF_SUSCEPTANCE_FIELD));
         } else {
             reports.add(ModificationUtils.getInstance().buildModificationReport(null, q0.getValue(), "Fixed part of Q at nominal voltage"));
         }
-        reports.add(ModificationUtils.getInstance().buildModificationReport(null, lowVoltageSetpoint.getValue(), LOW_VOLTAGE_SET_POINT));
-        reports.add(ModificationUtils.getInstance().buildModificationReport(null, highVoltageSetpoint.getValue(), HIGH_VOLTAGE_SET_POINT));
-        reports.add(ModificationUtils.getInstance().buildModificationReport(null, lowVoltageThreshold.getValue(), LOW_VOLTAGE_THRESHOLD));
-        reports.add(ModificationUtils.getInstance().buildModificationReport(null, highVoltageThreshold.getValue(), HIGH_VOLTAGE_THRESHOLD));
+        reports.add(ModificationUtils.getInstance().buildModificationReport(null, lowVoltageSetpoint.getValue(), LOW_VOLTAGE_SET_POINT_FIELD));
+        reports.add(ModificationUtils.getInstance().buildModificationReport(null, highVoltageSetpoint.getValue(), HIGH_VOLTAGE_SET_POINT_FIELD));
+        reports.add(ModificationUtils.getInstance().buildModificationReport(null, lowVoltageThreshold.getValue(), LOW_VOLTAGE_THRESHOLD_FIELD));
+        reports.add(ModificationUtils.getInstance().buildModificationReport(null, highVoltageThreshold.getValue(), HIGH_VOLTAGE_THRESHOLD_FIELD));
     }
 
     private void modifyExistingStandbyAutomaton(StandbyAutomaton standbyAutomaton, double oldNominalV, double nominalV, List<ReportNode> reports) {
@@ -435,23 +435,23 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
             standbyAutomaton.setStandby(false);
         }
         reports.add(ModificationUtils.getInstance().applyElementaryModificationsAndReturnReport(standbyAutomaton::setLowVoltageSetpoint,
-                standbyAutomaton::getLowVoltageSetpoint, lowVoltageSetpoint, "Low voltage set point"));
+                standbyAutomaton::getLowVoltageSetpoint, lowVoltageSetpoint, LOW_VOLTAGE_SET_POINT_FIELD));
         reports.add(ModificationUtils.getInstance().applyElementaryModificationsAndReturnReport(standbyAutomaton::setHighVoltageSetpoint,
-                standbyAutomaton::getHighVoltageSetpoint, highVoltageSetpoint, "High voltage set point"));
+                standbyAutomaton::getHighVoltageSetpoint, highVoltageSetpoint, HIGH_VOLTAGE_SET_POINT_FIELD));
         reports.add(ModificationUtils.getInstance().applyElementaryModificationsAndReturnReport(standbyAutomaton::setLowVoltageThreshold,
-                standbyAutomaton::getLowVoltageThreshold, lowVoltageThreshold, "Low voltage threshold"));
+                standbyAutomaton::getLowVoltageThreshold, lowVoltageThreshold, LOW_VOLTAGE_THRESHOLD_FIELD));
         reports.add(ModificationUtils.getInstance().applyElementaryModificationsAndReturnReport(standbyAutomaton::setHighVoltageThreshold,
-                standbyAutomaton::getHighVoltageThreshold, highVoltageThreshold, "High voltage threshold"));
+                standbyAutomaton::getHighVoltageThreshold, highVoltageThreshold, HIGH_VOLTAGE_THRESHOLD_FIELD));
         if (standbyAutomaton.isStandby() != newStandby) {
             standbyAutomaton.setStandby(newStandby);
         }
         if (standby != null) {
-            reports.add(ModificationUtils.getInstance().buildModificationReport(oldStandby, newStandby, "Standby"));
+            reports.add(ModificationUtils.getInstance().buildModificationReport(oldStandby, newStandby, STANDBY_FIELD));
         }
 
         if (b0 != null) {
             reports.add(ModificationUtils.getInstance().applyElementaryModificationsAndReturnReport(standbyAutomaton::setB0,
-                    standbyAutomaton::getB0, b0, "Fixed part of susceptance"));
+                    standbyAutomaton::getB0, b0, FIXED_PART_OF_SUSCEPTANCE_FIELD));
         } else if (hasValue(q0)) {
             double oldQ0 = toQAtNominalV(standbyAutomaton.getB0(), oldNominalV);
             standbyAutomaton.setB0(toSusceptance(q0.getValue(), nominalV));
@@ -470,22 +470,22 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
     private void checkStandbyAutomatonCreationFields(String errorMessage) {
         List<String> missingFields = new ArrayList<>();
         if (!hasValue(standby)) {
-            missingFields.add("Standby");
+            missingFields.add(STANDBY_FIELD);
         }
         if (!hasValue(b0) && !hasValue(q0)) {
-            missingFields.add("Fixed part of susceptance");
+            missingFields.add(FIXED_PART_OF_SUSCEPTANCE_FIELD);
         }
         if (!hasValue(lowVoltageSetpoint)) {
-            missingFields.add("Low voltage set point");
+            missingFields.add(LOW_VOLTAGE_SET_POINT_FIELD);
         }
         if (!hasValue(highVoltageSetpoint)) {
-            missingFields.add("High voltage set point");
+            missingFields.add(HIGH_VOLTAGE_SET_POINT_FIELD);
         }
         if (!hasValue(lowVoltageThreshold)) {
-            missingFields.add("Low voltage threshold");
+            missingFields.add(LOW_VOLTAGE_THRESHOLD_FIELD);
         }
         if (!hasValue(highVoltageThreshold)) {
-            missingFields.add("High voltage threshold");
+            missingFields.add(HIGH_VOLTAGE_THRESHOLD_FIELD);
         }
         if (!missingFields.isEmpty()) {
             throw new NetworkModificationException(MODIFY_STATIC_VAR_COMPENSATOR_ERROR, errorMessage
