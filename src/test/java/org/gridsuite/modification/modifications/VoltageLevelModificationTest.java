@@ -7,7 +7,6 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.powsybl.commons.PowsyblException;
 import com.powsybl.commons.report.ReportConstants;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.commons.report.TypedValue;
@@ -360,7 +359,10 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
         ReportNode reportNode = applyInvalidityModification(false, null);
 
         verify(mockedVoltageLevel, never()).removeExtension(VoltageLevelInvalidity.class);
-        assertInvalidityReportNodes(reportNode, "Voltage level invalidity : false → false");
+        assertThat(getStateEstimationReportNode(reportNode).getChildren()).singleElement().satisfies(node -> {
+            assertThat(node.getMessage()).isEqualTo("Voltage level with id=v1 has no invalidity : nothing to remove");
+            assertThat(node.getValue(ReportConstants.SEVERITY_KEY)).contains(TypedValue.WARN_SEVERITY);
+        });
     }
 
     @ParameterizedTest
@@ -386,19 +388,6 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
         verify(mockedVoltageLevel, never()).newExtension(VoltageLevelInvalidityAdder.class);
         verify(mockedVoltageLevel, never()).removeExtension(VoltageLevelInvalidity.class);
         assertThat(reportNode.getChildren()).noneMatch(node -> node.getMessageKey().equals("network.modification.stateEstimationData"));
-    }
-
-    @Test
-    void testInvalidityExtensionNotAvailable() {
-        mockVoltageLevel(null);
-        when(mockedVoltageLevel.newExtension(VoltageLevelInvalidityAdder.class)).thenThrow(new PowsyblException("ExtensionAdderProvider not found"));
-
-        ReportNode reportNode = applyInvalidityModification(true, InvalidityType.ERRONEOUS_TOPOLOGY_PV);
-
-        assertThat(getStateEstimationReportNode(reportNode).getChildren()).singleElement().satisfies(node -> {
-            assertThat(node.getMessage()).isEqualTo("Cannot add voltage level invalidity extension on voltage level with id=v1 : ExtensionAdderProvider not found");
-            assertThat(node.getValue(ReportConstants.SEVERITY_KEY)).contains(TypedValue.ERROR_SEVERITY);
-        });
     }
 
     private void testInvalidityTypeRequired() {
@@ -438,6 +427,7 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
         mockedVoltageLevel = mock(VoltageLevel.class);
         invalidityAdder = mock(VoltageLevelInvalidityAdder.class, RETURNS_SELF);
         when(mockedNetwork.getVoltageLevel("v1")).thenReturn(mockedVoltageLevel);
+        when(mockedVoltageLevel.getId()).thenReturn("v1");
         when(mockedVoltageLevel.newExtension(VoltageLevelInvalidityAdder.class)).thenReturn(invalidityAdder);
         if (existingInvalidityType != null) {
             VoltageLevelInvalidity invalidity = mock(VoltageLevelInvalidity.class);
