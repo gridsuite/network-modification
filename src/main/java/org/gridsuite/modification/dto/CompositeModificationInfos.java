@@ -15,10 +15,12 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.CompositeModification;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * @author Ghazwa Rehili <ghazwa.rehili at rte-france.com>
@@ -61,5 +63,14 @@ public class CompositeModificationInfos extends ModificationInfos implements Sub
         Map<String, String> mapMessageValues = new HashMap<>();
         mapMessageValues.put("name", getName());
         return mapMessageValues;
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        // a stashed modification is out of the composite content
+        return Stream.ofNullable(modificationsInfos)
+            .flatMap(List::stream)
+            .filter(modification -> !Boolean.TRUE.equals(modification.getStashed()))
+            .flatMap(ModificationInfos::getTargetsStream);
     }
 }

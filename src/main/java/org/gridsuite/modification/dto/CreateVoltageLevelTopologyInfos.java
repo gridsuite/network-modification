@@ -8,6 +8,7 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.SwitchKind;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
@@ -17,10 +18,12 @@ import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.CreateVoltageLevelTopology;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Stream;
 
 /**
  * @author Etienne Lesot <etienne.lesot at rte-france.com>
@@ -64,5 +67,10 @@ public class CreateVoltageLevelTopologyInfos extends ModificationInfos {
                 .switchKinds(getSwitchKinds())
                 .sectionCount(getSectionCount())
                 .build();
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return ModificationTarget.equipments(IdentifiableType.VOLTAGE_LEVEL, voltageLevelId);
     }
 }

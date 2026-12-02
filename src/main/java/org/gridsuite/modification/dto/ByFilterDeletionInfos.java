@@ -20,10 +20,12 @@ import org.gridsuite.modification.context.FilterUtils;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.ByFilterDeletion;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 
 /**
@@ -70,5 +72,10 @@ public class ByFilterDeletionInfos extends ModificationInfos {
     @Override
     public Stream<FilterInfos> getFiltersStream() {
         return Stream.ofNullable(filters).flatMap(List::stream);
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return ModificationTarget.filters(filters, equipmentType, Set.of());
     }
 }

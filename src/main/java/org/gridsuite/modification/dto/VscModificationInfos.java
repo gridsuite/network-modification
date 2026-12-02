@@ -9,6 +9,9 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.VscModification;
 import org.gridsuite.modification.modifications.data.VscConverterStationModification;
+import org.gridsuite.modification.search.ModificationTarget;
+
+import java.util.stream.Stream;
 
 /**
  * @author jamal kheyyad <jamal.kheyyad at rte-france.com>
@@ -111,5 +114,11 @@ public class VscModificationInfos extends BasicEquipmentModificationInfos {
                 .withMessageTemplate("network.modification.vsc.modification")
                 .withUntypedValue("vscId", getEquipmentId())
                 .add();
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return Stream.of(super.getTargetsStream(), ModificationTarget.of(converterStation1), ModificationTarget.of(converterStation2))
+            .flatMap(targets -> targets);
     }
 }

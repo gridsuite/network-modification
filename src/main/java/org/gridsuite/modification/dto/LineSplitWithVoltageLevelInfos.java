@@ -8,15 +8,18 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.iidm.network.IdentifiableType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.LineSplitWithVoltageLevel;
 import org.gridsuite.modification.modifications.VoltageLevelCreation;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * @author Laurent GARNIER <laurent.garnier at rte-france.com>
@@ -83,5 +86,11 @@ public class LineSplitWithVoltageLevelInfos extends ModificationInfos {
     @Override
     public Map<String, String> getMapMessageValues() {
         return Map.of("lineToSplitId", getLineToSplitId());
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return Stream.concat(ModificationTarget.equipments(IdentifiableType.LINE, lineToSplitId, newLine1Id, newLine2Id),
+            ModificationTarget.of(mayNewVoltageLevelInfos));
     }
 }

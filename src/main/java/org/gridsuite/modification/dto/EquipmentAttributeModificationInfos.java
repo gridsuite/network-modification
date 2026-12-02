@@ -15,6 +15,7 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.error.NetworkModificationException;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.EquipmentAttributeModification;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
@@ -92,5 +93,15 @@ public class EquipmentAttributeModificationInfos extends EquipmentModificationIn
             throw new NetworkModificationException(EQUIPMENT_ATTRIBUTE_VALUE_ERROR,
                 String.format("Incorrect value '%s' : for switch status, the attribute values are only 'true or false'", equipmentAttributeValue));
         }
+    }
+
+    @Override
+    protected IdentifiableType getTargetedEquipmentType() {
+        return equipmentType;
+    }
+
+    @Override
+    protected Set<String> getModifiedAttributes() {
+        return equipmentAttributeName == null ? Set.of() : Set.of(equipmentAttributeName);
     }
 }

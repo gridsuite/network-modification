@@ -18,11 +18,13 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.SubstationCreation;
 import org.gridsuite.modification.modifications.VoltageLevelCreation;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 /**
  * @author Laurent GARNIER <laurent.garnier at rte-france.com>
@@ -106,5 +108,10 @@ public class VoltageLevelCreationInfos extends EquipmentCreationInfos {
                 .withMessageTemplate("network.modification.voltageLevel.creation")
                 .withUntypedValue("voltageLevelId", getEquipmentId())
                 .add();
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return Stream.concat(super.getTargetsStream(), ModificationTarget.of(substationCreation));
     }
 }
