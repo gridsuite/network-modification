@@ -674,6 +674,8 @@ public final class ModificationInfosFactory {
                 .ipMax(20.0)
                 .busbarCount(1)
                 .sectionCount(1)
+                .switchKinds(List.of())
+                .couplingDevices(List.of())
                 .properties(List.of(FreePropertyInfos.builder()
                         .added(true)
                         .name("voltageLevelProp")
@@ -736,7 +738,9 @@ public final class ModificationInfosFactory {
         limitsGroup.setApplicability(OperationalLimitsGroupInfos.Applicability.SIDE1);
         CurrentLimitsInfos currentLimitsInfos = new CurrentLimitsInfos();
         currentLimitsInfos.setPermanentLimit(1.0);
+        currentLimitsInfos.setTemporaryLimits(List.of());
         limitsGroup.setCurrentLimits(currentLimitsInfos);
+        limitsGroup.setLimitsProperties(List.of());
         operationalLimitsList.add(limitsGroup);
         return LineCreationInfos.builder()
                 .stashed(false)
@@ -807,12 +811,12 @@ public final class ModificationInfosFactory {
                         .id("limitSet1")
                         .currentLimits(
                             CurrentLimitsInfos.builder().permanentLimit(5.).temporaryLimits(Collections.emptyList()).build()
-                        ).applicability(OperationalLimitsGroupInfos.Applicability.SIDE1).build(),
+                        ).applicability(OperationalLimitsGroupInfos.Applicability.SIDE1).limitsProperties(List.of()).build(),
                     OperationalLimitsGroupInfos.builder()
                         .id("limitSet2")
                         .currentLimits(
                             CurrentLimitsInfos.builder().permanentLimit(5.).temporaryLimits(Collections.emptyList()).build()
-                        ).applicability(OperationalLimitsGroupInfos.Applicability.SIDE2).build()
+                        ).applicability(OperationalLimitsGroupInfos.Applicability.SIDE2).limitsProperties(List.of()).build()
                 )
             )
             .selectedOperationalLimitsGroupId1(selectedLimitGroups1)
@@ -1800,7 +1804,7 @@ public final class ModificationInfosFactory {
                             .temporaryLimits(
                                     List.of(CurrentTemporaryLimitCreationInfos.builder().name("IT5").acceptableDuration(98647).value(45.).build())
                             ).build()
-                        ).applicability(Applicability.SIDE1).build(),
+                        ).applicability(Applicability.SIDE1).limitsProperties(List.of()).build(),
                         OperationalLimitsGroupInfos.builder()
                             .id("limitSet2")
                             .currentLimits(
@@ -1809,6 +1813,7 @@ public final class ModificationInfosFactory {
                                     .temporaryLimits(
                                         List.of(CurrentTemporaryLimitCreationInfos.builder().name("IT10").acceptableDuration(683647).value(791.).build())
                                     ).build()).applicability(Applicability.SIDE2)
+                            .limitsProperties(List.of())
                             .build()
                     )
                 )
@@ -2260,8 +2265,10 @@ public final class ModificationInfosFactory {
                                 .modificationType(OperationalLimitsGroupModificationType.ADD)
                                 .currentLimits(CurrentLimitsModificationInfos.builder()
                                         .permanentLimit(800.0)
+                                        .temporaryLimits(List.of())
                                         .build()
                                         )
+                                .limitsProperties(List.of())
                                 .build(),
                         OperationalLimitsGroupModificationInfos.builder()
                                 .id("ETE")
@@ -2269,8 +2276,10 @@ public final class ModificationInfosFactory {
                                 .modificationType(OperationalLimitsGroupModificationType.ADD)
                                 .currentLimits(CurrentLimitsModificationInfos.builder()
                                         .permanentLimit(800.0)
+                                        .temporaryLimits(List.of())
                                         .build()
                                         )
+                                .limitsProperties(List.of())
                                 .build()
                 ))
                 .selectedOperationalLimitsGroupId1(new AttributeModification<>("DEFAULT", OperationType.SET))
@@ -2604,13 +2613,13 @@ public final class ModificationInfosFactory {
                             .currentLimits(
                                     CurrentLimitsInfos.builder().permanentLimit(3.).temporaryLimits(List.of(CurrentTemporaryLimitCreationInfos.builder().name("IT5").acceptableDuration(
                                             2147483647).value(671.).build())).build()
-                            ).applicability(Applicability.SIDE1).build(),
+                            ).applicability(Applicability.SIDE1).limitsProperties(List.of()).build(),
                         OperationalLimitsGroupInfos.builder()
                                 .id("group2")
                             .currentLimits(
                                 CurrentLimitsInfos.builder().permanentLimit(2.).temporaryLimits(List.of(CurrentTemporaryLimitCreationInfos.builder().name("IT10").acceptableDuration(683647).value(
                                         791.).build())).build()
-                            ).applicability(Applicability.SIDE2).build()
+                            ).applicability(Applicability.SIDE2).limitsProperties(List.of()).build()
                     )
                 )
                 .connectionName1("cn201")
@@ -2720,7 +2729,6 @@ public final class ModificationInfosFactory {
                 .busOrBusbarSectionId("1B")
                 .connectionName("top")
                 .connectionDirection(ConnectablePosition.Direction.TOP)
-                .reactiveCapabilityCurvePoints(List.of())
                 .reactiveCapabilityCurve(false)
                 .build();
     }
