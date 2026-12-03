@@ -16,7 +16,7 @@ import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.ReactiveCapabilityCurvePointsInfos;
 import org.gridsuite.modification.dto.tabular.TabularCreationInfos;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.TabularModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
@@ -42,7 +42,7 @@ class TabularGeneratorCreationsTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildTabularGeneratorCreations();
+        return TabularModificationInfosFactory.buildTabularGeneratorCreations();
     }
 
     @Override

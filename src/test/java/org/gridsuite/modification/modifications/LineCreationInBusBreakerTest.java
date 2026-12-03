@@ -13,7 +13,7 @@ import com.powsybl.iidm.network.OperationalLimitsGroup;
 import com.powsybl.iidm.network.ValidationException;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -25,8 +25,8 @@ import java.util.UUID;
 
 import static org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability.SIDE1;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.BUS_NOT_FOUND;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**

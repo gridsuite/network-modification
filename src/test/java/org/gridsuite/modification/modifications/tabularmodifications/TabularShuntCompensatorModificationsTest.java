@@ -18,7 +18,7 @@ import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.dto.tabular.TabularModificationInfos;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
 import org.gridsuite.modification.modifications.tabular.TabularModification;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.BeforeEach;

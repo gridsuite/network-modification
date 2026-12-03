@@ -13,7 +13,7 @@ import com.powsybl.iidm.network.Network;
 import org.gridsuite.modification.ModificationType;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.*;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.ModificationCreation;
 import org.gridsuite.modification.utils.NetworkCreation;

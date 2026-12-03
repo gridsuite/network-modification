@@ -21,7 +21,7 @@ import org.gridsuite.modification.context.FilterLoader;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.FilterInfos;
 import org.gridsuite.modification.dto.NetworkReductionInfos;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.junit.jupiter.api.Test;
 
@@ -31,8 +31,8 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.FILTER_ID_1;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.FILTER_ID_2;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_1;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_2;
 import static org.gridsuite.modification.utils.TestUtils.assertLogMessage;
 import static org.gridsuite.modification.utils.TestUtils.assertLogMessageWithoutRank;
 import static org.gridsuite.modification.utils.TestUtils.createFilterLoader;

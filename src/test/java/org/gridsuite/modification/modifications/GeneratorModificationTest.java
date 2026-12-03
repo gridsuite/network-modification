@@ -16,7 +16,7 @@ import com.powsybl.iidm.network.extensions.Measurements;
 import com.powsybl.iidm.network.util.BusbarSectionFinderTraverser;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.CollectionUtils;
@@ -28,12 +28,12 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.IntStream;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_GENERATOR_ERROR;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.MEASUREMENT_P_VALID;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.MEASUREMENT_P_VALUE;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.MEASUREMENT_Q_VALID;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.MEASUREMENT_Q_VALUE;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**

@@ -12,15 +12,15 @@ import com.powsybl.iidm.network.ValidationException;
 import org.gridsuite.modification.dto.LineCreationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 
 import java.util.Map;
 import java.util.UUID;
 
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.*;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**

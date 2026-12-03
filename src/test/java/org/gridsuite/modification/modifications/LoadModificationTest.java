@@ -16,7 +16,7 @@ import com.powsybl.iidm.network.extensions.Measurements;
 import com.powsybl.iidm.network.extensions.MeasurementsAdder;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.dto.*;
-import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -28,12 +28,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_P_VALID;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_P_VALUE;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_Q_VALID;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_Q_VALUE;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
-import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.LOAD_MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.LOAD_MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.LOAD_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.LOAD_MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
