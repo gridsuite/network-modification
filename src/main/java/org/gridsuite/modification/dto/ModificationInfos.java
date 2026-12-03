@@ -18,6 +18,7 @@ import org.gridsuite.modification.dto.tabular.TabularCreationInfos;
 import org.gridsuite.modification.dto.tabular.TabularModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
 import org.gridsuite.modification.modifications.AbstractModification;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.time.Instant;
 import java.util.Map;
@@ -156,6 +157,14 @@ public class ModificationInfos {
     @JsonIgnore
     public Stream<FilterInfos> getFiltersStream() {
         return Stream.empty();
+    }
+
+    /**
+     * @return what the modification acts on, not evaluable unless its type overrides this method
+     */
+    @JsonIgnore
+    public Stream<ModificationTarget> getTargetsStream() {
+        return Stream.of(ModificationTarget.NOT_EVALUABLE);
     }
 
     public final ModificationType getType() {

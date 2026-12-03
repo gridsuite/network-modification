@@ -13,6 +13,8 @@ import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
+import java.util.Set;
+
 /**
  * @author Franck Lecuyer <franck.lecuyer at rte-france.com>
  */
@@ -25,4 +27,9 @@ import lombok.experimental.SuperBuilder;
 public class EquipmentCreationInfos extends EquipmentModificationInfos {
     @Schema(description = "Equipment name")
     private String equipmentName;
+
+    @Override
+    protected Set<String> getModifiedAttributes() {
+        return Set.of();
+    }
 }
