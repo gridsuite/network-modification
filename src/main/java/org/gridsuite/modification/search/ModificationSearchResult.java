@@ -16,11 +16,6 @@ import java.util.UUID;
 /**
  * A modification found by a search, with what makes it match.
  *
- * @param equipmentIds   the searched equipments the modification names, the reason of a {@link ModificationMatchType#DIRECT} match
- * @param criteriaBasedFilterIds the filters on criteria through which the modification may act on searched equipments
- * @param equipmentTypes the searched types the modification acts on, through those filters or on every equipment of the type
- * @param attributes     the searched attributes the modification changes, none when no attribute is searched or when
- *                       it creates or deletes the whole equipment, see {@link AttributeNames}
  * @author Mohamed Ben-Rejeb <mohamed.ben-rejeb at rte-france.com>
  */
 @Schema(description = "Modification search result")

@@ -17,10 +17,8 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.EquipmentAttributeModification;
 import org.gridsuite.modification.modifications.VoltageLevelTopologyModification;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 /**
  * @author REHILI Ghazwa <ghazwarhili at gmail.com>
@@ -54,10 +52,5 @@ public class VoltageLevelTopologyModificationInfos extends EquipmentModification
                 .withMessageTemplate("network.modification.VOLTAGE_LEVEL_TOPOLOGY_MODIFICATION")
                 .withUntypedValue("voltageLevelId", getEquipmentId())
                 .add();
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        return Stream.concat(super.getTargetsStream(), ModificationTarget.of(equipmentAttributeModificationList));
     }
 }

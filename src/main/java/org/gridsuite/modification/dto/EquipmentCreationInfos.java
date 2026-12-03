@@ -28,9 +28,6 @@ public class EquipmentCreationInfos extends EquipmentModificationInfos {
     @Schema(description = "Equipment name")
     private String equipmentName;
 
-    /**
-     * @return none: the whole equipment is created
-     */
     @Override
     protected Set<String> getModifiedAttributes() {
         return Set.of();

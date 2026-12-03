@@ -19,9 +19,6 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.LccModification;
 import org.gridsuite.modification.modifications.data.LccConverterStationModification;
-import org.gridsuite.modification.search.ModificationTarget;
-
-import java.util.stream.Stream;
 
 @SuperBuilder
 @NoArgsConstructor
@@ -96,11 +93,5 @@ public class LccModificationInfos extends BasicEquipmentModificationInfos {
             .withMessageTemplate("network.modification.lcc.modification")
             .withUntypedValue("lccId", getEquipmentId())
             .add();
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        return Stream.of(super.getTargetsStream(), ModificationTarget.of(converterStation1), ModificationTarget.of(converterStation2))
-            .flatMap(targets -> targets);
     }
 }

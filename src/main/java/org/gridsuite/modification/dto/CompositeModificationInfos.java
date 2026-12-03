@@ -67,7 +67,6 @@ public class CompositeModificationInfos extends ModificationInfos implements Sub
 
     @Override
     public Stream<ModificationTarget> getTargetsStream() {
-        // a stashed modification is out of the composite content
         return Stream.ofNullable(modificationsInfos)
             .flatMap(List::stream)
             .filter(modification -> !Boolean.TRUE.equals(modification.getStashed()))

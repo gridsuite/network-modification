@@ -94,9 +94,6 @@ public class OperatingStatusModificationInfos extends EquipmentModificationInfos
 
     }
 
-    /**
-     * @return the operating status (lockout, trip, energise, switch on): the connection of the equipment
-     */
     @Override
     protected Set<String> getModifiedAttributes() {
         return Set.of("operatingStatus");

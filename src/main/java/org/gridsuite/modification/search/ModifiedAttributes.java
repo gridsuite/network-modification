@@ -7,7 +7,6 @@
 package org.gridsuite.modification.search;
 
 import org.gridsuite.modification.dto.AttributeModification;
-import org.gridsuite.modification.dto.EquipmentModificationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 
 import java.lang.reflect.Field;
@@ -16,14 +15,7 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 /**
- * Reads the attributes an equipment modification changes from its fields, see {@link AttributeNames}:
- * <ul>
- *     <li>an {@link AttributeModification} holding an operation or a value is a changed attribute;</li>
- *     <li>a non empty collection (limits, properties, tap changer steps...) is a changed attribute;</li>
- *     <li>a nested object of the modification DTOs (a tap changer...) holds changed attributes, prefixed by its name;</li>
- *     <li>a nested modification (a converter station of a HVDC...) is a target of its own, left out;</li>
- *     <li>any other field is a flag of the modification itself (how to apply the limits...), left out.</li>
- * </ul>
+ * Reads by reflection the attributes an equipment modification changes, and the modifications it holds.
  *
  * @author Mohamed Ben-Rejeb <mohamed.ben-rejeb at rte-france.com>
  */
@@ -33,34 +25,28 @@ public final class ModifiedAttributes {
     private static final int MAX_DEPTH = 3;
     private static final Set<String> EXCLUDED_FIELDS = Set.of("equipmentId");
 
-    /**
-     * The fields to read of each class, its own and the inherited ones below {@link EquipmentModificationInfos}'s parent
-     */
     private static final Map<Class<?>, List<Field>> FIELDS = new ConcurrentHashMap<>();
 
     private ModifiedAttributes() {
     }
 
-    /**
-     * @return the attributes the modification changes, in the order of its fields
-     */
     public static Set<String> of(Object modification) {
         Set<String> attributes = new LinkedHashSet<>();
         collect(modification, "", 0, attributes);
         return attributes;
     }
 
-    /**
-     * @return the names of the non null fields of the given object, the excluded ones left out
-     */
-    public static Set<String> ofNonNullFields(Object object, Set<String> excludedFields) {
-        Set<String> attributes = new LinkedHashSet<>();
-        for (Field field : fieldsOf(object.getClass())) {
-            if (!excludedFields.contains(field.getName()) && read(field, object) != null) {
-                attributes.add(field.getName());
+    public static List<ModificationInfos> nestedModifications(Object modification) {
+        List<ModificationInfos> nested = new ArrayList<>();
+        for (Field field : fieldsOf(modification.getClass())) {
+            Object value = read(field, modification);
+            if (value instanceof ModificationInfos modificationInfos) {
+                nested.add(modificationInfos);
+            } else if (value instanceof Collection<?> collection) {
+                collection.stream().filter(ModificationInfos.class::isInstance).map(ModificationInfos.class::cast).forEach(nested::add);
             }
         }
-        return attributes;
+        return nested;
     }
 
     private static void collect(Object object, String prefix, int depth, Set<String> attributes) {

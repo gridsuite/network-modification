@@ -18,13 +18,11 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.ModificationReference;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Objects;
 import java.util.UUID;
-import java.util.stream.Stream;
 
 /**
  * @author Slimane Amar <slimane.amar at rte-france.com>
@@ -94,11 +92,5 @@ public class ModificationReferenceInfos extends ModificationInfos implements Sub
         Objects.requireNonNull(referencedId, "referencedId is required");
         Objects.requireNonNull(referenceType, "referenceType is required");
         Objects.requireNonNull(referencedInfos, "referencedInfos is required");
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        // without its content, what the referenced modification acts on cannot be told
-        return referencedInfos == null ? Stream.of(ModificationTarget.NOT_EVALUABLE) : referencedInfos.getTargetsStream();
     }
 }

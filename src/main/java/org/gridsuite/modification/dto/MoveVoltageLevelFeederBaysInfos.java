@@ -8,7 +8,6 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.powsybl.commons.report.ReportNode;
-import com.powsybl.iidm.network.IdentifiableType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -16,11 +15,9 @@ import lombok.Setter;
 import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.MoveVoltageLevelFeederBays;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.List;
 import java.util.Map;
-import java.util.stream.Stream;
 
 /**
  * @author Etienne Lesot <etienne.lesot at rte-france.com>
@@ -58,13 +55,5 @@ public class MoveVoltageLevelFeederBaysInfos extends ModificationInfos {
     @Override
     public Map<String, String> getMapMessageValues() {
         return Map.of("voltageLevelId", getVoltageLevelId());
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        return Stream.concat(ModificationTarget.equipments(IdentifiableType.VOLTAGE_LEVEL, voltageLevelId),
-            Stream.ofNullable(feederBays)
-                .flatMap(List::stream)
-                .flatMap(feederBay -> ModificationTarget.equipments(null, feederBay.getEquipmentId())));
     }
 }

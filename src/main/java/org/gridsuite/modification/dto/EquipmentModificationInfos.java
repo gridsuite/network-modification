@@ -46,12 +46,13 @@ public class EquipmentModificationInfos extends ModificationInfos {
 
     @Override
     public Stream<ModificationTarget> getTargetsStream() {
-        return Stream.of(ModificationTarget.equipment(getEquipmentId(), getTargetedEquipmentType(), getModifiedAttributes()));
+        if (getEquipmentId() == null) {
+            return Stream.of(ModificationTarget.NOT_EVALUABLE);
+        }
+        return Stream.concat(Stream.of(new ModificationTarget.Equipment(getEquipmentId(), getTargetedEquipmentType(), getModifiedAttributes())),
+            ModificationTarget.of(ModifiedAttributes.nestedModifications(this)));
     }
 
-    /**
-     * @return the type of the equipment the modification names, null when the modification type does not tell it
-     */
     @JsonIgnore
     protected IdentifiableType getTargetedEquipmentType() {
         return switch (getType()) {
@@ -71,9 +72,6 @@ public class EquipmentModificationInfos extends ModificationInfos {
         };
     }
 
-    /**
-     * @return the attributes the modification changes on its equipment, none for the whole equipment, see {@link ModifiedAttributes}
-     */
     @JsonIgnore
     protected Set<String> getModifiedAttributes() {
         return ModifiedAttributes.of(this);

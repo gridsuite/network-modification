@@ -9,7 +9,6 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.powsybl.commons.report.ReportNode;
-import com.powsybl.iidm.network.IdentifiableType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -20,10 +19,8 @@ import org.gridsuite.modification.context.FilterLoader;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.GenerationDispatch;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.*;
-import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
 
@@ -103,11 +100,5 @@ public class GenerationDispatchInfos extends ModificationInfos {
                                 .flatMap(List::stream)
                                 .flatMap(frequencyReserve -> Stream.ofNullable(frequencyReserve.getGeneratorsFilters()).flatMap(List::stream)))
                 .flatMap(Function.identity());
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        // the dispatch sets the active power of every generator, its filters and substations only tune it
-        return Stream.of(new ModificationTarget.EquipmentType(IdentifiableType.GENERATOR, Set.of("targetP")));
     }
 }

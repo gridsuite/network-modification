@@ -9,15 +9,12 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonTypeName;
-import com.powsybl.iidm.network.IdentifiableType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
 import org.apache.commons.collections4.CollectionUtils;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.List;
-import java.util.stream.Stream;
 
 @SuperBuilder
 @NoArgsConstructor
@@ -39,12 +36,5 @@ public class LccConverterStationModificationInfos extends InjectionModificationI
 
     public boolean hasModifications() {
         return getEquipmentName() != null || lossFactor != null || powerFactor != null || !CollectionUtils.isEmpty(shuntCompensatorsOnSide);
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        return Stream.concat(super.getTargetsStream(), Stream.ofNullable(shuntCompensatorsOnSide)
-            .flatMap(List::stream)
-            .flatMap(shuntCompensator -> ModificationTarget.equipments(IdentifiableType.SHUNT_COMPENSATOR, shuntCompensator.getId())));
     }
 }

@@ -7,23 +7,18 @@
  */
 package org.gridsuite.modification.dto;
 
-import com.powsybl.iidm.network.IdentifiableType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
-import org.gridsuite.modification.ModificationType;
-import org.gridsuite.modification.ReactiveVariationMode;
 import org.gridsuite.modification.VariationType;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.context.dto.FilterWithDistributionKeys;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 
@@ -81,24 +76,5 @@ public class ScalingInfos extends ModificationInfos {
         return Stream.ofNullable(variations)
                 .flatMap(List::stream)
                 .flatMap(variation -> Stream.ofNullable(variation.getFilters()).flatMap(List::stream));
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        boolean loadScaling = getType() == ModificationType.LOAD_SCALING;
-        IdentifiableType scaledType = loadScaling ? IdentifiableType.LOAD : IdentifiableType.GENERATOR;
-        return Stream.ofNullable(variations)
-            .flatMap(List::stream)
-            .flatMap(variation -> ModificationTarget.filters(variation.getFilters(), scaledType, scaledAttributes(loadScaling, variation)));
-    }
-
-    /**
-     * @return the active power set point, and the reactive one of the loads unless it is kept
-     */
-    private static Set<String> scaledAttributes(boolean loadScaling, ScalingVariationInfos variation) {
-        if (!loadScaling) {
-            return Set.of("targetP");
-        }
-        return variation.getReactiveVariationMode() == ReactiveVariationMode.CONSTANT_Q ? Set.of("p0") : Set.of("p0", "q0");
     }
 }

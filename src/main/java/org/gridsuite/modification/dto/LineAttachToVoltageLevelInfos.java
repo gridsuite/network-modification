@@ -8,7 +8,6 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.powsybl.commons.report.ReportNode;
-import com.powsybl.iidm.network.IdentifiableType;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.*;
 import lombok.experimental.SuperBuilder;
@@ -16,11 +15,9 @@ import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.LineAttachToVoltageLevel;
 import org.gridsuite.modification.modifications.LineCreation;
 import org.gridsuite.modification.modifications.VoltageLevelCreation;
-import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.Map;
 import java.util.Optional;
-import java.util.stream.Stream;
 
 /**
  * @author Nicolas NOIR <nicolas.noir at rte-france.com>
@@ -101,15 +98,5 @@ public class LineAttachToVoltageLevelInfos extends ModificationInfos {
     @Override
     public Map<String, String> getMapMessageValues() {
         return Map.of("lineToAttachToId", getLineToAttachToId());
-    }
-
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        return Stream.of(
-                ModificationTarget.equipments(IdentifiableType.LINE, lineToAttachToId, newLine1Id, newLine2Id),
-                ModificationTarget.equipments(IdentifiableType.VOLTAGE_LEVEL, attachmentPointId),
-                ModificationTarget.of(mayNewVoltageLevelInfos),
-                ModificationTarget.of(attachmentLine))
-            .flatMap(targets -> targets);
     }
 }

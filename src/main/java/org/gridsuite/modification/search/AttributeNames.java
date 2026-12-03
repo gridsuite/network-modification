@@ -11,15 +11,7 @@ import com.powsybl.iidm.network.IdentifiableType;
 import java.util.*;
 
 /**
- * The names of the attributes a modification changes.
- *
- * <p>An attribute is named after the field of the modification DTOs holding it: {@code targetP} for the active power
- * set point of a generator, {@code p0} for the one of a load, {@code ratioTapChanger.targetV} for a field of a nested
- * object. These names cover every attribute a modification can change.
- *
- * <p>These are the only names a search accepts. The modifications by filter name the field they edit after an enum
- * ({@code GeneratorField.ACTIVE_POWER_SET_POINT}...) whose meaning depends on the equipment type:
- * {@link #ofEditedField} translates it into the name of the attribute.
+ * Names of the attributes a modification changes: the names of the modification DTO fields.
  *
  * @author Mohamed Ben-Rejeb <mohamed.ben-rejeb at rte-france.com>
  */
@@ -101,12 +93,6 @@ public final class AttributeNames {
     private AttributeNames() {
     }
 
-    /**
-     * @param type        the type of the equipment the modification by filter edits
-     * @param editedField the field it edits ({@code GeneratorField.ACTIVE_POWER_SET_POINT}...)
-     * @return the name of the attribute of the modification DTOs this field stands for, the field itself when unknown,
-     * none when no field is given
-     */
     public static Set<String> ofEditedField(IdentifiableType type, String editedField) {
         if (editedField == null) {
             return Set.of();
@@ -116,11 +102,6 @@ public final class AttributeNames {
         return Set.of(name);
     }
 
-    /**
-     * @param attribute an attribute a modification changes
-     * @param searched  searched attribute names
-     * @return whether the attribute is one of the searched ones, or a field of one of them
-     */
     public static boolean matches(String attribute, Set<String> searched) {
         if (searched.contains(attribute)) {
             return true;

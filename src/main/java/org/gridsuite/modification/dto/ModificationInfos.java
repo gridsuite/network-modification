@@ -160,11 +160,7 @@ public class ModificationInfos {
     }
 
     /**
-     * What the modification acts on, read from its content only: no network is involved. A modification type
-     * declares its targets by overriding this method, the other ones cannot be evaluated.
-     *
-     * @return the equipments the modification names, the filters it selects equipments with, the equipment types it
-     * acts on as a whole, or {@link ModificationTarget#NOT_EVALUABLE} when its content cannot tell
+     * @return what the modification acts on, not evaluable unless its type overrides this method
      */
     @JsonIgnore
     public Stream<ModificationTarget> getTargetsStream() {

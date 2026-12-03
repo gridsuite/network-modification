@@ -28,7 +28,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 /**
- * Searching modifications matching criteria, from their content only.
+ * Tests the search of modifications.
  *
  * @author Mohamed Ben-Rejeb <mohamed.ben-rejeb at rte-france.com>
  */
@@ -53,9 +53,6 @@ class ModificationSearchTest {
             .build());
     }
 
-    /**
-     * A filter loader serving a filter listing ids and a filter on criteria, counting its calls
-     */
     private static final class TestFilterLoader implements FilterLoader {
         private final List<List<UUID>> calls = new ArrayList<>();
 
@@ -121,13 +118,11 @@ class ModificationSearchTest {
         ModificationInfos line = lineModification("X");
         ModificationInfos operatingStatus = withUuid(OperatingStatusModificationInfos.builder().equipmentId("X").build());
 
-        // a line X is not a load X, an equipment of unknown type may be
         assertEquals(List.of(operatingStatus.getUuid()),
             uuids(ModificationSearch.search(List.of(line, operatingStatus), List.of(SearchCriterion.equipments(IdentifiableType.LOAD, "X")), null)));
         assertEquals(List.of(line.getUuid(), operatingStatus.getUuid()),
             uuids(ModificationSearch.search(List.of(line, operatingStatus), List.of(SearchCriterion.equipments(IdentifiableType.LINE, "X")), null)));
 
-        // the operating status of any line: the one of an equipment of unknown type may be
         ModificationInfos lineR = withUuid(LineModificationInfos.builder().equipmentId("X").r(set(1.)).build());
         assertEquals(List.of(new ModificationSearchResult(operatingStatus.getUuid(), ModificationType.OPERATING_STATUS_MODIFICATION, ModificationMatchType.POTENTIAL,
                 Set.of(), Set.of(), Set.of(IdentifiableType.LINE), Set.of("operatingStatus"))),
@@ -148,25 +143,20 @@ class ModificationSearchTest {
             List.of(SearchCriterion.equipments(IdentifiableType.GENERATOR, "G2")), filterLoader);
 
         assertEquals(List.of(
-                // the filter lists the searched generator
                 new ModificationSearchResult(byIdList.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.DIRECT,
                     Set.of("G2"), Set.of(), Set.of(), Set.of()),
-                // the searched generator may match the criteria
                 new ModificationSearchResult(byCriteria.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.POTENTIAL,
                     Set.of(), Set.of(CRITERIA_FILTER), Set.of(IdentifiableType.GENERATOR), Set.of()),
-                // nothing is known of a missing filter
                 new ModificationSearchResult(byMissingFilter.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.POTENTIAL,
                     Set.of(), Set.of(MISSING_FILTER), Set.of(IdentifiableType.GENERATOR), Set.of()),
-                new ModificationSearchResult(dispatch.getUuid(), ModificationType.GENERATION_DISPATCH, ModificationMatchType.POTENTIAL,
-                    Set.of(), Set.of(), Set.of(IdentifiableType.GENERATOR), Set.of()),
+                new ModificationSearchResult(dispatch.getUuid(), ModificationType.GENERATION_DISPATCH, ModificationMatchType.NOT_EVALUABLE,
+                    Set.of(), Set.of(), Set.of(), Set.of()),
                 new ModificationSearchResult(script.getUuid(), ModificationType.GROOVY_SCRIPT, ModificationMatchType.NOT_EVALUABLE,
                     Set.of(), Set.of(), Set.of(), Set.of())),
             results);
-        // the filters are loaded once, all together
         assertEquals(List.of(List.of(ID_LIST_FILTER, CRITERIA_FILTER, MISSING_FILTER)), filterLoader.calls);
 
-        // a filter on generators cannot select a line, unless it lists its id
-        assertTrue(ModificationSearch.search(List.of(byIdList, byCriteria, dispatch),
+        assertTrue(ModificationSearch.search(List.of(byIdList, byCriteria),
             List.of(SearchCriterion.equipments(IdentifiableType.LINE, "L1")), filterLoader).isEmpty());
     }
 
@@ -180,7 +170,6 @@ class ModificationSearchTest {
         ModificationInfos assignmentTargetP = generatorAssignment(CRITERIA_FILTER, "ACTIVE_POWER_SET_POINT");
         ModificationInfos assignmentTargetV = generatorAssignment(CRITERIA_FILTER, "VOLTAGE_SET_POINT");
         ModificationInfos assignmentListedTargetP = generatorAssignment(ID_LIST_FILTER, "ACTIVE_POWER_SET_POINT");
-        ModificationInfos dispatch = withUuid(GenerationDispatchInfos.builder().build());
         ModificationInfos tabular = withUuid(TabularModificationInfos.builder().modificationType(ModificationType.LINE_MODIFICATION)
             .modifications(List.of(
                 LineModificationInfos.builder().equipmentId("L4").r(set(1.)).build(),
@@ -188,8 +177,7 @@ class ModificationSearchTest {
             .build());
 
         List<ModificationSearchResult> results = ModificationSearch.search(
-            List.of(lineR, lineX, generatorTargetP, generatorTargetV, generatorCreation, assignmentTargetP, assignmentTargetV, assignmentListedTargetP, dispatch, tabular),
-            // named after the fields of the DTOs: targetP is found in the modifications by filter editing ACTIVE_POWER_SET_POINT too
+            List.of(lineR, lineX, generatorTargetP, generatorTargetV, generatorCreation, assignmentTargetP, assignmentTargetV, assignmentListedTargetP, tabular),
             List.of(criterion(IdentifiableType.LINE, Set.of("L1", "L2", "L4", "L5"), Set.of(), "x"),
                 criterion(IdentifiableType.GENERATOR, Set.of("G1", "G2", "G3"), Set.of(), "targetP")),
             new TestFilterLoader());
@@ -199,16 +187,12 @@ class ModificationSearchTest {
                     Set.of("L2"), Set.of(), Set.of(), Set.of("x")),
                 new ModificationSearchResult(generatorTargetP.getUuid(), ModificationType.GENERATOR_MODIFICATION, ModificationMatchType.DIRECT,
                     Set.of("G1"), Set.of(), Set.of(), Set.of("targetP")),
-                // the whole generator is created
                 new ModificationSearchResult(generatorCreation.getUuid(), ModificationType.GENERATOR_CREATION, ModificationMatchType.DIRECT,
                     Set.of("G3"), Set.of(), Set.of(), Set.of()),
                 new ModificationSearchResult(assignmentTargetP.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.POTENTIAL,
                     Set.of(), Set.of(CRITERIA_FILTER), Set.of(IdentifiableType.GENERATOR), Set.of("targetP")),
-                // the filter lists G1 and G2, both searched
                 new ModificationSearchResult(assignmentListedTargetP.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.DIRECT,
                     Set.of("G1", "G2"), Set.of(), Set.of(), Set.of("targetP")),
-                new ModificationSearchResult(dispatch.getUuid(), ModificationType.GENERATION_DISPATCH, ModificationMatchType.POTENTIAL,
-                    Set.of(), Set.of(), Set.of(IdentifiableType.GENERATOR), Set.of("targetP")),
                 new ModificationSearchResult(tabular.getUuid(), ModificationType.TABULAR_MODIFICATION, ModificationMatchType.DIRECT,
                     Set.of("L5"), Set.of(), Set.of(), Set.of("x"))),
             results);
@@ -223,27 +207,21 @@ class ModificationSearchTest {
         ModificationInfos assignmentTargetP = generatorAssignment(CRITERIA_FILTER, "ACTIVE_POWER_SET_POINT");
         ModificationInfos assignmentTargetV = generatorAssignment(CRITERIA_FILTER, "VOLTAGE_SET_POINT");
         ModificationInfos assignmentListedTargetP = generatorAssignment(ID_LIST_FILTER, "ACTIVE_POWER_SET_POINT");
-        ModificationInfos dispatch = withUuid(GenerationDispatchInfos.builder().build());
 
-        // the active power set point of any generator
         List<ModificationSearchResult> results = ModificationSearch.search(
-            List.of(lineX, generatorTargetP, generatorTargetV, generatorCreation, assignmentTargetP, assignmentTargetV, assignmentListedTargetP, dispatch),
+            List.of(lineX, generatorTargetP, generatorTargetV, generatorCreation, assignmentTargetP, assignmentTargetV, assignmentListedTargetP),
             List.of(criterion(IdentifiableType.GENERATOR, Set.of(), Set.of(), "targetP")),
             new TestFilterLoader());
 
         assertEquals(List.of(
                 new ModificationSearchResult(generatorTargetP.getUuid(), ModificationType.GENERATOR_MODIFICATION, ModificationMatchType.DIRECT,
                     Set.of("G1"), Set.of(), Set.of(), Set.of("targetP")),
-                // creating a generator sets all its attributes
                 new ModificationSearchResult(generatorCreation.getUuid(), ModificationType.GENERATOR_CREATION, ModificationMatchType.DIRECT,
                     Set.of("G3"), Set.of(), Set.of(), Set.of()),
                 new ModificationSearchResult(assignmentTargetP.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.POTENTIAL,
                     Set.of(), Set.of(CRITERIA_FILTER), Set.of(IdentifiableType.GENERATOR), Set.of("targetP")),
-                // every generator the filter lists
                 new ModificationSearchResult(assignmentListedTargetP.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.DIRECT,
-                    Set.of("G1", "G2"), Set.of(), Set.of(), Set.of("targetP")),
-                new ModificationSearchResult(dispatch.getUuid(), ModificationType.GENERATION_DISPATCH, ModificationMatchType.POTENTIAL,
-                    Set.of(), Set.of(), Set.of(IdentifiableType.GENERATOR), Set.of("targetP"))),
+                    Set.of("G1", "G2"), Set.of(), Set.of(), Set.of("targetP"))),
             results);
     }
 
@@ -254,7 +232,6 @@ class ModificationSearchTest {
         ModificationInfos assignmentTargetP = generatorAssignment(CRITERIA_FILTER, "ACTIVE_POWER_SET_POINT");
         TestFilterLoader filterLoader = new TestFilterLoader();
 
-        // the active power set point of the generators of a naming filter, G1 and G2
         List<ModificationSearchResult> results = ModificationSearch.search(List.of(generator1TargetP, generator3TargetP, assignmentTargetP),
             List.of(criterion(IdentifiableType.GENERATOR, Set.of(), Set.of(ID_LIST_FILTER), "targetP")), filterLoader);
 
@@ -264,10 +241,8 @@ class ModificationSearchTest {
                 new ModificationSearchResult(assignmentTargetP.getUuid(), ModificationType.MODIFICATION_BY_ASSIGNMENT, ModificationMatchType.POTENTIAL,
                     Set.of(), Set.of(CRITERIA_FILTER), Set.of(IdentifiableType.GENERATOR), Set.of("targetP"))),
             results);
-        // the filters of the criteria and of the modifications are loaded once, all together
         assertEquals(List.of(List.of(ID_LIST_FILTER, CRITERIA_FILTER)), filterLoader.calls);
 
-        // a filter on criteria cannot be searched for without a network
         List<ModificationInfos> modifications = List.of(generator1TargetP);
         List<SearchCriterion> byCriteria = List.of(criterion(IdentifiableType.GENERATOR, Set.of(), Set.of(CRITERIA_FILTER)));
         assertThrows(IllegalArgumentException.class, () -> ModificationSearch.search(modifications, byCriteria, filterLoader));
@@ -281,7 +256,6 @@ class ModificationSearchTest {
         ModificationInfos generator1TargetV = withUuid(GeneratorModificationInfos.builder().equipmentId("G1").targetV(set(400.)).build());
         ModificationInfos generator2TargetV = withUuid(GeneratorModificationInfos.builder().equipmentId("G2").targetV(set(400.)).build());
 
-        // the active power set point of G1, or any change of G2
         assertEquals(List.of(generator1TargetP.getUuid(), generator2TargetV.getUuid()),
             uuids(ModificationSearch.search(List.of(generator1TargetP, generator1TargetV, generator2TargetV),
                 List.of(criterion(IdentifiableType.GENERATOR, Set.of("G1"), Set.of(), "targetP"), SearchCriterion.equipments(IdentifiableType.GENERATOR, "G2")),

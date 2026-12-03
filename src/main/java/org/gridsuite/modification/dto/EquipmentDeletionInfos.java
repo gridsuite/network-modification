@@ -18,12 +18,8 @@ import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.EquipmentDeletion;
-import org.gridsuite.modification.search.ModificationTarget;
 
-import java.util.List;
-import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Stream;
 
 /**
  * @author Franck Lecuyer <franck.lecuyer at rte-france.com>
@@ -66,22 +62,6 @@ public class EquipmentDeletionInfos extends EquipmentModificationInfos {
         return equipmentType;
     }
 
-    @Override
-    public Stream<ModificationTarget> getTargetsStream() {
-        // the shunt compensators of a LCC converter station selected to be deleted with it
-        Stream<ModificationTarget> deletedShuntCompensators = equipmentInfos instanceof HvdcLccDeletionInfos hvdcLccDeletionInfos
-            ? Stream.of(hvdcLccDeletionInfos.getMcsOnSide1(), hvdcLccDeletionInfos.getMcsOnSide2())
-                .filter(Objects::nonNull)
-                .flatMap(List::stream)
-                .filter(HvdcLccDeletionInfos.ShuntCompensatorInfos::isConnectedToHvdc)
-                .flatMap(shuntCompensator -> ModificationTarget.equipments(IdentifiableType.SHUNT_COMPENSATOR, shuntCompensator.getId()))
-            : Stream.empty();
-        return Stream.concat(super.getTargetsStream(), deletedShuntCompensators);
-    }
-
-    /**
-     * @return none: the whole equipment is deleted
-     */
     @Override
     protected Set<String> getModifiedAttributes() {
         return Set.of();
