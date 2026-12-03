@@ -14,6 +14,7 @@ import com.powsybl.iidm.network.OperationalLimitsGroup;
 import org.gridsuite.modification.dto.DeleteAttachingLineInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkWithTeePoint;
 import org.junit.jupiter.api.Test;
 
@@ -46,14 +47,7 @@ class DeleteAttachingLineTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return DeleteAttachingLineInfos.builder()
-                .stashed(false)
-                .lineToAttachTo1Id("l1")
-                .lineToAttachTo2Id("l2")
-                .attachedLineId("l3")
-                .replacingLine1Id("replacingLineId")
-                .replacingLine1Name("replacingLine")
-                .build();
+        return ModificationInfosFactory.buildDeleteAttachingLine();
     }
 
     @Override

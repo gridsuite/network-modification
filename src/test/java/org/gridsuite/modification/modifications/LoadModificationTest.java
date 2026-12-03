@@ -16,6 +16,7 @@ import com.powsybl.iidm.network.extensions.Measurements;
 import com.powsybl.iidm.network.extensions.MeasurementsAdder;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -27,18 +28,18 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.LOAD_MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 class LoadModificationTest extends AbstractInjectionModificationTest {
-    private static final String PROPERTY_NAME = "property-name";
-    private static final String PROPERTY_VALUE = "property-value";
-    private static final Double MEASUREMENT_P_VALUE = 10.0;
-    private static final Double MEASUREMENT_Q_VALUE = -10.0;
-    private static final Boolean MEASUREMENT_P_VALID = true;
-    private static final Boolean MEASUREMENT_Q_VALID = false;
 
     @Override
     protected Network createNetwork(UUID networkUuid) {
@@ -47,21 +48,7 @@ class LoadModificationTest extends AbstractInjectionModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LoadModificationInfos.builder()
-            .stashed(false)
-            .equipmentId("v1load")
-            .equipmentName(new AttributeModification<>("nameLoad1", OperationType.SET))
-            .loadType(new AttributeModification<>(LoadType.FICTITIOUS, OperationType.SET))
-            .voltageLevelId(new AttributeModification<>("v2", OperationType.SET))
-            .busOrBusbarSectionId(new AttributeModification<>("1B", OperationType.SET))
-            .p0(new AttributeModification<>(200.0, OperationType.SET))
-            .q0(new AttributeModification<>(30.0, OperationType.SET))
-            .pMeasurementValue(new AttributeModification<>(MEASUREMENT_P_VALUE, OperationType.SET))
-            .pMeasurementValidity(new AttributeModification<>(MEASUREMENT_P_VALID, OperationType.SET))
-            .qMeasurementValue(new AttributeModification<>(MEASUREMENT_Q_VALUE, OperationType.SET))
-            .qMeasurementValidity(new AttributeModification<>(MEASUREMENT_Q_VALID, OperationType.SET))
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-            .build();
+        return ModificationInfosFactory.buildLoadModification();
     }
 
     @Override
@@ -81,10 +68,10 @@ class LoadModificationTest extends AbstractInjectionModificationTest {
         assertNotNull(measurements);
         Collection<Measurement> activePowerMeasurements = measurements.getMeasurements(Measurement.Type.ACTIVE_POWER).stream().toList();
         assertFalse(CollectionUtils.isEmpty(activePowerMeasurements));
-        assertThat(activePowerMeasurements).allMatch(m -> m.getValue() == MEASUREMENT_P_VALUE && m.isValid() == MEASUREMENT_P_VALID);
+        assertThat(activePowerMeasurements).allMatch(m -> m.getValue() == LOAD_MEASUREMENT_P_VALUE && m.isValid() == LOAD_MEASUREMENT_P_VALID);
         Collection<Measurement> reactivePowerMeasurements = measurements.getMeasurements(Measurement.Type.REACTIVE_POWER).stream().toList();
         assertFalse(CollectionUtils.isEmpty(reactivePowerMeasurements));
-        assertThat(reactivePowerMeasurements).allMatch(m -> m.getValue() == MEASUREMENT_Q_VALUE && m.isValid() == MEASUREMENT_Q_VALID);
+        assertThat(reactivePowerMeasurements).allMatch(m -> m.getValue() == LOAD_MEASUREMENT_Q_VALUE && m.isValid() == LOAD_MEASUREMENT_Q_VALID);
     }
 
     @Override

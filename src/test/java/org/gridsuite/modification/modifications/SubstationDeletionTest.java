@@ -7,10 +7,9 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.Network;
-import org.gridsuite.modification.dto.EquipmentDeletionInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 
 import java.util.Map;
@@ -30,11 +29,7 @@ class SubstationDeletionTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return EquipmentDeletionInfos.builder()
-                .stashed(false)
-                .equipmentType(IdentifiableType.SUBSTATION)
-                .equipmentId("s1")
-                .build();
+        return ModificationInfosFactory.buildSubstationDeletion();
     }
 
     @Override

@@ -11,6 +11,7 @@ import com.powsybl.iidm.network.Network;
 import org.gridsuite.modification.dto.LinesAttachToSplitLinesInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkWithTeePoint;
 
 import java.util.Map;
@@ -33,18 +34,7 @@ class LinesAttachToSplitLinesTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LinesAttachToSplitLinesInfos.builder()
-                .stashed(false)
-                .lineToAttachTo1Id("l1")
-                .lineToAttachTo2Id("l2")
-                .attachedLineId("l3")
-                .voltageLevelId("v4")
-                .bbsBusId("bbs4")
-                .replacingLine1Id("nl1")
-                .replacingLine1Name("NewLine1")
-                .replacingLine2Id("nl2")
-                .replacingLine2Name("NewLine2")
-                .build();
+        return ModificationInfosFactory.buildLinesAttachToSplitLines();
     }
 
     @Override

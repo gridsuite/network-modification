@@ -7,29 +7,22 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.powsybl.iidm.network.LoadType;
 import com.powsybl.iidm.network.Network;
-import com.powsybl.iidm.network.extensions.ConnectablePosition;
-import org.gridsuite.modification.dto.FreePropertyInfos;
-import org.gridsuite.modification.dto.LoadCreationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 class LoadCreationInBusBreakerTest extends AbstractNetworkModificationTest {
-    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
-    private static String PROPERTY_NAME = "property-name";
-    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
-    private static String PROPERTY_VALUE = "property-value";
-
     @Override
     protected Network createNetwork(UUID networkUuid) {
         return NetworkCreation.createBusBreaker(networkUuid);
@@ -37,19 +30,7 @@ class LoadCreationInBusBreakerTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LoadCreationInfos.builder()
-            .stashed(false)
-            .equipmentId("idLoad1")
-            .equipmentName("nameLoad1")
-            .voltageLevelId("v1")
-            .busOrBusbarSectionId("bus1")
-            .loadType(LoadType.FICTITIOUS)
-            .p0(200.0)
-            .q0(30.0)
-            .connectionName("top")
-            .connectionDirection(ConnectablePosition.Direction.TOP)
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-            .build();
+        return ModificationInfosFactory.buildLoadCreationInBusBreaker();
     }
 
     @Override

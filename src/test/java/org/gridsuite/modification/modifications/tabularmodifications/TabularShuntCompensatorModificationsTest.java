@@ -18,6 +18,7 @@ import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.dto.tabular.TabularModificationInfos;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
 import org.gridsuite.modification.modifications.tabular.TabularModification;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.BeforeEach;
@@ -27,7 +28,6 @@ import org.mockito.MockitoAnnotations;
 
 import java.time.Instant;
 import java.util.Collections;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -60,18 +60,7 @@ class TabularShuntCompensatorModificationsTest extends AbstractNetworkModificati
 
     @Override
     protected ModificationInfos buildModification() {
-        List<ModificationInfos> modifications = List.of(
-                ShuntCompensatorModificationInfos.builder().equipmentId("v2shunt").maximumSectionCount(new AttributeModification<>(100, OperationType.SET)).sectionCount(new AttributeModification<>(10,
-                        OperationType.SET)).date(Instant.now()).build(),
-                ShuntCompensatorModificationInfos.builder().equipmentId("v5shunt").maximumSectionCount(new AttributeModification<>(200, OperationType.SET)).sectionCount(new AttributeModification<>(20,
-                        OperationType.SET)).date(Instant.now()).build()
-        );
-        return TabularModificationInfos.builder()
-                .modificationType(ModificationType.SHUNT_COMPENSATOR_MODIFICATION)
-                .modifications(modifications)
-                .stashed(false)
-                .date(Instant.now())
-                .build();
+        return ModificationInfosFactory.buildTabularShuntCompensatorModifications();
     }
 
     @Test

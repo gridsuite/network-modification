@@ -14,6 +14,7 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.loadflow.LoadFlowParameters;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.Test;
@@ -54,39 +55,7 @@ class BalancesAdjustmentModificationTest extends AbstractNetworkModificationTest
 
     @Override
     protected BalancesAdjustmentModificationInfos buildModification() {
-        return BalancesAdjustmentModificationInfos.builder()
-                .areas(List.of(
-                        BalancesAdjustmentAreaInfos.builder()
-                                .name("FR")
-                                .countries(List.of(Country.FR))
-                                .netPosition(-45d)
-                                .shiftType(ShiftType.PROPORTIONAL)
-                                .shiftEquipmentType(ShiftEquipmentType.GENERATOR)
-                                .build(),
-                        BalancesAdjustmentAreaInfos.builder()
-                                .name("NE")
-                                .countries(List.of(Country.NE))
-                                .netPosition(-54d)
-                                .shiftType(ShiftType.BALANCED)
-                                .shiftEquipmentType(ShiftEquipmentType.GENERATOR)
-                                .build(),
-                        BalancesAdjustmentAreaInfos.builder()
-                                .name("GE")
-                                .countries(List.of(Country.GE))
-                                .netPosition(0d)
-                                .shiftType(ShiftType.PROPORTIONAL)
-                                .shiftEquipmentType(ShiftEquipmentType.LOAD)
-                                .build(),
-                        BalancesAdjustmentAreaInfos.builder()
-                                .name("AU")
-                                .countries(List.of(Country.AU))
-                                .netPosition(100d)
-                                .shiftType(ShiftType.BALANCED)
-                                .shiftEquipmentType(ShiftEquipmentType.LOAD)
-                                .build()
-                ))
-                .withLoadFlow(false)
-                .build();
+        return ModificationInfosFactory.buildBalancesAdjustment();
     }
 
     @Override

@@ -14,6 +14,7 @@ import org.gridsuite.modification.ModificationType;
 import org.gridsuite.modification.dto.CompositeModificationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.ModificationReferenceInfos;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.ModificationCreation;
 import org.gridsuite.modification.utils.NetworkCreation;
@@ -48,13 +49,7 @@ class ModificationReferenceTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        ModificationInfos compositeInfo = buildCompositeModification();
-        return ModificationReferenceInfos.builder()
-            .referenceType(ModificationReferenceInfos.Type.COMPOSITE)
-            .referencedId(UUID.randomUUID())
-            .referencedInfos(compositeInfo)
-            .stashed(false)
-            .build();
+        return ModificationInfosFactory.buildModificationReference();
     }
 
     @Override

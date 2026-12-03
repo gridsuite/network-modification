@@ -19,6 +19,7 @@ import com.powsybl.iidm.network.util.BusbarSectionFinderTraverser;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.ModificationUtils;
 import org.gridsuite.modification.utils.NetworkCreation;
@@ -28,7 +29,6 @@ import org.springframework.test.util.ReflectionTestUtils;
 import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.gridsuite.modification.dto.OperationalLimitsGroupModificationType.ADD;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.BRANCH_MODIFICATION_ERROR;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.CREATE_TWO_WINDINGS_TRANSFORMER_ERROR;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.EQUIPMENT_NOT_FOUND;
@@ -36,6 +36,12 @@ import static org.gridsuite.modification.error.NetworkModificationExceptionType.
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.TWO_WINDINGS_TRANSFORMER_NOT_FOUND;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.VOLTAGE_LEVEL_NOT_FOUND;
 import static org.gridsuite.modification.modifications.TwoWindingsTransformerModification.processPhaseTapRegulation;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PHASE_TAP_POSITION_MEASUREMENT;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.RATIO_TAP_POSITION_MEASUREMENT;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.TWT_MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.TWT_MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.TWT_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.TWT_MEASUREMENT_Q_VALUE;
 import static org.gridsuite.modification.utils.NetworkUtil.createTwoWindingsTransformer;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -46,12 +52,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class TwoWindingsTransformerModificationTest extends AbstractNetworkModificationTest {
     private static final String PROPERTY_NAME = "property-name";
     private static final String PROPERTY_VALUE = "property-value";
-    private static final Double MEASUREMENT_P_VALUE = 150.0;
-    private static final Double MEASUREMENT_Q_VALUE = -20.0;
-    private static final Boolean MEASUREMENT_P_VALID = false;
-    private static final Boolean MEASUREMENT_Q_VALID = true;
-    private static final int RATIO_TAP_POSITION_MEASUREMENT = 3;
-    private static final int PHASE_TAP_POSITION_MEASUREMENT = -2;
 
     @Override
     protected Network createNetwork(UUID networkUuid) {
@@ -60,119 +60,7 @@ class TwoWindingsTransformerModificationTest extends AbstractNetworkModification
 
     @Override
     protected ModificationInfos buildModification() {
-        return TwoWindingsTransformerModificationInfos.builder()
-                .equipmentId("trf1")
-                .stashed(false)
-                .equipmentName(new AttributeModification<>("2wt modified name", OperationType.SET))
-                .r(new AttributeModification<>(1., OperationType.SET))
-                .x(new AttributeModification<>(2., OperationType.SET))
-                .g(new AttributeModification<>(3., OperationType.SET))
-                .b(new AttributeModification<>(4., OperationType.SET))
-                .ratedU1(new AttributeModification<>(5., OperationType.SET))
-                .ratedU2(new AttributeModification<>(6., OperationType.SET))
-                .ratedS(new AttributeModification<>(7., OperationType.SET))
-                .voltageLevelId1(new AttributeModification<>("v1", OperationType.SET))
-                .voltageLevelId2(new AttributeModification<>("v2", OperationType.SET))
-                .busOrBusbarSectionId1(new AttributeModification<>("1.1", OperationType.SET))
-                .busOrBusbarSectionId2(new AttributeModification<>("1B", OperationType.SET))
-                .connectionName1(new AttributeModification<>("trf1", OperationType.SET))
-                .connectionName2(new AttributeModification<>("trf1", OperationType.SET))
-                .connectionDirection1(new AttributeModification<>(ConnectablePosition.Direction.TOP, OperationType.SET))
-                .connectionDirection2(new AttributeModification<>(ConnectablePosition.Direction.TOP, OperationType.SET))
-                .connectionPosition1(new AttributeModification<>(1, OperationType.SET))
-                .connectionPosition2(new AttributeModification<>(2, OperationType.SET))
-                .p1MeasurementValue(new AttributeModification<>(MEASUREMENT_P_VALUE, OperationType.SET))
-                .p1MeasurementValidity(new AttributeModification<>(MEASUREMENT_P_VALID, OperationType.SET))
-                .q1MeasurementValue(new AttributeModification<>(MEASUREMENT_Q_VALUE, OperationType.SET))
-                .q1MeasurementValidity(new AttributeModification<>(MEASUREMENT_Q_VALID, OperationType.SET))
-                .ratioTapChangerToBeEstimated(new AttributeModification<>(true, OperationType.SET))
-                .phaseTapChangerToBeEstimated(new AttributeModification<>(false, OperationType.SET))
-                .ratioTapChangerPositionMeasurement(new AttributeModification<>(RATIO_TAP_POSITION_MEASUREMENT, OperationType.SET))
-                .phaseTapChangerPositionMeasurement(new AttributeModification<>(PHASE_TAP_POSITION_MEASUREMENT, OperationType.SET))
-                .ratioTapChanger(RatioTapChangerModificationInfos.builder()
-                        .enabled(new AttributeModification<>(true, OperationType.SET))
-                        .loadTapChangingCapabilities(new AttributeModification<>(true, OperationType.SET))
-                        .regulating(new AttributeModification<>(false, OperationType.SET))
-                        .targetV(new AttributeModification<>(100., OperationType.SET))
-                        .targetDeadband(new AttributeModification<>(100., OperationType.SET))
-                        .lowTapPosition(new AttributeModification<>(1, OperationType.SET))
-                        .tapPosition(new AttributeModification<>(1, OperationType.SET))
-                        .terminalRefConnectableId(new AttributeModification<>("trf1", OperationType.SET))
-                        .terminalRefConnectableType(new AttributeModification<>("TWO_WINDINGS_TRANSFORMER", OperationType.SET))
-                        .terminalRefConnectableVlId(new AttributeModification<>("v1", OperationType.SET))
-                        .steps(List.of(TapChangerStepCreationInfos.builder()
-                                .index(0)
-                                .r(0)
-                                .g(0)
-                                .b(0)
-                                .x(0)
-                                .rho(1)
-                                .build(),
-                                TapChangerStepCreationInfos.builder()
-                                .index(1)
-                                .r(0)
-                                .g(0)
-                                .b(0)
-                                .x(0)
-                                .rho(1)
-                                .build()
-                                ))
-                        .build())
-                .phaseTapChanger(PhaseTapChangerModificationInfos.builder()
-                    .enabled(new AttributeModification<>(true, OperationType.SET))
-                    .regulationMode(new AttributeModification<>(PhaseTapChanger.RegulationMode.CURRENT_LIMITER, OperationType.SET))
-                    .regulationValue(new AttributeModification<>(100., OperationType.SET))
-                    .targetDeadband(new AttributeModification<>(100., OperationType.SET))
-                    .lowTapPosition(new AttributeModification<>(1, OperationType.SET))
-                    .tapPosition(new AttributeModification<>(1, OperationType.SET))
-                    .terminalRefConnectableId(new AttributeModification<>("trf1", OperationType.SET))
-                    .terminalRefConnectableType(new AttributeModification<>("TWO_WINDINGS_TRANSFORMER", OperationType.SET))
-                    .terminalRefConnectableVlId(new AttributeModification<>("v1", OperationType.SET))
-                    .steps(List.of(TapChangerStepCreationInfos.builder()
-                        .index(0)
-                        .r(0)
-                        .g(0)
-                        .b(0)
-                        .x(0)
-                        .rho(1)
-                        .alpha(1.)
-                        .build(),
-                        TapChangerStepCreationInfos.builder()
-                            .index(1)
-                            .r(0)
-                            .g(0)
-                            .b(0)
-                            .x(0)
-                            .rho(1)
-                            .alpha(1.1)
-                            .build()
-                        ))
-                    .build())
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .enableOLGModification(true)
-                .operationalLimitsGroups(List.of(
-                        OperationalLimitsGroupModificationInfos.builder()
-                                .id("ETE")
-                                .applicability(OperationalLimitsGroupInfos.Applicability.SIDE1)
-                                .modificationType(ADD)
-                                .currentLimits(CurrentLimitsModificationInfos.builder()
-                                        .permanentLimit(800.0)
-                                        .build()
-                                        )
-                                .build(),
-                        OperationalLimitsGroupModificationInfos.builder()
-                                .id("ETE")
-                                .applicability(OperationalLimitsGroupInfos.Applicability.SIDE2)
-                                .modificationType(ADD)
-                                .currentLimits(CurrentLimitsModificationInfos.builder()
-                                        .permanentLimit(800.0)
-                                        .build()
-                                        )
-                                .build()
-                ))
-                .selectedOperationalLimitsGroupId1(new AttributeModification<>("DEFAULT", OperationType.SET))
-                .selectedOperationalLimitsGroupId2(new AttributeModification<>("ETE", OperationType.SET))
-                .build();
+        return ModificationInfosFactory.buildTwoWindingsTransformerModification();
     }
 
     @Override
@@ -214,10 +102,10 @@ class TwoWindingsTransformerModificationTest extends AbstractNetworkModification
         assertNotNull(measurements);
         Collection<Measurement> activePowerMeasurements = measurements.getMeasurements(Measurement.Type.ACTIVE_POWER).stream().toList();
         assertFalse(CollectionUtils.isEmpty(activePowerMeasurements));
-        assertThat(activePowerMeasurements).allMatch(m -> m.getValue() == MEASUREMENT_P_VALUE && m.isValid() == MEASUREMENT_P_VALID);
+        assertThat(activePowerMeasurements).allMatch(m -> m.getValue() == TWT_MEASUREMENT_P_VALUE && m.isValid() == TWT_MEASUREMENT_P_VALID);
         Collection<Measurement> reactivePowerMeasurements = measurements.getMeasurements(Measurement.Type.REACTIVE_POWER).stream().toList();
         assertFalse(CollectionUtils.isEmpty(reactivePowerMeasurements));
-        assertThat(reactivePowerMeasurements).allMatch(m -> m.getValue() == MEASUREMENT_Q_VALUE && m.isValid() == MEASUREMENT_Q_VALID);
+        assertThat(reactivePowerMeasurements).allMatch(m -> m.getValue() == TWT_MEASUREMENT_Q_VALUE && m.isValid() == TWT_MEASUREMENT_Q_VALID);
     }
 
     private void assertToBeEstimated(TwoWindingsTransformer twt) {
@@ -1447,7 +1335,7 @@ class TwoWindingsTransformerModificationTest extends AbstractNetworkModification
     void testCombinedStateEstimationReportHasSingleParent() {
         TwoWindingsTransformerModificationInfos infos = TwoWindingsTransformerModificationInfos.builder()
                 .equipmentId("trf1")
-                .p1MeasurementValue(new AttributeModification<>(MEASUREMENT_P_VALUE, OperationType.SET))
+                .p1MeasurementValue(new AttributeModification<>(TWT_MEASUREMENT_P_VALUE, OperationType.SET))
                 .ratioTapChangerToBeEstimated(new AttributeModification<>(true, OperationType.SET))
                 .ratioTapChangerPositionMeasurement(new AttributeModification<>(4, OperationType.SET))
                 .phaseTapChangerPositionMeasurement(new AttributeModification<>(5, OperationType.SET))

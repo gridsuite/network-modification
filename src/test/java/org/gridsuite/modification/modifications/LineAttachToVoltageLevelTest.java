@@ -10,9 +10,9 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.powsybl.iidm.network.Line;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.OperationalLimitsGroup;
-import com.powsybl.iidm.network.SwitchKind;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -28,48 +28,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 class LineAttachToVoltageLevelTest extends AbstractNetworkModificationTest {
-    private static LineCreationInfos getAttachmentLine(String lineName) {
-        List<FreePropertyInfos> propertiesList = new ArrayList<>();
-        FreePropertyInfos propertyOne = new FreePropertyInfos();
-        propertyOne.setName("property");
-        propertyOne.setValue("value");
-        propertiesList.add(propertyOne);
-        List<OperationalLimitsGroupInfos> operationalLimitsList = new ArrayList<>();
-        OperationalLimitsGroupInfos limitsGroup = new OperationalLimitsGroupInfos();
-        limitsGroup.setId("groupId");
-        limitsGroup.setApplicability(OperationalLimitsGroupInfos.Applicability.SIDE1);
-        CurrentLimitsInfos currentLimitsInfos = new CurrentLimitsInfos();
-        currentLimitsInfos.setPermanentLimit(1.0);
-        limitsGroup.setCurrentLimits(currentLimitsInfos);
-        operationalLimitsList.add(limitsGroup);
-        return LineCreationInfos.builder()
-                .stashed(false)
-                .equipmentId(lineName)
-                .r(50.6)
-                .x(25.3)
-                .properties(propertiesList)
-                .operationalLimitsGroups(operationalLimitsList)
-                .build();
-    }
-
-    private static VoltageLevelCreationInfos getNewVoltageLevel() {
-        return VoltageLevelCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("newVoltageLevel")
-                .equipmentName("NewVoltageLevel")
-                .nominalV(379.3)
-                .substationId("s1")
-                .lowVoltageLimit(0.0)
-                .highVoltageLimit(10.0)
-                .ipMin(0.0)
-                .ipMax(10.0)
-                .busbarCount(2)
-                .sectionCount(2)
-                .switchKinds(List.of(SwitchKind.BREAKER))
-                .couplingDevices(Collections.singletonList(CouplingDeviceInfos.builder().busbarSectionId1("bbs.nw").busbarSectionId2("bbs.ne").build()))
-                .build();
-    }
-
     @Override
     protected Network createNetwork(UUID networkUuid) {
         Network network = NetworkCreation.create(networkUuid, true);
@@ -112,21 +70,7 @@ class LineAttachToVoltageLevelTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LineAttachToVoltageLevelInfos.builder()
-                .stashed(false)
-                .lineToAttachToId("line3")
-                .percent(10.0)
-                .attachmentPointId("AttPointId")   // created VL
-                .attachmentPointName("attPointName")
-                .mayNewVoltageLevelInfos(getNewVoltageLevel())
-                .existingVoltageLevelId(null)     // use existing VL
-                .bbsOrBusId("1.A")
-                .attachmentLine(getAttachmentLine("attachmentLine"))   // created Line
-                .newLine1Id("nl1")
-                .newLine1Name("NewLine1")
-                .newLine2Id("nl2")
-                .newLine2Name("NewLine2")
-                .build();
+        return ModificationInfosFactory.buildLineAttachToVoltageLevel();
     }
 
     @Override
@@ -195,7 +139,7 @@ class LineAttachToVoltageLevelTest extends AbstractNetworkModificationTest {
         tryToCreateLineWithExistingId(tryWithNewLine2Id, "line3");
         // same test with "attachmentLine"
         LineAttachToVoltageLevelInfos tryWithEquipmentId = (LineAttachToVoltageLevelInfos) buildModification();
-        tryWithEquipmentId.setAttachmentLine(getAttachmentLine("line2"));
+        tryWithEquipmentId.setAttachmentLine(ModificationInfosFactory.buildAttachToVlAttachmentLine("line2"));
         tryToCreateLineWithExistingId(tryWithEquipmentId, "line2");
         // try to create an already existing VL
         LineAttachToVoltageLevelInfos tryWithAttachmentPointId = (LineAttachToVoltageLevelInfos) buildModification();

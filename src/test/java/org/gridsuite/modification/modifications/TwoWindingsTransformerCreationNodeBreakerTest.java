@@ -13,6 +13,7 @@ import com.powsybl.iidm.network.TwoWindingsTransformer;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -20,8 +21,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-import static org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability.SIDE1;
-import static org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability.SIDE2;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.CREATE_TWO_WINDINGS_TRANSFORMER_ERROR;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.TWO_WINDINGS_TRANSFORMER_ALREADY_EXISTS;
 import static org.junit.jupiter.api.Assertions.*;
@@ -40,137 +39,11 @@ class TwoWindingsTransformerCreationNodeBreakerTest extends AbstractNetworkModif
 
     @Override
     protected ModificationInfos buildModification() {
-        return buildModification(null, null);
+        return ModificationInfosFactory.buildTwoWindingsTransformerCreationNodeBreaker();
     }
 
     private ModificationInfos buildModificationWithInvalidSelectedLimitGroups() {
-        return buildModification("invalid1", "invalid2");
-    }
-
-    protected ModificationInfos buildModification(String selectedLimitGroups1, String selectedLimitGroups2) {
-        return TwoWindingsTransformerCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("new2wt")
-                .equipmentName("new2wt")
-                .r(1.)
-                .x(2.)
-                .g(3.)
-                .b(4.)
-                .ratedU1(5.)
-                .ratedU2(6.)
-                .ratedS(1.)
-                .voltageLevelId1("v1")
-                .busOrBusbarSectionId1("1.1")
-                .connected1(true)
-                .voltageLevelId2("v2")
-                .busOrBusbarSectionId2("1A")
-                .connected2(true)
-                .operationalLimitsGroups(
-                    List.of(
-                        OperationalLimitsGroupInfos.builder()
-                            .id("group1")
-                            .currentLimits(
-                                    CurrentLimitsInfos.builder().permanentLimit(3.).temporaryLimits(List.of(CurrentTemporaryLimitCreationInfos.builder().name("IT5").acceptableDuration(
-                                            2147483647).value(671.).build())).build()
-                            ).applicability(SIDE1).build(),
-                        OperationalLimitsGroupInfos.builder()
-                                .id("group2")
-                            .currentLimits(
-                                CurrentLimitsInfos.builder().permanentLimit(2.).temporaryLimits(List.of(CurrentTemporaryLimitCreationInfos.builder().name("IT10").acceptableDuration(683647).value(
-                                        791.).build())).build()
-                            ).applicability(SIDE2).build()
-                    )
-                )
-                .connectionName1("cn201")
-                .connectionDirection1(ConnectablePosition.Direction.TOP)
-                .connected1(true)
-                .connectionName2("cn202")
-                .connectionDirection2(ConnectablePosition.Direction.TOP)
-                .connected2(true)
-                .phaseTapChanger(PhaseTapChangerCreationInfos.builder()
-                        .lowTapPosition(1)
-                        .tapPosition(2)
-                        .terminalRefConnectableId("v1load")
-                        .terminalRefConnectableVlId("v1")
-                        .regulating(false)
-                        .terminalRefConnectableType("LOAD")
-                        .regulationMode(PhaseTapChanger.RegulationMode.CURRENT_LIMITER)
-                        .steps(List.of(TapChangerStepCreationInfos.builder()
-                                        .index(1)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .alpha(0)
-                                        .build(),
-                                TapChangerStepCreationInfos.builder()
-                                        .index(2)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .alpha(0.)
-                                        .build(),
-                                TapChangerStepCreationInfos.builder()
-                                        .index(3)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .alpha(0.)
-                                        .build()
-                        )).build())
-                .ratioTapChanger(RatioTapChangerCreationInfos.builder()
-                        .lowTapPosition(5)
-                        .tapPosition(6)
-                        .regulating(true)
-                        .targetDeadband(1.)
-                        .terminalRefConnectableId("v2load")
-                        .terminalRefConnectableVlId("v2")
-                        .terminalRefConnectableType("LOAD")
-                        .loadTapChangingCapabilities(true)
-                        .targetV(5.)
-                        .steps(List.of(TapChangerStepCreationInfos.builder()
-                                        .index(5)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .build(),
-                                TapChangerStepCreationInfos.builder()
-                                        .index(6)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .build(),
-                                TapChangerStepCreationInfos.builder()
-                                        .index(7)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .build(),
-                                TapChangerStepCreationInfos.builder()
-                                        .index(8)
-                                        .rho(1)
-                                        .r(0)
-                                        .x(0)
-                                        .g(0)
-                                        .b(0)
-                                        .build()
-                        ))
-                        .build())
-            .selectedOperationalLimitsGroupId1(selectedLimitGroups1)
-            .selectedOperationalLimitsGroupId1(selectedLimitGroups2)
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .build();
+        return ModificationInfosFactory.buildTwoWindingsTransformerCreationNodeBreaker("invalid1", "invalid2");
     }
 
     @Override

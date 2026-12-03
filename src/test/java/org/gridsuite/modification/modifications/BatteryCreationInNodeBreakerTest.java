@@ -16,16 +16,13 @@ import com.powsybl.iidm.network.extensions.ActivePowerControl;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import com.powsybl.iidm.network.extensions.VoltageRegulation;
 import org.gridsuite.modification.dto.BatteryCreationInfos;
-import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.dto.ReactiveCapabilityCurvePointsInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -108,35 +105,7 @@ class BatteryCreationInNodeBreakerTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        // create new battery in voltage level with node/breaker topology (in voltage level "v2" and busbar section "1B")
-        return BatteryCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("idBattery1")
-                .equipmentName("idBattery1")
-                .voltageLevelId("v2")
-                .busOrBusbarSectionId("1B")
-                .minP(100.0)
-                .maxP(600.0)
-                .targetP(400.)
-                .targetQ(50.)
-                .minQ(20.0)
-                .maxQ(25.0)
-                .droop(5f)
-                .voltageRegulationOn(true)
-                .targetV(225.)
-                .regulatingTerminalId("v2load")
-                .regulatingTerminalType("LOAD")
-                .regulatingTerminalVlId("v1")
-                .stepUpTransformerX(60.0)
-                .directTransX(61.0)
-                .participate(true)
-                .reactiveCapabilityCurve(true)
-                .reactiveCapabilityCurvePoints(Arrays.asList(new ReactiveCapabilityCurvePointsInfos(2.0, 3.0, 3.1),
-                        new ReactiveCapabilityCurvePointsInfos(5.6, 9.8, 10.8)))
-                .connectionName("top")
-                .connectionDirection(ConnectablePosition.Direction.TOP)
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .build();
+        return ModificationInfosFactory.buildBatteryCreationInNodeBreaker();
     }
 
     @Override

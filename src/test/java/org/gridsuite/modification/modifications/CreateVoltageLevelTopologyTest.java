@@ -13,6 +13,7 @@ import com.powsybl.iidm.network.SwitchKind;
 import org.gridsuite.modification.dto.CreateVoltageLevelTopologyInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkWithTeePoint;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -56,12 +57,7 @@ class CreateVoltageLevelTopologyTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return CreateVoltageLevelTopologyInfos.builder()
-            .stashed(false)
-            .voltageLevelId("v1")
-            .sectionCount(3)
-            .switchKinds(List.of(SwitchKind.BREAKER, SwitchKind.DISCONNECTOR))
-            .build();
+        return ModificationInfosFactory.buildCreateVoltageLevelTopology();
     }
 
     @Override

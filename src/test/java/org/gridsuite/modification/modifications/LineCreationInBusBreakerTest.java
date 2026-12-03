@@ -13,10 +13,10 @@ import com.powsybl.iidm.network.OperationalLimitsGroup;
 import com.powsybl.iidm.network.ValidationException;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
@@ -24,8 +24,9 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability.SIDE1;
-import static org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability.SIDE2;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.BUS_NOT_FOUND;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.ModificationInfosFactory.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -33,8 +34,6 @@ import static org.junit.jupiter.api.Assertions.*;
  */
 class LineCreationInBusBreakerTest extends AbstractNetworkModificationTest {
 
-    private static final String PROPERTY_NAME = "property-name";
-    private static final String PROPERTY_VALUE = "property-value";
     private static final String PROP1_NAME = "prop1";
     private static final String PROP2_NAME = "prop2";
     private static final String PROP1_VALUE = "value1";
@@ -91,47 +90,11 @@ class LineCreationInBusBreakerTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return buildModification("limitSet1", "limitSet2");
+        return ModificationInfosFactory.buildLineCreationInBusBreaker();
     }
 
     private ModificationInfos buildModification(String selectedLimitGroups1, String selectedLimitGroups2) {
-        // create new line in voltage levels with node/breaker topology
-        // between voltage level "v1" and busbar section "bus1" and
-        //         voltage level "v2" and busbar section "bus2"
-        return LineCreationInfos.builder()
-            .stashed(false)
-            .equipmentId("idLine1")
-            .equipmentName("nameLine1")
-            .r(100.0)
-            .x(100.0)
-            .g1(10.0)
-            .b1(10.0)
-            .g2(20.0)
-            .b2(20.0)
-            .voltageLevelId1("v1")
-            .busOrBusbarSectionId1("bus1")
-            .operationalLimitsGroups(
-                List.of(
-                    OperationalLimitsGroupInfos.builder()
-                        .id("limitSet1")
-                        .currentLimits(
-                            CurrentLimitsInfos.builder().permanentLimit(5.).temporaryLimits(Collections.emptyList()).build()
-                        ).applicability(SIDE1).build(),
-                    OperationalLimitsGroupInfos.builder()
-                        .id("limitSet2")
-                        .currentLimits(
-                            CurrentLimitsInfos.builder().permanentLimit(5.).temporaryLimits(Collections.emptyList()).build()
-                        ).applicability(SIDE2).build()
-                )
-            )
-            .selectedOperationalLimitsGroupId1(selectedLimitGroups1)
-            .selectedOperationalLimitsGroupId2(selectedLimitGroups2)
-            .voltageLevelId2("v2")
-            .busOrBusbarSectionId2("bus2")
-            .lineSegments(List.of(new LineSegmentInfos(UUID.randomUUID().toString(), 1.0, "1", "50", null),
-                new LineSegmentInfos(UUID.randomUUID().toString(), 1.0, "1", null, 0.95)))
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-            .build();
+        return ModificationInfosFactory.buildLineCreationInBusBreaker(selectedLimitGroups1, selectedLimitGroups2);
     }
 
     @Test

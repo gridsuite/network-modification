@@ -13,6 +13,7 @@ import com.powsybl.iidm.network.OperationalLimitsGroup;
 import org.gridsuite.modification.dto.DeleteVoltageLevelOnLineInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.ModificationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -46,13 +47,7 @@ class DeleteVoltageLevelOnLineTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return DeleteVoltageLevelOnLineInfos.builder()
-               .stashed(false)
-               .lineToAttachTo1Id("l1")
-               .lineToAttachTo2Id("l2")
-               .replacingLine1Id("replacementLineId")
-               .replacingLine1Name("replacementLine")
-               .build();
+        return ModificationInfosFactory.buildDeleteVoltageLevelOnLine();
     }
 
     @Override
