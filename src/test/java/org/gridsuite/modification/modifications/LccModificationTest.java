@@ -27,15 +27,15 @@ import org.gridsuite.modification.dto.LccShuntCompensatorInfos;
 import org.gridsuite.modification.dto.LccShuntCompensatorModificationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.OperationType;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.UUID;
 
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_NAME;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LccModificationTest extends AbstractInjectionModificationTest {
@@ -47,7 +47,7 @@ class LccModificationTest extends AbstractInjectionModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildLccModification();
+        return EquipmentModificatonInfosFactory.buildLccModification();
     }
 
     private LccConverterStationModificationInfos buildLccConverterStationModificationInfos2WithNullInfos() {

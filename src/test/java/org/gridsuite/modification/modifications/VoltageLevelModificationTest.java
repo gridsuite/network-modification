@@ -17,7 +17,7 @@ import com.powsybl.iidm.network.extensions.Measurement;
 import com.powsybl.iidm.network.extensions.Measurements;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -29,8 +29,8 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_VOLTAGE_LEVEL_ERROR;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.MEASUREMENT_V_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.MEASUREMENT_V_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.MEASUREMENT_V_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.MEASUREMENT_V_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -48,7 +48,7 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildVoltageLevelModification();
+        return EquipmentModificatonInfosFactory.buildVoltageLevelModification();
     }
 
     @Override

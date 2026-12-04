@@ -19,7 +19,7 @@ import com.powsybl.iidm.network.util.BusbarSectionFinderTraverser;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.ModificationUtils;
 import org.gridsuite.modification.utils.NetworkCreation;
@@ -36,12 +36,12 @@ import static org.gridsuite.modification.error.NetworkModificationExceptionType.
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.TWO_WINDINGS_TRANSFORMER_NOT_FOUND;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.VOLTAGE_LEVEL_NOT_FOUND;
 import static org.gridsuite.modification.modifications.TwoWindingsTransformerModification.processPhaseTapRegulation;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PHASE_TAP_POSITION_MEASUREMENT;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.RATIO_TAP_POSITION_MEASUREMENT;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.TWT_MEASUREMENT_P_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.TWT_MEASUREMENT_P_VALUE;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.TWT_MEASUREMENT_Q_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.TWT_MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PHASE_TAP_POSITION_MEASUREMENT;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.RATIO_TAP_POSITION_MEASUREMENT;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.TWT_MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.TWT_MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.TWT_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.TWT_MEASUREMENT_Q_VALUE;
 import static org.gridsuite.modification.utils.NetworkUtil.createTwoWindingsTransformer;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,7 +60,7 @@ class TwoWindingsTransformerModificationTest extends AbstractNetworkModification
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildTwoWindingsTransformerModification();
+        return EquipmentModificatonInfosFactory.buildTwoWindingsTransformerModification();
     }
 
     @Override

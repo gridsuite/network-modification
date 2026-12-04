@@ -13,20 +13,16 @@ import com.powsybl.iidm.network.OperationalLimitsGroup;
 import com.powsybl.iidm.network.ValidationException;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
-import java.util.UUID;
+import java.util.*;
 
 import static org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability.SIDE1;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.BUS_NOT_FOUND;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_NAME;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.PROPERTY_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -90,11 +86,11 @@ class LineCreationInBusBreakerTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildLineCreationInBusBreaker();
+        return EquipmentCreationInfosFactory.buildLineCreationInBusBreaker();
     }
 
     private ModificationInfos buildModification(String selectedLimitGroups1, String selectedLimitGroups2) {
-        return ModificationInfosFactory.buildLineCreationInBusBreaker(selectedLimitGroups1, selectedLimitGroups2);
+        return EquipmentCreationInfosFactory.buildLineCreationInBusBreaker(selectedLimitGroups1, selectedLimitGroups2);
     }
 
     @Test

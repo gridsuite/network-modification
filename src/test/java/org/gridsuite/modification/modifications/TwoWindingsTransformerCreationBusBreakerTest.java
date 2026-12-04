@@ -12,9 +12,10 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.PhaseTapChanger;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.modification.dto.*;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
+
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -36,7 +37,7 @@ class TwoWindingsTransformerCreationBusBreakerTest extends AbstractNetworkModifi
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildTwoWindingsTransformerCreationBusBreaker();
+        return EquipmentCreationInfosFactory.buildTwoWindingsTransformerCreationBusBreaker();
     }
 
     @Override

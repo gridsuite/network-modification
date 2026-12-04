@@ -12,7 +12,7 @@ import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.*;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.CollectionUtils;
@@ -141,7 +141,7 @@ class BatteryModificationTest extends AbstractInjectionModificationTest {
 
     @Override
     protected BatteryModificationInfos buildModification() {
-        return ModificationInfosFactory.buildBatteryModification();
+        return EquipmentModificatonInfosFactory.buildBatteryModification();
     }
 
     @Override

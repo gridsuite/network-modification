@@ -10,9 +10,11 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.HvdcAngleDroopActivePowerControl;
 import com.powsybl.iidm.network.extensions.HvdcOperatorActivePowerRange;
-import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.dto.ConverterStationCreationInfos;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.dto.VscCreationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -39,7 +41,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildVscCreation();
+        return EquipmentCreationInfosFactory.buildVscCreation();
     }
 
     @Override
@@ -106,7 +108,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
         VscCreationInfos vscCreationInfos = (VscCreationInfos) buildModification();
         // not found voltage level
         vscCreationInfos.setEquipmentId("vscId");
-        ConverterStationCreationInfos converterStationCreationInfos = ModificationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
+        ConverterStationCreationInfos converterStationCreationInfos = EquipmentCreationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
         converterStationCreationInfos.setVoltageLevelId("notFoundVoltageLevelId");
         vscCreationInfos.setConverterStation2(converterStationCreationInfos);
         VscCreation vscCreation = (VscCreation) vscCreationInfos.toModification();
@@ -115,7 +117,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
         // invalid min max reactive limit
         vscCreationInfos = (VscCreationInfos) buildModification();
-        converterStationCreationInfos = ModificationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
+        converterStationCreationInfos = EquipmentCreationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
         converterStationCreationInfos.setConnectionPosition(35);
         converterStationCreationInfos.setReactiveCapabilityCurve(false);
         converterStationCreationInfos.setMinQ(Double.NaN);
@@ -126,7 +128,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
         assertEquals(new NetworkModificationException(CREATE_VSC_ERROR, "Vsc 'vsc1' : minimum reactive power is not set").getMessage(), exception.getMessage());
 
         vscCreationInfos = (VscCreationInfos) buildModification();
-        converterStationCreationInfos = ModificationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
+        converterStationCreationInfos = EquipmentCreationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
         converterStationCreationInfos.setConnectionPosition(66);
         converterStationCreationInfos.setReactiveCapabilityCurve(false);
         converterStationCreationInfos.setMaxQ(Double.NaN);
@@ -137,7 +139,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
         assertEquals(new NetworkModificationException(CREATE_VSC_ERROR, "Vsc 'vsc1' : maximum reactive power is not set").getMessage(), exception.getMessage());
 
         vscCreationInfos = (VscCreationInfos) buildModification();
-        converterStationCreationInfos = ModificationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
+        converterStationCreationInfos = EquipmentCreationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits();
         converterStationCreationInfos.setConnectionPosition(15);
         converterStationCreationInfos.setReactiveCapabilityCurve(false);
         converterStationCreationInfos.setMinQ(200.);
@@ -151,7 +153,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
         // invalid reactive capability curve limit
         vscCreationInfos = (VscCreationInfos) buildModification();
-        converterStationCreationInfos = ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve();
+        converterStationCreationInfos = EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve();
         converterStationCreationInfos.setConnectionPosition(55);
         converterStationCreationInfos.getReactiveCapabilityCurvePoints().getFirst().setP(Double.NaN);
         vscCreationInfos.setConverterStation1(converterStationCreationInfos);
@@ -169,8 +171,8 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
         VscCreationInfos vscCreationInfos6 = VscCreationInfos.builder()
             .equipmentId("hvdcLine2")
-            .converterStation1(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
-            .converterStation2(ModificationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits())
+            .converterStation1(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation2(EquipmentCreationInfosFactory.buildConverterStationCreationWithMinMaxReactiveLimits())
             .r(-1d)
             .build();
         VscCreation vscCreation6 = (VscCreation) vscCreationInfos6.toModification();
@@ -186,7 +188,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
                 .busOrBusbarSectionId("1B")
                 .voltageSetpoint(-100d)
                 .build())
-            .converterStation2(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation2(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
             .build();
         VscCreation vscCreation7 = (VscCreation) vscCreationInfos7.toModification();
         message = assertThrows(NetworkModificationException.class,
@@ -195,7 +197,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
         VscCreationInfos vscCreationInfos8 = VscCreationInfos.builder()
             .equipmentId("hvdcLine2")
-            .converterStation1(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation1(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
             .converterStation2(ConverterStationCreationInfos.builder()
                 .equipmentId("station2")
                 .voltageLevelId("v2")
@@ -211,8 +213,8 @@ class VscCreationTest extends AbstractNetworkModificationTest {
         VscCreationInfos vscCreationInfos9 = VscCreationInfos.builder()
             .equipmentId("hvdcLine2")
             .nominalV(-10d)
-            .converterStation1(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
-            .converterStation2(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation1(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation2(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
             .build();
         VscCreation vscCreation9 = (VscCreation) vscCreationInfos9.toModification();
         message = assertThrows(NetworkModificationException.class,
@@ -221,7 +223,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
         VscCreationInfos vscCreationInfos10 = VscCreationInfos.builder()
             .equipmentId("hvdcLine2")
-            .converterStation1(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation1(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
             .converterStation2(ConverterStationCreationInfos.builder()
                 .equipmentId("station2")
                 .voltageLevelId("v2")
@@ -236,7 +238,7 @@ class VscCreationTest extends AbstractNetworkModificationTest {
 
         VscCreationInfos vscCreationInfos11 = VscCreationInfos.builder()
             .equipmentId("hvdcLine2")
-            .converterStation2(ModificationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
+            .converterStation2(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
             .converterStation1(ConverterStationCreationInfos.builder()
                 .equipmentId("station2")
                 .voltageLevelId("v2")

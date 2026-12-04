@@ -14,7 +14,7 @@ import com.powsybl.iidm.network.extensions.Measurements;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -25,8 +25,8 @@ import java.util.UUID;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_SHUNT_COMPENSATOR_ERROR;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.SHUNT_COMPENSATOR_NOT_FOUND;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.SHUNT_MEASUREMENT_Q_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.SHUNT_MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.SHUNT_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.SHUNT_MEASUREMENT_Q_VALUE;
 import static org.gridsuite.modification.utils.NetworkUtil.createShuntCompensator;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -209,7 +209,7 @@ class ShuntCompensatorModificationTest extends AbstractInjectionModificationTest
     @Override
     protected ModificationInfos buildModification() {
         VoltageLevel v2 = getNetwork().getVoltageLevel("v2");
-        return ModificationInfosFactory.buildShuntCompensatorModification(v2);
+        return EquipmentModificatonInfosFactory.buildShuntCompensatorModification(v2);
     }
 
     @Override

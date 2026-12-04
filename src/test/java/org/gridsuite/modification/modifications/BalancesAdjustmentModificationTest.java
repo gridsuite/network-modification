@@ -14,7 +14,7 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.loadflow.LoadFlowParameters;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.*;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.Test;
@@ -55,7 +55,7 @@ class BalancesAdjustmentModificationTest extends AbstractNetworkModificationTest
 
     @Override
     protected BalancesAdjustmentModificationInfos buildModification() {
-        return ModificationInfosFactory.buildBalancesAdjustment();
+        return EquipmentModificatonInfosFactory.buildBalancesAdjustment();
     }
 
     @Override

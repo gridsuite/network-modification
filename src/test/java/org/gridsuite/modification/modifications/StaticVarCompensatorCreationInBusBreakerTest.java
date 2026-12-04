@@ -12,8 +12,9 @@ import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.StaticVarCompensatorCreationInfos;
 import org.gridsuite.modification.dto.VoltageRegulationType;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
+
 import java.util.Map;
 import java.util.UUID;
 
@@ -36,7 +37,7 @@ class StaticVarCompensatorCreationInBusBreakerTest extends AbstractNetworkModifi
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildStaticVarCompensatorCreationInBusBreaker();
+        return EquipmentCreationInfosFactory.buildStaticVarCompensatorCreationInBusBreaker();
     }
 
     @Override

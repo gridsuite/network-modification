@@ -14,7 +14,7 @@ import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.*;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.CollectionUtils;
@@ -26,14 +26,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_VSC_ERROR;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.WRONG_HVDC_ANGLE_DROOP_ACTIVE_POWER_CONTROL;
 import static org.gridsuite.modification.modifications.VscModification.ACTIVE_POWER_CONTROL_DROOP_P0_REQUIRED_ERROR_MSG;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_1_MEASUREMENT_P_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_1_MEASUREMENT_P_VALUE;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_1_MEASUREMENT_Q_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_1_MEASUREMENT_Q_VALUE;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_2_MEASUREMENT_P_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_2_MEASUREMENT_P_VALUE;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_2_MEASUREMENT_Q_VALID;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.CS_2_MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_1_MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_1_MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_1_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_1_MEASUREMENT_Q_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_2_MEASUREMENT_P_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_2_MEASUREMENT_P_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_2_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.CS_2_MEASUREMENT_Q_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -51,7 +51,7 @@ class VscModificationTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildVscModification();
+        return EquipmentModificatonInfosFactory.buildVscModification();
     }
 
     private static ConverterStationModificationInfos buildEmptyConverterStation() {
@@ -289,8 +289,8 @@ class VscModificationTest extends AbstractNetworkModificationTest {
         VscModificationInfos modificationInfos = VscModificationInfos.builder()
                 .stashed(false)
                 .equipmentId("hvdcLine")
-                .converterStation1(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
-                .converterStation2(ModificationInfosFactory.buildConverterStationModificationWithMinMaxReactiveLimits())
+                .converterStation1(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation2(EquipmentModificatonInfosFactory.buildConverterStationModificationWithMinMaxReactiveLimits())
                 .operatorActivePowerLimitFromSide2ToSide1(new AttributeModification<>(99.f, OperationType.SET))
                 .operatorActivePowerLimitFromSide1ToSide2(new AttributeModification<>(100.f, OperationType.SET))
                 .build();
@@ -428,8 +428,8 @@ class VscModificationTest extends AbstractNetworkModificationTest {
         Network network = getNetwork();
         VscModificationInfos vscModificationInfos = VscModificationInfos.builder()
                 .equipmentId("hvdcLine")
-                .converterStation1(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
-                .converterStation2(ModificationInfosFactory.buildConverterStationModificationWithMinMaxReactiveLimits())
+                .converterStation1(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation2(EquipmentModificatonInfosFactory.buildConverterStationModificationWithMinMaxReactiveLimits())
                 .r(new AttributeModification<>(-1d, OperationType.SET))
                 .build();
         VscModification vscModification = (VscModification) vscModificationInfos.toModification();
@@ -443,7 +443,7 @@ class VscModificationTest extends AbstractNetworkModificationTest {
                         .equipmentId("v1vsc")
                         .voltageSetpoint(new AttributeModification<>(-100d, OperationType.SET))
                         .build())
-                .converterStation2(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation2(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
                 .build();
         VscModification vscModification2 = (VscModification) vscModificationInfos2.toModification();
         message = assertThrows(NetworkModificationException.class,
@@ -452,7 +452,7 @@ class VscModificationTest extends AbstractNetworkModificationTest {
 
         VscModificationInfos vscModificationInfos3 = VscModificationInfos.builder()
                 .equipmentId("hvdcLine")
-                .converterStation1(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation1(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
                 .converterStation2(ConverterStationModificationInfos.builder()
                         .equipmentId("v1vsc")
                         .voltageSetpoint(new AttributeModification<>(-100d, OperationType.SET))
@@ -466,8 +466,8 @@ class VscModificationTest extends AbstractNetworkModificationTest {
         VscModificationInfos vscModificationInfos4 = VscModificationInfos.builder()
                 .equipmentId("hvdcLine")
                 .nominalV(new AttributeModification<>(-100d, OperationType.SET))
-                .converterStation1(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
-                .converterStation2(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation1(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation2(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
                 .build();
         VscModification vscModification4 = (VscModification) vscModificationInfos4.toModification();
         message = assertThrows(NetworkModificationException.class,
@@ -476,7 +476,7 @@ class VscModificationTest extends AbstractNetworkModificationTest {
 
         VscModificationInfos vscModificationInfos5 = VscModificationInfos.builder()
                 .equipmentId("hvdcLine")
-                .converterStation1(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation1(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
                 .converterStation2(ConverterStationModificationInfos.builder()
                         .equipmentId("v1vsc")
                         .lossFactor(new AttributeModification<>(-100f, OperationType.SET))
@@ -489,7 +489,7 @@ class VscModificationTest extends AbstractNetworkModificationTest {
 
         VscModificationInfos vscModificationInfos6 = VscModificationInfos.builder()
                 .equipmentId("hvdcLine")
-                .converterStation2(ModificationInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
+                .converterStation2(EquipmentModificatonInfosFactory.buildConverterStationModificationWithReactiveCapabilityCurve())
                 .converterStation1(ConverterStationModificationInfos.builder()
                         .equipmentId("v1vsc")
                         .lossFactor(new AttributeModification<>(-100f, OperationType.SET))

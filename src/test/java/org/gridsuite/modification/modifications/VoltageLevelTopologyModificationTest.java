@@ -16,7 +16,7 @@ import org.gridsuite.modification.dto.EquipmentAttributeModificationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.VoltageLevelTopologyModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 
@@ -38,7 +38,7 @@ class VoltageLevelTopologyModificationTest extends AbstractNetworkModificationTe
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildVoltageLevelTopologyModification();
+        return EquipmentModificatonInfosFactory.buildVoltageLevelTopologyModification();
     }
 
     @Override

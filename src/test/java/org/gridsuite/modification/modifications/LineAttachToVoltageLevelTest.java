@@ -10,13 +10,17 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.powsybl.iidm.network.Line;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.OperationalLimitsGroup;
-import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.dto.LineAttachToVoltageLevelInfos;
+import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
 
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.*;
 import static org.gridsuite.modification.utils.TestUtils.checkApplicationWithNamingStrategy;
@@ -70,7 +74,7 @@ class LineAttachToVoltageLevelTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildLineAttachToVoltageLevel();
+        return EquipmentCreationInfosFactory.buildLineAttachToVoltageLevel();
     }
 
     @Override
@@ -139,7 +143,7 @@ class LineAttachToVoltageLevelTest extends AbstractNetworkModificationTest {
         tryToCreateLineWithExistingId(tryWithNewLine2Id, "line3");
         // same test with "attachmentLine"
         LineAttachToVoltageLevelInfos tryWithEquipmentId = (LineAttachToVoltageLevelInfos) buildModification();
-        tryWithEquipmentId.setAttachmentLine(ModificationInfosFactory.buildAttachToVlAttachmentLine("line2"));
+        tryWithEquipmentId.setAttachmentLine(EquipmentCreationInfosFactory.buildAttachToVlAttachmentLine("line2"));
         tryToCreateLineWithExistingId(tryWithEquipmentId, "line2");
         // try to create an already existing VL
         LineAttachToVoltageLevelInfos tryWithAttachmentPointId = (LineAttachToVoltageLevelInfos) buildModification();

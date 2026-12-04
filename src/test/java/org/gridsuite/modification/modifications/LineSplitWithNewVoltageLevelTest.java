@@ -10,9 +10,11 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.VoltageLevel;
-import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.dto.LineSplitWithVoltageLevelInfos;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.dto.VoltageLevelCreationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.DummyNamingStrategy;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Assertions;
@@ -45,7 +47,7 @@ class LineSplitWithNewVoltageLevelTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildLineSplitWithNewVoltageLevel();
+        return EquipmentCreationInfosFactory.buildLineSplitWithNewVoltageLevel();
     }
 
     @Override
@@ -67,7 +69,7 @@ class LineSplitWithNewVoltageLevelTest extends AbstractNetworkModificationTest {
     }
 
     private VoltageLevelCreationInfos createVoltageLevel() {
-        return ModificationInfosFactory.buildLineSplitNewVoltageLevelCreationInfos();
+        return EquipmentCreationInfosFactory.buildLineSplitNewVoltageLevelCreationInfos();
     }
 
     @Test

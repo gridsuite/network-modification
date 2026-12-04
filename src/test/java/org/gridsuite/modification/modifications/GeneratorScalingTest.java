@@ -34,11 +34,11 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Stream;
 
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_1;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_2;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_3;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_4;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.FILTER_ID_5;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_2;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_3;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_4;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_5;
 import static org.gridsuite.modification.utils.TestUtils.assertLogMessage;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

@@ -13,7 +13,7 @@ import com.powsybl.iidm.network.TwoWindingsTransformer;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
-import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -39,11 +39,11 @@ class TwoWindingsTransformerCreationNodeBreakerTest extends AbstractNetworkModif
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationInfosFactory.buildTwoWindingsTransformerCreationNodeBreaker();
+        return EquipmentCreationInfosFactory.buildTwoWindingsTransformerCreationNodeBreaker();
     }
 
     private ModificationInfos buildModificationWithInvalidSelectedLimitGroups() {
-        return ModificationInfosFactory.buildTwoWindingsTransformerCreationNodeBreaker("invalid1", "invalid2");
+        return EquipmentCreationInfosFactory.buildTwoWindingsTransformerCreationNodeBreaker("invalid1", "invalid2");
     }
 
     @Override
