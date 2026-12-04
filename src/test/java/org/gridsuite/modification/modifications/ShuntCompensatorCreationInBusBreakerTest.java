@@ -8,15 +8,12 @@ package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.powsybl.iidm.network.Network;
-import com.powsybl.iidm.network.extensions.ConnectablePosition;
-import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.ShuntCompensatorCreationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
-import java.time.Instant;
-import java.time.temporal.ChronoUnit;
-import java.util.List;
+
 import java.util.Map;
 import java.util.UUID;
 
@@ -45,20 +42,7 @@ class ShuntCompensatorCreationInBusBreakerTest extends AbstractNetworkModificati
 
     @Override
     protected ModificationInfos buildModification() {
-        return ShuntCompensatorCreationInfos.builder()
-            .stashed(false)
-            .date(Instant.now().truncatedTo(ChronoUnit.MICROS))
-            .equipmentId("shuntOneId")
-            .equipmentName("hopOne")
-            .maximumSectionCount(10)
-            .sectionCount(6)
-            .maxSusceptance(0.)
-            .voltageLevelId("v2")
-            .busOrBusbarSectionId("bus2")
-            .connectionName("cn2")
-            .connectionDirection(ConnectablePosition.Direction.UNDEFINED)
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .build();
+        return EquipmentCreationInfosFactory.buildShuntCompensatorCreationInBusBreaker();
     }
 
     @Override

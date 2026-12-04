@@ -16,6 +16,7 @@ import com.powsybl.iidm.network.impl.NetworkFactoryImpl;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.OperatingStatusModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.gridsuite.modification.utils.TestUtils;
@@ -69,11 +70,7 @@ class OperatingStatusModificationLockoutLineTest extends AbstractNetworkModifica
 
     @Override
     protected ModificationInfos buildModification() {
-        return OperatingStatusModificationInfos.builder()
-                .stashed(false)
-                .equipmentId(TARGET_LINE_ID)
-                .energizedVoltageLevelId("energizedVoltageLevelId")
-                .action(OperatingStatusModificationInfos.ActionType.LOCKOUT).build();
+        return ModificationInfosFactory.buildOperatingStatusModificationLockoutLine();
     }
 
     @Override

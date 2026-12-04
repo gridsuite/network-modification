@@ -17,6 +17,7 @@ import com.powsybl.iidm.network.extensions.Measurement;
 import com.powsybl.iidm.network.extensions.Measurements;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
@@ -28,6 +29,8 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_VOLTAGE_LEVEL_ERROR;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.MEASUREMENT_V_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.MEASUREMENT_V_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -37,8 +40,6 @@ import static org.junit.jupiter.api.Assertions.*;
 class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
     private static final String PROPERTY_NAME = "property-name";
     private static final String PROPERTY_VALUE = "property-value";
-    private static final Double MEASUREMENT_V_VALUE = 400.0;
-    private static final Boolean MEASUREMENT_V_VALID = true;
 
     @Override
     protected Network createNetwork(UUID networkUuid) {
@@ -47,23 +48,7 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return VoltageLevelModificationInfos.builder()
-                .stashed(false)
-                .equipmentId("v1")
-                .equipmentName(new AttributeModification<>("test 1", OperationType.SET))
-                .nominalV(new AttributeModification<>(420D, OperationType.SET))
-                .lowVoltageLimit(new AttributeModification<>(30D, OperationType.SET))
-                .highVoltageLimit(new AttributeModification<>(50D, OperationType.SET))
-                .ipMax(new AttributeModification<>(0.8, OperationType.SET))
-                .ipMin(new AttributeModification<>(0.7, OperationType.SET))
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .busbarSectionVMeasurements(List.of(
-                    BusbarSectionVMeasurementInfos.builder()
-                        .busbarSectionId("1.1")
-                        .vMeasurementValue(new AttributeModification<>(MEASUREMENT_V_VALUE, OperationType.SET))
-                        .vMeasurementValidity(new AttributeModification<>(MEASUREMENT_V_VALID, OperationType.SET))
-                        .build()))
-                .build();
+        return EquipmentModificatonInfosFactory.buildVoltageLevelModification();
     }
 
     @Override

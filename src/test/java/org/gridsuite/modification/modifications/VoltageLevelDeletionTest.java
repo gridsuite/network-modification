@@ -7,10 +7,9 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.Network;
-import org.gridsuite.modification.dto.EquipmentDeletionInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentDeletionInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 
 import java.util.Map;
@@ -30,11 +29,7 @@ class VoltageLevelDeletionTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return EquipmentDeletionInfos.builder()
-                .stashed(false)
-                .equipmentType(IdentifiableType.VOLTAGE_LEVEL)
-                .equipmentId("v1")
-                .build();
+        return EquipmentDeletionInfosFactory.buildVoltageLevelDeletion();
     }
 
     @Override

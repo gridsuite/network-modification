@@ -9,11 +9,11 @@ package org.gridsuite.modification.modifications;
 import com.powsybl.commons.PowsyblException;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.iidm.network.Generator;
-import com.powsybl.iidm.network.LoadType;
 import com.powsybl.iidm.network.Network;
 import org.gridsuite.modification.ModificationType;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.modifications.utils.factories.CompositeInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.ModificationCreation;
 import org.gridsuite.modification.utils.NetworkCreation;
@@ -72,10 +72,10 @@ class CompositeModificationsTest extends AbstractNetworkModificationTest {
                 .withMessageTemplate("test")
                 .build());
         // regular throwing exception netmod
-        GeneratorCreation throwingExceptionNetMod = (GeneratorCreation) buildThrowingModification().toModification(null);
+        GeneratorCreation throwingExceptionNetMod = (GeneratorCreation) CompositeInfosFactory.buildThrowingModification().toModification(null);
         assertThrows(PowsyblException.class, () -> throwingExceptionNetMod.apply(network));
         // but doesn't throw once inside a composite modification
-        compositeModificationInfos.setModificationsInfos(List.of(buildThrowingModification()));
+        compositeModificationInfos.setModificationsInfos(List.of(CompositeInfosFactory.buildThrowingModification()));
         CompositeModification netmodContainingError = (CompositeModification) compositeModificationInfos.toModification(null);
         assertDoesNotThrow(() -> netmodContainingError.apply(network, report));
         // but the thrown message is inside the report :
@@ -168,12 +168,6 @@ class CompositeModificationsTest extends AbstractNetworkModificationTest {
         assertEquals("baseline name", gen.getOptionalName().orElseThrow());
     }
 
-    private GeneratorCreationInfos buildThrowingModification() {
-        return ModificationCreation.getCreationGenerator(
-                "v1", "idGenerator", "nameGenerator", "1B", "v2load", "LOAD", "v1"
-        );
-    }
-
     @Override
     protected Network createNetwork(UUID networkUuid) {
         return NetworkCreation.create(networkUuid, false);
@@ -181,41 +175,7 @@ class CompositeModificationsTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        List<ModificationInfos> modifications = List.of(
-                CompositeModificationInfos.builder()
-                        .activated(true)
-                        .name("sub composite 1")
-                        .modificationsInfos(
-                                List.of(
-                                        ModificationCreation.getModificationGenerator("idGenerator", "other idGenerator name"),
-                                        // this should throw an error but not stop the execution of the composite modification and all the other content
-                                        buildThrowingModification()
-                                )
-                        ).build(),
-                ModificationCreation.getModificationGenerator("idGenerator", "new idGenerator name"),
-                ModificationCreation.getCreationLoad("v1", "idLoad", "nameLoad", "1.1", LoadType.UNDEFINED),
-                ModificationCreation.getCreationBattery("v1", "idBattery", "nameBattery", "1.1"),
-                // test of a composite modification inside a composite modification inside a composite modification
-                CompositeModificationInfos.builder()
-                        .activated(true)
-                        .name("sub composite 2")
-                        .modificationsInfos(
-                                List.of(
-                                        CompositeModificationInfos.builder()
-                                                .activated(true)
-                                                .name("sub sub composite")
-                                                .modificationsInfos(
-                                                        List.of(ModificationCreation.getModificationGenerator("idGenerator", "other idGenerator name again"))
-                                                ).build(),
-                                        ModificationCreation.getModificationGenerator("idGenerator", "even newer idGenerator name")
-                                )
-                        ).build()
-        );
-        return CompositeModificationInfos.builder()
-                .name("main composite")
-                .modificationsInfos(modifications)
-                .stashed(false)
-                .build();
+        return CompositeInfosFactory.buildCompositeModification();
     }
 
     @Override
