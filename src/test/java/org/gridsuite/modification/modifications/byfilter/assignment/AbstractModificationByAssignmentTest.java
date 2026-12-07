@@ -14,16 +14,13 @@ import org.gridsuite.filter.report.FilterReportResourceBundle;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.context.FilterLoader;
 import org.gridsuite.modification.context.ModificationContext;
-import org.gridsuite.modification.dto.FilterInfos;
 import org.gridsuite.modification.dto.ModificationByAssignmentInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.*;
 import org.gridsuite.modification.dto.byfilter.equipmentfield.BatteryField;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.PropertyField;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
 import org.gridsuite.modification.modifications.byfilter.ModificationByAssignment;
-import org.gridsuite.modification.modifications.data.assignment.DataType;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.gridsuite.modification.utils.TestUtils;
@@ -34,27 +31,15 @@ import org.mockito.MockitoAnnotations;
 import java.time.Instant;
 import java.util.*;
 
+import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.filter1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.spy;
 
 /**
  * @author Thang PHAM <quyet-thang.pham at rte-france.com>
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 abstract class AbstractModificationByAssignmentTest extends AbstractNetworkModificationTest {
-    protected static final UUID FILTER_ID_1 = UUID.randomUUID();
-    protected static final UUID FILTER_ID_2 = UUID.randomUUID();
-    protected static final UUID FILTER_ID_3 = UUID.randomUUID();
-    protected static final UUID FILTER_ID_4 = UUID.randomUUID();
-    protected static final UUID FILTER_ID_5 = UUID.randomUUID();
-    protected static final UUID FILTER_ID_6 = UUID.randomUUID();
-    protected final FilterInfos filter1 = new FilterInfos(FILTER_ID_1, "filter1");
-    protected final FilterInfos filter2 = new FilterInfos(FILTER_ID_2, "filter2");
-    protected final FilterInfos filter3 = new FilterInfos(FILTER_ID_3, "filter3");
-    protected final FilterInfos filter4 = new FilterInfos(FILTER_ID_4, "filter4");
-    protected final FilterInfos filter5 = new FilterInfos(FILTER_ID_5, "filter5");
-    protected final FilterInfos filter6 = new FilterInfos(FILTER_ID_6, "filter6");
+
     protected final ReportNode reportNode = ReportNode.newRootReportNode()
             .withResourceBundles(NetworkModificationReportResourceBundle.BASE_NAME, FilterReportResourceBundle.BASE_NAME)
             .withMessageTemplate("test")
@@ -87,16 +72,6 @@ abstract class AbstractModificationByAssignmentTest extends AbstractNetworkModif
     }
 
     @Override
-    protected ModificationByAssignmentInfos buildModification() {
-        return ModificationByAssignmentInfos.builder()
-                .equipmentType(getIdentifiableType())
-                .assignmentInfosList(getAssignmentInfos())
-                .stashed(false)
-                .date(Instant.now())
-                .build();
-    }
-
-    @Override
     protected void checkModification() {
     }
 
@@ -107,17 +82,6 @@ abstract class AbstractModificationByAssignmentTest extends AbstractNetworkModif
     }
 
     protected abstract void createEquipments();
-
-    protected List<AssignmentInfos<?>> getAssignmentInfos() {
-        PropertyAssignmentInfos spyAssignmentInfos = spy(PropertyAssignmentInfos.builder()
-                .editedField(PropertyField.FREE_PROPERTIES.name())
-                .propertyName("propertyName")
-                .value("propertyValue")
-                .filters(List.of(filter1))
-                .build());
-        doReturn(DataType.PROPERTY).when(spyAssignmentInfos).getDataType();
-        return new ArrayList<>(List.of(spyAssignmentInfos));
-    }
 
     protected abstract IdentifiableType getIdentifiableType();
 

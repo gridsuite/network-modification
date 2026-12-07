@@ -9,17 +9,16 @@ package org.gridsuite.modification.modifications.byfilter.assignment;
 import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.LoadType;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.EnumAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.LoadField;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_2;
 import static org.gridsuite.modification.utils.NetworkUtil.createLoad;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -51,29 +50,8 @@ class LoadModificationByAssignmentTest extends AbstractModificationByAssignmentT
     }
 
     @Override
-    protected List<AssignmentInfos<?>> getAssignmentInfos() {
-        DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-                .editedField(LoadField.ACTIVE_POWER_SET_POINT.name())
-                .value(25.)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos2 = DoubleAssignmentInfos.builder()
-                .editedField(LoadField.REACTIVE_POWER_SET_POINT.name())
-                .value(2.5)
-                .filters(List.of(filter2))
-                .build();
-
-        EnumAssignmentInfos assignmentInfos3 = EnumAssignmentInfos.builder()
-                .editedField(LoadField.LOAD_TYPE.name())
-                .value(LoadType.AUXILIARY.name())
-                .filters(List.of(filter1))
-                .build();
-
-        List<AssignmentInfos<?>> infosList = super.getAssignmentInfos();
-        infosList.addAll(List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3));
-
-        return infosList;
+    protected ModificationInfos buildModification() {
+        return ModificationByAssignmentInfosFactory.buildLoadModificationByAssignmentInfos();
     }
 
     @Override

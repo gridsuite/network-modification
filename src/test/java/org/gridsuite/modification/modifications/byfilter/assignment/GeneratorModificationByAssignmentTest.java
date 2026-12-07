@@ -10,11 +10,8 @@ import com.powsybl.iidm.network.Generator;
 import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.extensions.*;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.FilterInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.BooleanAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.GeneratorField;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 
 import java.util.List;
@@ -24,6 +21,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_GENERATOR_ERROR;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.gridsuite.modification.utils.NetworkUtil.createGenerator;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -43,6 +41,7 @@ class GeneratorModificationByAssignmentTest extends AbstractModificationByAssign
     private static final String GENERATOR_ID_9 = "gen9";
     private static final String GENERATOR_ID_10 = "gen10";
     private static final String GENERATOR_ID_11 = "gen11";
+
     private static final Map<UUID, Set<String>> FILTER_MAPPING = Map.of(
             FILTER_ID_1, Set.of(GENERATOR_ID_1, GENERATOR_ID_2),
             FILTER_ID_2, Set.of(GENERATOR_ID_3, GENERATOR_ID_4),
@@ -138,153 +137,8 @@ class GeneratorModificationByAssignmentTest extends AbstractModificationByAssign
     }
 
     @Override
-    protected List<AssignmentInfos<?>> getAssignmentInfos() {
-
-        DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.REACTIVE_POWER_SET_POINT.name())
-                .value(50.)
-                .filters(List.of(filter1, filter2))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos2 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.DROOP.name())
-                .value(2.)
-                .filters(List.of(filter3))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos3 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.RATED_NOMINAL_POWER.name())
-                .value(2.)
-                .filters(List.of(filter5))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos4 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.MARGINAL_COST.name())
-                .value(2.)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos5 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.VOLTAGE_SET_POINT.name())
-                .value(2.)
-                .filters(List.of(filter4))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos6 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.PLANNED_ACTIVE_POWER_SET_POINT.name())
-                .value(10.)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos7 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.MINIMUM_ACTIVE_POWER.name())
-                .value(2.)
-                .filters(List.of(filter1, filter2))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos8 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.PLANNED_OUTAGE_RATE.name())
-                .value(0.1)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos9 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.FORCED_OUTAGE_RATE.name())
-                .value(0.05)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos10 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.MAXIMUM_ACTIVE_POWER.name())
-                .value(300.)
-                .filters(List.of(filter1, filter2, filter3, filter4, filter5))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos11 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.TRANSIENT_REACTANCE.name())
-                .value(0.2)
-                .filters(List.of(filter2))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos12 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.STEP_UP_TRANSFORMER_REACTANCE.name())
-                .value(0.3)
-                .filters(List.of(filter2))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos13 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.Q_PERCENT.name())
-                .value(0.25)
-                .filters(List.of(filter4))
-                .build();
-
-        BooleanAssignmentInfos assignmentInfos14 = BooleanAssignmentInfos.builder()
-                .editedField(GeneratorField.VOLTAGE_REGULATOR_ON.name())
-                .value(true)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos15 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.TRANSIENT_REACTANCE.name())
-                .value(Double.NaN)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos16 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.STEP_UP_TRANSFORMER_REACTANCE.name())
-                .value(Double.NaN)
-                .filters(List.of(filter1))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos17 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.PLANNED_OUTAGE_RATE.name())
-                .value(10.)
-                .filters(List.of(filter6))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos18 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.FORCED_OUTAGE_RATE.name())
-                .value(11.)
-                .filters(List.of(filter6))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos19 = DoubleAssignmentInfos.builder()
-                .editedField(GeneratorField.Q_PERCENT.name())
-                .value(120.)
-                .filters(List.of(filter6))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos20 = DoubleAssignmentInfos.builder()
-            .editedField(GeneratorField.Q_PERCENT.name())
-            .value(120.)
-            .filters(List.of(new FilterInfos(UUID.randomUUID(), "filterNotFound")))
-            .build();
-
-        List<AssignmentInfos<?>> infosList = super.getAssignmentInfos();
-        infosList.addAll(List.of(
-                assignmentInfos1,
-                assignmentInfos2,
-                assignmentInfos3,
-                assignmentInfos4,
-                assignmentInfos5,
-                assignmentInfos6,
-                assignmentInfos7,
-                assignmentInfos8,
-                assignmentInfos9,
-                assignmentInfos10,
-                assignmentInfos11,
-                assignmentInfos12,
-                assignmentInfos13,
-                assignmentInfos14,
-                assignmentInfos15,
-                assignmentInfos16,
-                assignmentInfos17,
-                assignmentInfos18,
-                assignmentInfos19,
-                assignmentInfos20
-        ));
-
-        return infosList;
+    protected ModificationInfos buildModification() {
+        return ModificationByAssignmentInfosFactory.buildGeneratorModificationByAssignmentInfos();
     }
 
     @Override

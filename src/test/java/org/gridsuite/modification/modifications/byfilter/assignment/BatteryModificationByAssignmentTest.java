@@ -13,16 +13,14 @@ import com.powsybl.iidm.network.extensions.ActivePowerControlAdder;
 import com.powsybl.iidm.network.extensions.BatteryShortCircuit;
 import com.powsybl.iidm.network.extensions.VoltageRegulation;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.BooleanAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.BatteryField;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.gridsuite.modification.utils.NetworkUtil.createBattery;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -67,72 +65,8 @@ class BatteryModificationByAssignmentTest extends AbstractModificationByAssignme
     }
 
     @Override
-    protected List<AssignmentInfos<?>> getAssignmentInfos() {
-        DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1, filter2))
-                .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
-                .value(80.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos2 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter3))
-                .editedField(BatteryField.MINIMUM_ACTIVE_POWER.name())
-                .value(30.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos3 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter5))
-                .editedField(BatteryField.ACTIVE_POWER_SET_POINT.name())
-                .value(75.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos4 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(BatteryField.REACTIVE_POWER_SET_POINT.name())
-                .value(2.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos5 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(BatteryField.DROOP.name())
-                .value(2.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos6 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(BatteryField.TRANSIENT_REACTANCE.name())
-                .value(3.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos7 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(BatteryField.STEP_UP_TRANSFORMER_REACTANCE.name())
-                .value(4.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos8 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(BatteryField.VOLTAGE_SET_POINT.name())
-                .value(400.)
-                .build();
-
-        BooleanAssignmentInfos assignmentInfos9 = BooleanAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(BatteryField.VOLTAGE_REGULATOR_ON.name())
-                .value(true)
-                .build();
-
-        BooleanAssignmentInfos assignmentInfos10 = BooleanAssignmentInfos.builder()
-                .filters(List.of(filter2))
-                .editedField(BatteryField.VOLTAGE_REGULATOR_ON.name())
-                .value(null)
-                .build();
-
-        List<AssignmentInfos<?>> infosList = super.getAssignmentInfos();
-        infosList.addAll(List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3, assignmentInfos4,
-                assignmentInfos5, assignmentInfos6, assignmentInfos7, assignmentInfos8, assignmentInfos9, assignmentInfos10));
-
-        return infosList;
+    protected ModificationInfos buildModification() {
+        return ModificationByAssignmentInfosFactory.buildBatteryModificationByAssignmentInfos();
     }
 
     @Override

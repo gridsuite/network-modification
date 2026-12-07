@@ -24,6 +24,7 @@ public final class FactoriesConstants {
     public static final UUID FILTER_ID_3 = UUID.randomUUID();
     public static final UUID FILTER_ID_4 = UUID.randomUUID();
     public static final UUID FILTER_ID_5 = UUID.randomUUID();
+    public static final UUID FILTER_ID_6 = UUID.randomUUID();
     public static final Double LINE_MEASUREMENT_P_VALUE = 10.0;
     public static final Double LINE_MEASUREMENT_Q_VALUE = -10.0;
     public static final Boolean LINE_MEASUREMENT_P_VALID = true;

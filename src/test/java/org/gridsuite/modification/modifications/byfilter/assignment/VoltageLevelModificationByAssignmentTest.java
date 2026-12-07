@@ -12,9 +12,8 @@ import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuitAdder;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.VoltageLevelField;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 
 import java.util.List;
@@ -23,6 +22,7 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_VOLTAGE_LEVEL_ERROR;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -98,66 +98,6 @@ class VoltageLevelModificationByAssignmentTest extends AbstractModificationByAss
     }
 
     @Override
-    protected List<AssignmentInfos<?>> getAssignmentInfos() {
-        DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-            .editedField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name())
-            .value(10.)
-            .filters(List.of(filter1, filter2))
-            .build();
-
-        DoubleAssignmentInfos assignmentInfos2 = DoubleAssignmentInfos.builder()
-            .editedField(VoltageLevelField.HIGH_VOLTAGE_LIMIT.name())
-            .value(120.)
-            .filters(List.of(filter3))
-            .build();
-
-        DoubleAssignmentInfos assignmentInfos3 = DoubleAssignmentInfos.builder()
-            .editedField(VoltageLevelField.NOMINAL_VOLTAGE.name())
-            .value(150.)
-            .filters(List.of(filter4))
-            .build();
-
-        DoubleAssignmentInfos assignmentInfos4 = DoubleAssignmentInfos.builder()
-                .editedField(VoltageLevelField.LOW_SHORT_CIRCUIT_CURRENT_LIMIT.name())
-                .value(2.)
-                .filters(List.of(filter5))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos5 = DoubleAssignmentInfos.builder()
-                .editedField(VoltageLevelField.HIGH_SHORT_CIRCUIT_CURRENT_LIMIT.name())
-                .value(80.)
-                .filters(List.of(filter4, filter5))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos6 = DoubleAssignmentInfos.builder()
-                .editedField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name())
-                .value(440.)
-                .filters(List.of(filter6))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos7 = DoubleAssignmentInfos.builder()
-                .editedField(VoltageLevelField.HIGH_VOLTAGE_LIMIT.name())
-                .value(360.)
-                .filters(List.of(filter6))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos8 = DoubleAssignmentInfos.builder()
-                .editedField(VoltageLevelField.LOW_SHORT_CIRCUIT_CURRENT_LIMIT.name())
-                .value(220.)
-                .filters(List.of(filter6))
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos9 = DoubleAssignmentInfos.builder()
-                .editedField(VoltageLevelField.HIGH_SHORT_CIRCUIT_CURRENT_LIMIT.name())
-                .value(80.)
-                .filters(List.of(filter6))
-                .build();
-
-        return List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3, assignmentInfos4, assignmentInfos5,
-                assignmentInfos6, assignmentInfos7, assignmentInfos8, assignmentInfos9);
-    }
-
-    @Override
     protected IdentifiableType getIdentifiableType() {
         return IdentifiableType.VOLTAGE_LEVEL;
     }
@@ -165,6 +105,11 @@ class VoltageLevelModificationByAssignmentTest extends AbstractModificationByAss
     @Override
     protected EquipmentType getEquipmentType() {
         return EquipmentType.VOLTAGE_LEVEL;
+    }
+
+    @Override
+    protected ModificationInfos buildModification() {
+        return ModificationByAssignmentInfosFactory.buildVoltageLevelModificationByAssignmentInfos();
     }
 
     @Override
