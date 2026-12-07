@@ -18,14 +18,13 @@ import java.time.Instant;
 import java.util.List;
 
 import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.*;
 
 /**
  * @author Bassel El Cheikh <bassel.el-cheikh_externe at rte-france.com>
  */
-public class ModificationByFormulaInfosFactory {
+public class ByFormulaModificationInfosFactory {
 
-    private ModificationByFormulaInfosFactory() {}
+    private ByFormulaModificationInfosFactory() {}
 
     private static ByFormulaModificationInfos buildModification(IdentifiableType identifiableType,
                                                                 List<FormulaInfos> formulaInfosList) {

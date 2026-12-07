@@ -14,7 +14,7 @@ import com.powsybl.iidm.network.extensions.BatteryShortCircuit;
 import com.powsybl.iidm.network.extensions.VoltageRegulation;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
 import java.util.Map;
 import java.util.Set;
@@ -66,7 +66,7 @@ class BatteryModificationByAssignmentTest extends AbstractModificationByAssignme
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByAssignmentInfosFactory.buildBatteryModificationByAssignmentInfos();
+        return ByAssignmentModificationInfosFactory.buildBatteryModificationByAssignmentInfos();
     }
 
     @Override

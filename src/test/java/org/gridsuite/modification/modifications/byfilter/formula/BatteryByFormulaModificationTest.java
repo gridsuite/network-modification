@@ -11,7 +11,7 @@ import com.powsybl.iidm.network.extensions.ActivePowerControl;
 import com.powsybl.iidm.network.extensions.ActivePowerControlAdder;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByFormulaInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 
 import java.util.Map;
 import java.util.Set;
@@ -64,7 +64,7 @@ class BatteryByFormulaModificationTest extends AbstractByFormulaModificationTest
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByFormulaInfosFactory.buildBatteryByFormulaModificationInfos();
+        return ByFormulaModificationInfosFactory.buildBatteryByFormulaModificationInfos();
     }
 
     @Override

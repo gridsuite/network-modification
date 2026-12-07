@@ -10,7 +10,7 @@ import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.LoadType;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
 import java.util.Map;
 import java.util.Set;
@@ -51,7 +51,7 @@ class LoadModificationByAssignmentTest extends AbstractModificationByAssignmentT
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByAssignmentInfosFactory.buildLoadModificationByAssignmentInfos();
+        return ByAssignmentModificationInfosFactory.buildLoadModificationByAssignmentInfos();
     }
 
     @Override

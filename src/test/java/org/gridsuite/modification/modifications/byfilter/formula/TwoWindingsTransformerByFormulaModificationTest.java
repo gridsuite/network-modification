@@ -15,7 +15,7 @@ import org.gridsuite.modification.dto.byfilter.equipmentfield.TwoWindingsTransfo
 import org.gridsuite.modification.dto.byfilter.formula.FormulaInfos;
 import org.gridsuite.modification.modifications.data.assignment.Operator;
 import org.gridsuite.modification.modifications.data.assignment.ReferenceFieldOrValue;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByFormulaInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.Test;
 
@@ -188,7 +188,7 @@ class TwoWindingsTransformerByFormulaModificationTest extends AbstractByFormulaM
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByFormulaInfosFactory.buildTwoWindingsTransformerByFormulaModificationInfos();
+        return ByFormulaModificationInfosFactory.buildTwoWindingsTransformerByFormulaModificationInfos();
     }
 
     @Override

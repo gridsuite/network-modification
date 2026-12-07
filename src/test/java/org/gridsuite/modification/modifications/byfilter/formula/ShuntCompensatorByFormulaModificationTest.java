@@ -12,7 +12,7 @@ import com.powsybl.iidm.network.ShuntCompensatorLinearModel;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByFormulaInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 
 import java.util.Map;
 import java.util.Set;
@@ -54,7 +54,7 @@ class ShuntCompensatorByFormulaModificationTest extends AbstractByFormulaModific
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByFormulaInfosFactory.buildShuntCompensatorByFormulaModificationInfos();
+        return ByFormulaModificationInfosFactory.buildShuntCompensatorByFormulaModificationInfos();
     }
 
     @Override

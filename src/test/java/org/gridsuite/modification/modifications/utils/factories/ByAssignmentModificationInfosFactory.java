@@ -29,12 +29,12 @@ import static org.mockito.Mockito.spy;
 /**
  * @author Bassel El Cheikh <bassel.el-cheikh_externe at rte-france.com>
  */
-public class ModificationByAssignmentInfosFactory {
+public class ByAssignmentModificationInfosFactory {
 
     public static final Double NEW_POWER_MEASUREMENT_VALUE = 25.;
     public static final boolean NEW_POWER_MEASUREMENT_VALIDITY = false;
 
-    private ModificationByAssignmentInfosFactory() {
+    private ByAssignmentModificationInfosFactory() {
 
     }
 

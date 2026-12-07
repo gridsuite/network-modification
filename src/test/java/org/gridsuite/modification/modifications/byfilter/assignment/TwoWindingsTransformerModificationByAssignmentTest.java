@@ -15,7 +15,7 @@ import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.IntegerAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.equipmentfield.TwoWindingsTransformerField;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.Test;
 
@@ -211,7 +211,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByAssignmentInfosFactory.buildTwoWindingsTransformerModificationByAssignmentInfos();
+        return ByAssignmentModificationInfosFactory.buildTwoWindingsTransformerModificationByAssignmentInfos();
     }
 
     @Override

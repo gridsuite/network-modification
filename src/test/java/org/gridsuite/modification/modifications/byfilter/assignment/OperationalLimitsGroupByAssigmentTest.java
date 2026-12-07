@@ -12,7 +12,7 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.Assertions;
 
@@ -83,7 +83,7 @@ public class OperationalLimitsGroupByAssigmentTest extends AbstractModificationB
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByAssignmentInfosFactory.buildOperatingLimitsGroupsModificationByAssignmentInfos();
+        return ByAssignmentModificationInfosFactory.buildOperatingLimitsGroupsModificationByAssignmentInfos();
     }
 
     @Override

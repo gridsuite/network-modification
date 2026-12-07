@@ -11,7 +11,7 @@ import com.powsybl.iidm.network.Line;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
 import java.util.Map;
 import java.util.Set;
@@ -88,7 +88,7 @@ class LineModificationByAssignmentTest extends AbstractModificationByAssignmentT
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByAssignmentInfosFactory.buildLineModificationByAssignmentInfos();
+        return ByAssignmentModificationInfosFactory.buildLineModificationByAssignmentInfos();
     }
 
     @Override

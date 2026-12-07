@@ -13,7 +13,7 @@ import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuitAdder;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByFormulaInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 
 import java.util.List;
@@ -103,7 +103,7 @@ class VoltageLevelByFormulaModificationTest extends AbstractByFormulaModificatio
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByFormulaInfosFactory.buildVoltageLevelByFormulaModificationInfos();
+        return ByFormulaModificationInfosFactory.buildVoltageLevelByFormulaModificationInfos();
     }
 
     @Override

@@ -12,7 +12,7 @@ import com.powsybl.iidm.network.extensions.Measurement;
 import com.powsybl.iidm.network.extensions.Measurements;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
 import java.util.Map;
 import java.util.Set;
@@ -20,8 +20,8 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.NEW_POWER_MEASUREMENT_VALIDITY;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.NEW_POWER_MEASUREMENT_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory.NEW_POWER_MEASUREMENT_VALIDITY;
+import static org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory.NEW_POWER_MEASUREMENT_VALUE;
 import static org.gridsuite.modification.utils.MeasurementUtils.getExistingMeasurement;
 import static org.gridsuite.modification.utils.NetworkUtil.createStaticVarCompensator;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -50,7 +50,7 @@ class StaticVarCompensatorModificationByAssignmentTest extends AbstractModificat
 
     @Override
     protected ModificationInfos buildModification() {
-        return ModificationByAssignmentInfosFactory.buildStaticVarCompensatorModificationByAssignmentInfos();
+        return ByAssignmentModificationInfosFactory.buildStaticVarCompensatorModificationByAssignmentInfos();
     }
 
     @Override
