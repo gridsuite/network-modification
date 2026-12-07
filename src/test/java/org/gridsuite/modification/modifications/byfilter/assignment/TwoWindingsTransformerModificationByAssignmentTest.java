@@ -22,8 +22,6 @@ import org.junit.jupiter.api.Test;
 import java.util.*;
 
 import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.filter1;
-import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.filter4;
 import static org.gridsuite.modification.utils.NetworkUtil.createTwoWindingsTransformer;
 import static org.junit.jupiter.api.Assertions.*;
 

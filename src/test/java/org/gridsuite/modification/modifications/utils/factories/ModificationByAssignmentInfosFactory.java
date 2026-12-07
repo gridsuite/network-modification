@@ -29,15 +29,7 @@ import static org.mockito.Mockito.spy;
 /**
  * @author Bassel El Cheikh <bassel.el-cheikh_externe at rte-france.com>
  */
-
 public class ModificationByAssignmentInfosFactory {
-
-    public static final FilterInfos filter1 = new FilterInfos(FILTER_ID_1, "filter1");
-    public static final FilterInfos filter2 = new FilterInfos(FILTER_ID_2, "filter2");
-    public static final FilterInfos filter3 = new FilterInfos(FILTER_ID_3, "filter3");
-    public static final FilterInfos filter4 = new FilterInfos(FILTER_ID_4, "filter4");
-    public static final FilterInfos filter5 = new FilterInfos(FILTER_ID_5, "filter5");
-    public static final FilterInfos filter6 = new FilterInfos(FILTER_ID_6, "filter6");
 
     public static final Double NEW_POWER_MEASUREMENT_VALUE = 25.;
     public static final boolean NEW_POWER_MEASUREMENT_VALIDITY = false;

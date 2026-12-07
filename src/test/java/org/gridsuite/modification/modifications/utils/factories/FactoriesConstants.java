@@ -6,6 +6,8 @@
  */
 package org.gridsuite.modification.modifications.utils.factories;
 
+import org.gridsuite.modification.dto.FilterInfos;
+
 import java.util.UUID;
 
 /**
@@ -25,6 +27,7 @@ public final class FactoriesConstants {
     public static final UUID FILTER_ID_4 = UUID.randomUUID();
     public static final UUID FILTER_ID_5 = UUID.randomUUID();
     public static final UUID FILTER_ID_6 = UUID.randomUUID();
+    public static final UUID FILTER_ID_7 = UUID.randomUUID();
     public static final Double LINE_MEASUREMENT_P_VALUE = 10.0;
     public static final Double LINE_MEASUREMENT_Q_VALUE = -10.0;
     public static final Boolean LINE_MEASUREMENT_P_VALID = true;
@@ -56,6 +59,14 @@ public final class FactoriesConstants {
     public static final Double SHUNT_MEASUREMENT_Q_VALUE = 10.0;
     public static final Boolean SHUNT_MEASUREMENT_Q_VALID = true;
     public static final String SVC_ID = "v3Compensator";
+
+    public static final FilterInfos filter1 = new FilterInfos(FILTER_ID_1, "filter1");
+    public static final FilterInfos filter2 = new FilterInfos(FILTER_ID_2, "filter2");
+    public static final FilterInfos filter3 = new FilterInfos(FILTER_ID_3, "filter3");
+    public static final FilterInfos filter4 = new FilterInfos(FILTER_ID_4, "filter4");
+    public static final FilterInfos filter5 = new FilterInfos(FILTER_ID_5, "filter5");
+    public static final FilterInfos filter6 = new FilterInfos(FILTER_ID_6, "filter6");
+    public static final FilterInfos filter7 = new FilterInfos(FILTER_ID_7, "filter7");
 
     private FactoriesConstants() {
     }

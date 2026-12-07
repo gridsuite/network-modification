@@ -31,7 +31,7 @@ import org.mockito.MockitoAnnotations;
 import java.time.Instant;
 import java.util.*;
 
-import static org.gridsuite.modification.modifications.utils.factories.ModificationByAssignmentInfosFactory.filter1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.filter1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
