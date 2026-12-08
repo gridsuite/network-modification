@@ -56,7 +56,7 @@ class TwoWindingsTransformerByFormulaModificationTest extends AbstractByFormulaM
     void testModifyTwtWithError() {
         // Test modifying ratio tab changer field when ratio tab changer is null
         FormulaInfos formulaInfos = FormulaInfos.builder()
-                .filters(List.of(filter4))
+                .filters(List.of(FILTER4))
                 .fieldOrValue2(ReferenceFieldOrValue.builder().equipmentField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name()).build())
                 .fieldOrValue1(ReferenceFieldOrValue.builder().value(1.).build())
                 .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())
@@ -76,7 +76,7 @@ class TwoWindingsTransformerByFormulaModificationTest extends AbstractByFormulaM
 
         // Test modifying phase tab changer field when phase tab changer is null
         FormulaInfos formulaInfos2 = FormulaInfos.builder()
-                .filters(List.of(filter1))
+                .filters(List.of(FILTER1))
                 .fieldOrValue2(ReferenceFieldOrValue.builder().equipmentField(TwoWindingsTransformerField.PHASE_TAP_POSITION.name()).build())
                 .fieldOrValue1(ReferenceFieldOrValue.builder().value(1.).build())
                 .editedField(TwoWindingsTransformerField.PHASE_TAP_POSITION.name())
@@ -98,7 +98,7 @@ class TwoWindingsTransformerByFormulaModificationTest extends AbstractByFormulaM
     @Test
     void testPartialModificationOfTwt() {
         FormulaInfos formulaInfos = FormulaInfos.builder()
-                .filters(List.of(filter1, filter4))
+                .filters(List.of(FILTER1, FILTER4))
                 .fieldOrValue2(ReferenceFieldOrValue.builder().equipmentField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name()).build())
                 .fieldOrValue1(ReferenceFieldOrValue.builder().value(1.).build())
                 .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())

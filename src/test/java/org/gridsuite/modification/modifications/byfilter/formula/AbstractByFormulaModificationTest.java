@@ -32,7 +32,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
-import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.filter1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -93,7 +93,7 @@ abstract class AbstractByFormulaModificationTest extends AbstractNetworkModifica
     void testApplyWithDuplicateFilters() {
         ModificationInfos modificationInfos = ByFormulaModificationInfos.builder()
                 .identifiableType(getIdentifiableType())
-                .formulaInfosList(List.of(FormulaInfos.builder().filters(List.of(filter1, filter1)).build()))
+                .formulaInfosList(List.of(FormulaInfos.builder().filters(List.of(FILTER1, FILTER1)).build()))
                 .stashed(false)
                 .date(Instant.now())
                 .build();

@@ -13,6 +13,7 @@ import com.powsybl.iidm.network.BusbarSection;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.iidm.network.extensions.*;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidity;
 import lombok.*;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.ModificationType;
@@ -22,6 +23,7 @@ import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
 import org.gridsuite.modification.utils.ModificationUtils;
 import org.gridsuite.modification.utils.PropertiesUtils;
+import org.gridsuite.modification.utils.VoltageLevelInvalidityUtils;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -51,6 +53,8 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
     private AttributeModification<Double> ipMin;
     private AttributeModification<Double> ipMax;
     private List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements;
+    private AttributeModification<Boolean> invalidityOn;
+    private AttributeModification<VoltageLevelInvalidity.InvalidityType> invalidityType;
 
     @Builder
     public VoltageLevelModification(String equipmentId, List<FreePropertyInfos> properties,
@@ -58,7 +62,9 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
                                     AttributeModification<Double> lowVoltageLimit,
                                     AttributeModification<Double> highVoltageLimit, AttributeModification<Double> ipMin,
                                     AttributeModification<Double> ipMax,
-                                    List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements) {
+                                    List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements,
+                                    AttributeModification<Boolean> invalidityOn,
+                                    AttributeModification<VoltageLevelInvalidity.InvalidityType> invalidityType) {
         super(equipmentId, properties, equipmentName);
         this.nominalV = nominalV;
         this.lowVoltageLimit = lowVoltageLimit;
@@ -66,6 +72,8 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
         this.ipMin = ipMin;
         this.ipMax = ipMax;
         this.busbarSectionVMeasurements = busbarSectionVMeasurements;
+        this.invalidityOn = invalidityOn;
+        this.invalidityType = invalidityType;
     }
 
     @Override
@@ -102,6 +110,7 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
         if (highVoltageLimit != null) {
             checkIsNotNegativeValue(errorMessage, highVoltageLimit.getValue(), MODIFY_VOLTAGE_LEVEL_ERROR, "High voltage limit");
         }
+        VoltageLevelInvalidityUtils.checkInvalidity(network, equipmentId, invalidityOn, invalidityType, errorMessage);
     }
 
     private void checkIccValuesAgainstEquipmentInNetwork(Network network, boolean ipMinSet, boolean ipMaxSet) {
@@ -137,23 +146,36 @@ public class VoltageLevelModification extends AbstractEquipmentModification {
 
         modifyVoltageLevelShortCircuit(ipMin, ipMax, subReportNode, voltageLevel);
         PropertiesUtils.applyProperties(voltageLevel, subReportNode, properties, "network.modification.VlProperties");
-        // busbar section voltage measurements
-        if (!CollectionUtils.isEmpty(busbarSectionVMeasurements)) {
-            ReportNode bbsReportNode = subReportNode.newReportNode()
-                    .withMessageTemplate("network.modification.stateEstimationData")
-                    .add();
-            busbarSectionVMeasurements.forEach(vMeas -> {
-                BusbarSection bbs = network.getBusbarSection(vMeas.getBusbarSectionId());
-                if (bbs != null) {
-                    List<ReportNode> measurementReports = new ArrayList<>();
-                    applyBusbarSectionVoltageMeasurement(bbs, vMeas, measurementReports);
-                    if (!measurementReports.isEmpty()) {
-                        ModificationUtils.getInstance().reportModifications(bbsReportNode, measurementReports,
-                                "network.modification.voltageLevel.busbarSection.measurements", Map.of("id", bbs.getId()));
-                    }
-                }
-            });
+        modifyStateEstimationData(network, voltageLevel, subReportNode);
+    }
+
+    private void modifyStateEstimationData(Network network, VoltageLevel voltageLevel, ReportNode subReportNode) {
+        if (CollectionUtils.isEmpty(busbarSectionVMeasurements)
+                && !VoltageLevelInvalidityUtils.isInvalidityModified(invalidityOn, invalidityType)) {
+            return;
         }
+        ReportNode stateEstimationReportNode = subReportNode.newReportNode()
+                .withMessageTemplate("network.modification.stateEstimationData")
+                .add();
+        modifyBusbarSectionVMeasurements(network, stateEstimationReportNode);
+        VoltageLevelInvalidityUtils.applyInvalidity(voltageLevel, invalidityOn, invalidityType, stateEstimationReportNode);
+    }
+
+    private void modifyBusbarSectionVMeasurements(Network network, ReportNode stateEstimationReportNode) {
+        if (CollectionUtils.isEmpty(busbarSectionVMeasurements)) {
+            return;
+        }
+        busbarSectionVMeasurements.forEach(vMeas -> {
+            BusbarSection bbs = network.getBusbarSection(vMeas.getBusbarSectionId());
+            if (bbs != null) {
+                List<ReportNode> measurementReports = new ArrayList<>();
+                applyBusbarSectionVoltageMeasurement(bbs, vMeas, measurementReports);
+                if (!measurementReports.isEmpty()) {
+                    ModificationUtils.getInstance().reportModifications(stateEstimationReportNode, measurementReports,
+                            "network.modification.voltageLevel.busbarSection.measurements", Map.of("id", bbs.getId()));
+                }
+            }
+        });
     }
 
     private void applyBusbarSectionVoltageMeasurement(BusbarSection bbs, BusbarSectionVMeasurementInfos vMeasInfo, List<ReportNode> reports) {

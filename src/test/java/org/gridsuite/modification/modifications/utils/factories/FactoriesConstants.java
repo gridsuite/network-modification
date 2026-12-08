@@ -60,13 +60,13 @@ public final class FactoriesConstants {
     public static final Boolean SHUNT_MEASUREMENT_Q_VALID = true;
     public static final String SVC_ID = "v3Compensator";
 
-    public static final FilterInfos filter1 = new FilterInfos(FILTER_ID_1, "filter1");
-    public static final FilterInfos filter2 = new FilterInfos(FILTER_ID_2, "filter2");
-    public static final FilterInfos filter3 = new FilterInfos(FILTER_ID_3, "filter3");
-    public static final FilterInfos filter4 = new FilterInfos(FILTER_ID_4, "filter4");
-    public static final FilterInfos filter5 = new FilterInfos(FILTER_ID_5, "filter5");
-    public static final FilterInfos filter6 = new FilterInfos(FILTER_ID_6, "filter6");
-    public static final FilterInfos filter7 = new FilterInfos(FILTER_ID_7, "filter7");
+    public static final FilterInfos FILTER1 = new FilterInfos(FILTER_ID_1, "filter1");
+    public static final FilterInfos FILTER2 = new FilterInfos(FILTER_ID_2, "filter2");
+    public static final FilterInfos FILTER3 = new FilterInfos(FILTER_ID_3, "filter3");
+    public static final FilterInfos FILTER4 = new FilterInfos(FILTER_ID_4, "filter4");
+    public static final FilterInfos FILTER5 = new FilterInfos(FILTER_ID_5, "filter5");
+    public static final FilterInfos FILTER6 = new FilterInfos(FILTER_ID_6, "filter6");
+    public static final FilterInfos FILTER7 = new FilterInfos(FILTER_ID_7, "filter7");
 
     private FactoriesConstants() {
     }

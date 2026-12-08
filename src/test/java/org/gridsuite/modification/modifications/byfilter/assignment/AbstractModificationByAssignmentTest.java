@@ -31,7 +31,7 @@ import org.mockito.MockitoAnnotations;
 import java.time.Instant;
 import java.util.*;
 
-import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.filter1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 /**
@@ -90,32 +90,32 @@ abstract class AbstractModificationByAssignmentTest extends AbstractNetworkModif
     @Test
     void testApplyWithDuplicateFilters() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1, filter1)) // Same filter
+                .filters(List.of(FILTER1, FILTER1)) // Same filter
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
                 .value(80.)
                 .build();
         EnumAssignmentInfos assignmentInfos2 = EnumAssignmentInfos.builder()
-                .filters(List.of(filter1, filter1)) // Same filter
+                .filters(List.of(FILTER1, FILTER1)) // Same filter
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
                 .value("enum")
                 .build();
         StringAssignmentInfos assignmentInfos3 = StringAssignmentInfos.builder()
-                .filters(List.of(filter1, filter1)) // Same filter
+                .filters(List.of(FILTER1, FILTER1)) // Same filter
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
                 .value("string")
                 .build();
         BooleanAssignmentInfos assignmentInfos4 = BooleanAssignmentInfos.builder()
-                .filters(List.of(filter1, filter1)) // Same filter
+                .filters(List.of(FILTER1, FILTER1)) // Same filter
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
                 .value(true)
                 .build();
         IntegerAssignmentInfos assignmentInfos5 = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter1, filter1)) // Same filter
+                .filters(List.of(FILTER1, FILTER1)) // Same filter
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
                 .value(2)
                 .build();
         PropertyAssignmentInfos assignmentInfos6 = PropertyAssignmentInfos.builder()
-                .filters(List.of(filter1, filter1)) // Same filter
+                .filters(List.of(FILTER1, FILTER1)) // Same filter
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
                 .value("property")
                 .build();

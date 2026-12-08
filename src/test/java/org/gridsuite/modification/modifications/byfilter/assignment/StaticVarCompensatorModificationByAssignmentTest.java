@@ -19,9 +19,9 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
 import static org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory.NEW_POWER_MEASUREMENT_VALIDITY;
 import static org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory.NEW_POWER_MEASUREMENT_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
 import static org.gridsuite.modification.utils.MeasurementUtils.getExistingMeasurement;
 import static org.gridsuite.modification.utils.NetworkUtil.createStaticVarCompensator;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

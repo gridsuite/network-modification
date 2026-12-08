@@ -54,7 +54,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
         DoubleAssignmentInfos assignmentInfos = DoubleAssignmentInfos.builder()
                 .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())
                 .value(1.)
-                .filters(List.of(filter4))
+                .filters(List.of(FILTER4))
                 .build();
 
         ModificationByAssignmentInfos modificationInfos = ModificationByAssignmentInfos.builder()
@@ -74,7 +74,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
         DoubleAssignmentInfos assignmentInfos2 = DoubleAssignmentInfos.builder()
                 .editedField(TwoWindingsTransformerField.PHASE_TAP_POSITION.name())
                 .value(1.)
-                .filters(List.of(filter1))
+                .filters(List.of(FILTER1))
                 .build();
 
         ModificationByAssignmentInfos modificationInfos2 = ModificationByAssignmentInfos.builder()
@@ -94,7 +94,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
     @Test
     void testPartialModificationOfTwt() {
         IntegerAssignmentInfos assignmentInfos = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter1, filter4))
+                .filters(List.of(FILTER1, FILTER4))
                 .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())
                 .value(4)
                 .build();

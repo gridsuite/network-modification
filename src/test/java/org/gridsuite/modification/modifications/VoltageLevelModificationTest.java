@@ -7,7 +7,9 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.powsybl.commons.report.ReportConstants;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.commons.report.TypedValue;
 import com.powsybl.iidm.network.BusbarSection;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.VoltageLevel;
@@ -15,12 +17,19 @@ import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuitAdder;
 import com.powsybl.iidm.network.extensions.Measurement;
 import com.powsybl.iidm.network.extensions.Measurements;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidity;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidity.InvalidityType;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidityAdder;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
 import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
+import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -32,6 +41,11 @@ import static org.gridsuite.modification.error.NetworkModificationExceptionType.
 import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.MEASUREMENT_V_VALID;
 import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.MEASUREMENT_V_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.RETURNS_SELF;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 /**
  * @author Seddik Yengui <Seddik.yengui at rte-france.com>
@@ -40,6 +54,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
     private static final String PROPERTY_NAME = "property-name";
     private static final String PROPERTY_VALUE = "property-value";
+
+    private Network mockedNetwork;
+    private VoltageLevel mockedVoltageLevel;
+    private VoltageLevelInvalidityAdder invalidityAdder;
 
     @Override
     protected Network createNetwork(UUID networkUuid) {
@@ -272,6 +290,168 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
         assertVoltageMeasurementReportNodes(rootNode, MEASUREMENT_V_VALUE, updatedValue, MEASUREMENT_V_VALID, updatedValidity);
     }
 
+    @ParameterizedTest
+    @EnumSource(InvalidityType.class)
+    void testAddInvalidity(InvalidityType invalidityType) {
+        mockVoltageLevel(null);
+
+        ReportNode reportNode = applyInvalidityModification(true, invalidityType);
+
+        verify(invalidityAdder).withInvalidityType(invalidityType);
+        verify(invalidityAdder).add();
+        assertInvalidityReportNodes(reportNode,
+                "Voltage level invalidity : false → true",
+                "Voltage level invalidity type : No value → " + invalidityType);
+    }
+
+    @Test
+    void testUpdateInvalidity() {
+        mockVoltageLevel(InvalidityType.ERRONEOUS_TOPOLOGY_PV);
+
+        ReportNode reportNode = applyInvalidityModification(true, InvalidityType.NOT_FULLY_DESCRIBED);
+
+        verify(invalidityAdder).withInvalidityType(InvalidityType.NOT_FULLY_DESCRIBED);
+        verify(invalidityAdder).add();
+        assertInvalidityReportNodes(reportNode,
+                "Voltage level invalidity : true → true",
+                "Voltage level invalidity type : ERRONEOUS_TOPOLOGY_PV → NOT_FULLY_DESCRIBED");
+    }
+
+    @Test
+    void testRemoveInvalidity() {
+        mockVoltageLevel(InvalidityType.ERRONEOUS_TOPOLOGY_PQ);
+
+        ReportNode reportNode = applyInvalidityModification(false, null);
+
+        verify(mockedVoltageLevel).removeExtension(VoltageLevelInvalidity.class);
+        assertInvalidityReportNodes(reportNode, "Voltage level invalidity : true → false");
+    }
+
+    @Test
+    void testRemoveInvalidityIgnoresInvalidityType() {
+        mockVoltageLevel(InvalidityType.ERRONEOUS_TOPOLOGY_PQ);
+
+        applyInvalidityModification(false, InvalidityType.ERRONEOUS_TOPOLOGY_PV);
+
+        verify(mockedVoltageLevel).removeExtension(VoltageLevelInvalidity.class);
+        verify(mockedVoltageLevel, never()).newExtension(VoltageLevelInvalidityAdder.class);
+    }
+
+    @Test
+    void testRemoveMissingInvalidity() {
+        mockVoltageLevel(null);
+
+        ReportNode reportNode = applyInvalidityModification(false, null);
+
+        verify(mockedVoltageLevel, never()).removeExtension(VoltageLevelInvalidity.class);
+        assertThat(getStateEstimationReportNode(reportNode).getChildren()).singleElement().satisfies(node -> {
+            assertThat(node.getMessage()).isEqualTo("Voltage level with id=v1 has no invalidity : nothing to remove");
+            assertThat(node.getValue(ReportConstants.SEVERITY_KEY)).contains(TypedValue.WARN_SEVERITY);
+        });
+    }
+
+    @ParameterizedTest
+    @EnumSource(InvalidityType.class)
+    void testUpdateOnlyInvalidityType(InvalidityType invalidityType) {
+        mockVoltageLevel(InvalidityType.ERRONEOUS_TOPOLOGY_PV);
+
+        AbstractModification modification = buildInvalidityModification(null, invalidityType);
+        assertDoesNotThrow(() -> modification.check(mockedNetwork));
+        ReportNode reportNode = applyInvalidityModification(null, invalidityType);
+
+        verify(invalidityAdder).withInvalidityType(invalidityType);
+        verify(invalidityAdder).add();
+        assertInvalidityReportNodes(reportNode, "Voltage level invalidity type : ERRONEOUS_TOPOLOGY_PV → " + invalidityType);
+    }
+
+    @Test
+    void testInvalidityNotModified() {
+        mockVoltageLevel(InvalidityType.ERRONEOUS_TOPOLOGY_PV);
+
+        ReportNode reportNode = applyInvalidityModification(null, null);
+
+        verify(mockedVoltageLevel, never()).newExtension(VoltageLevelInvalidityAdder.class);
+        verify(mockedVoltageLevel, never()).removeExtension(VoltageLevelInvalidity.class);
+        assertThat(reportNode.getChildren()).noneMatch(node -> node.getMessageKey().equals("network.modification.stateEstimationData"));
+    }
+
+    private void testInvalidityTypeRequired() {
+        Network network = getNetwork();
+        List<AttributeModification<InvalidityType>> missingInvalidityTypes = Arrays.asList(null, new AttributeModification<>(null, OperationType.UNSET));
+        missingInvalidityTypes.forEach(missingInvalidityType -> {
+            VoltageLevelModificationInfos infos = VoltageLevelModificationInfos.builder()
+                    .equipmentId("v1")
+                    .invalidityOn(new AttributeModification<>(true, OperationType.SET))
+                    .invalidityType(missingInvalidityType)
+                    .build();
+            VoltageLevelModification modification = (VoltageLevelModification) infos.toModification();
+            NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
+            assertEquals(new NetworkModificationException(MODIFY_VOLTAGE_LEVEL_ERROR, "Voltage level 'v1' : Invalidity type is required when invalidity is on").getMessage(),
+                    exception.getMessage());
+        });
+    }
+
+    private void testUpdateOnlyInvalidityTypeOfMissingInvalidity() {
+        Network network = getNetwork();
+        AbstractModification modification = buildInvalidityModification(null, InvalidityType.ERRONEOUS_TOPOLOGY_PQ);
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
+        assertEquals(new NetworkModificationException(MODIFY_VOLTAGE_LEVEL_ERROR,
+                "Voltage level 'v1' : Invalidity does not exist : it must be activated to modify its type").getMessage(), exception.getMessage());
+    }
+
+    private void testInvalidityTypeNotRequired() {
+        Network network = getNetwork();
+        assertDoesNotThrow(() -> buildInvalidityModification(false, null).check(network));
+        assertDoesNotThrow(() -> buildInvalidityModification(false, InvalidityType.ERRONEOUS_TOPOLOGY_PQ).check(network));
+        assertDoesNotThrow(() -> buildInvalidityModification(null, null).check(network));
+    }
+
+    /** Only the API of the voltage level invalidity extension is available in this project: the voltage level is mocked */
+    private void mockVoltageLevel(InvalidityType existingInvalidityType) {
+        mockedNetwork = mock(Network.class);
+        mockedVoltageLevel = mock(VoltageLevel.class);
+        invalidityAdder = mock(VoltageLevelInvalidityAdder.class, RETURNS_SELF);
+        when(mockedNetwork.getVoltageLevel("v1")).thenReturn(mockedVoltageLevel);
+        when(mockedVoltageLevel.getId()).thenReturn("v1");
+        when(mockedVoltageLevel.newExtension(VoltageLevelInvalidityAdder.class)).thenReturn(invalidityAdder);
+        if (existingInvalidityType != null) {
+            VoltageLevelInvalidity invalidity = mock(VoltageLevelInvalidity.class);
+            when(invalidity.getInvalidityType()).thenReturn(existingInvalidityType);
+            when(mockedVoltageLevel.getExtension(VoltageLevelInvalidity.class)).thenReturn(invalidity);
+        }
+    }
+
+    private AbstractModification buildInvalidityModification(Boolean invalidityOn, InvalidityType invalidityType) {
+        return VoltageLevelModificationInfos.builder()
+                .equipmentId("v1")
+                .invalidityOn(invalidityOn != null ? new AttributeModification<>(invalidityOn, OperationType.SET) : null)
+                .invalidityType(invalidityType != null ? new AttributeModification<>(invalidityType, OperationType.SET) : null)
+                .build()
+                .toModification();
+    }
+
+    private ReportNode applyInvalidityModification(Boolean invalidityOn, InvalidityType invalidityType) {
+        ReportNode reportNode = ReportNode.newRootReportNode()
+                .withResourceBundles(NetworkModificationReportResourceBundle.BASE_NAME)
+                .withMessageTemplate("test")
+                .build();
+        buildInvalidityModification(invalidityOn, invalidityType).apply(mockedNetwork, reportNode);
+        return reportNode;
+    }
+
+    private void assertInvalidityReportNodes(ReportNode rootNode, String... expectedMessages) {
+        assertThat(getStateEstimationReportNode(rootNode).getChildren())
+                .extracting(node -> node.getMessage().trim())
+                .containsExactly(expectedMessages);
+    }
+
+    private ReportNode getStateEstimationReportNode(ReportNode rootNode) {
+        return rootNode.getChildren().stream()
+                .filter(node -> node.getMessageKey().equals("network.modification.stateEstimationData"))
+                .findFirst()
+                .orElseThrow();
+    }
+
     private void assertVoltageMeasurementReportNodes(ReportNode rootNode, Double oldValue, Double newValue, Boolean oldValidity, Boolean newValidity) {
         Optional<ReportNode> stateEstimationDataNode = rootNode.getChildren().stream()
                 .filter(node -> node.getMessageKey().equals("network.modification.stateEstimationData"))
@@ -317,5 +497,8 @@ class VoltageLevelModificationTest extends AbstractNetworkModificationTest {
         testSetNominalVoltage();
         testSetLowVoltageLimit();
         testSetHighVoltageLimit();
+        testInvalidityTypeRequired();
+        testUpdateOnlyInvalidityTypeOfMissingInvalidity();
+        testInvalidityTypeNotRequired();
     }
 }
