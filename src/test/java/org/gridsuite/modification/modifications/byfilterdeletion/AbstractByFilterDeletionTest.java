@@ -19,6 +19,7 @@ import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
 import org.gridsuite.modification.modifications.ByFilterDeletion;
+import org.gridsuite.modification.modifications.utils.factories.ByFilterDeletionInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.BeforeEach;
@@ -29,6 +30,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_2;
 import static org.gridsuite.modification.utils.TestUtils.assertLogMessage;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -36,8 +40,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 abstract class AbstractByFilterDeletionTest extends AbstractNetworkModificationTest {
-    protected static final UUID FILTER_ID_1 = UUID.randomUUID();
-    protected static final UUID FILTER_ID_2 = UUID.randomUUID();
 
     protected abstract IdentifiableType getIdentifiableType();
 
@@ -96,21 +98,7 @@ abstract class AbstractByFilterDeletionTest extends AbstractNetworkModificationT
 
     @Override
     protected ModificationInfos buildModification() {
-        var filter1 = FilterInfos.builder()
-                .id(FILTER_ID_1)
-                .name("filter1")
-                .build();
-
-        var filter2 = FilterInfos.builder()
-                .id(FILTER_ID_2)
-                .name("filter2")
-                .build();
-
-        return ByFilterDeletionInfos.builder()
-                .stashed(false)
-                .equipmentType(getIdentifiableType())
-                .filters(List.of(filter1, filter2))
-                .build();
+        return ByFilterDeletionInfosFactory.buildByFilterDeletionInfos(getIdentifiableType());
     }
 
     @Override
