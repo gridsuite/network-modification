@@ -12,7 +12,7 @@ import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuitAdder;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
 import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 
@@ -108,7 +108,7 @@ class VoltageLevelModificationByAssignmentTest extends AbstractModificationByAss
     }
 
     @Override
-    protected ModificationInfos buildModification() {
+    protected List<AssignmentInfos<?>> getAssignmentInfos() {
         return ByAssignmentModificationInfosFactory.buildVoltageLevelModificationByAssignmentInfos();
     }
 

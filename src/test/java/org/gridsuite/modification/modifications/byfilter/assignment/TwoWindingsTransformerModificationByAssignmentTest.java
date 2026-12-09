@@ -11,7 +11,7 @@ import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.filter.IdentifierListFilter;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.ModificationByAssignmentInfos;
-import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.IntegerAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.equipmentfield.TwoWindingsTransformerField;
@@ -210,7 +210,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
     }
 
     @Override
-    protected ModificationInfos buildModification() {
+    protected List<AssignmentInfos<?>> getAssignmentInfos() {
         return ByAssignmentModificationInfosFactory.buildTwoWindingsTransformerModificationByAssignmentInfos();
     }
 

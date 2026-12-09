@@ -13,9 +13,10 @@ import com.powsybl.iidm.network.extensions.ActivePowerControlAdder;
 import com.powsybl.iidm.network.extensions.BatteryShortCircuit;
 import com.powsybl.iidm.network.extensions.VoltageRegulation;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
 import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -49,6 +50,11 @@ class BatteryModificationByAssignmentTest extends AbstractModificationByAssignme
     }
 
     @Override
+    protected List<AssignmentInfos<?>> getAssignmentInfos() {
+        return ByAssignmentModificationInfosFactory.buildBatteryModificationByAssignmentInfos();
+    }
+
+    @Override
     protected void createEquipments() {
         getNetwork().getBattery(BATTERY_ID_1).setTargetP(100).setMaxP(500).setMinP(0).setTargetQ(80);
         getNetwork().getBattery(BATTERY_ID_1).newExtension(ActivePowerControlAdder.class).withDroop(1).add();
@@ -62,11 +68,6 @@ class BatteryModificationByAssignmentTest extends AbstractModificationByAssignme
         getNetwork().getBattery(BATTERY_ID_5).newExtension(ActivePowerControlAdder.class).withDroop(4).add();
 
         createBattery(getNetwork().getVoltageLevel("v6"), BATTERY_ID_6, "v6Battery6", 60, 200, 700, 250, 210);
-    }
-
-    @Override
-    protected ModificationInfos buildModification() {
-        return ByAssignmentModificationInfosFactory.buildBatteryModificationByAssignmentInfos();
     }
 
     @Override

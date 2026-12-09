@@ -67,6 +67,18 @@ abstract class AbstractModificationByAssignmentTest extends AbstractNetworkModif
     }
 
     @Override
+    protected ModificationByAssignmentInfos buildModification() {
+        return ModificationByAssignmentInfos.builder()
+                .equipmentType(getIdentifiableType())
+                .assignmentInfosList(getAssignmentInfos())
+                .stashed(false)
+                .date(Instant.now())
+                .build();
+    }
+
+    protected abstract List<AssignmentInfos<?>> getAssignmentInfos();
+
+    @Override
     protected Network createNetwork(UUID networkUuid) {
         return NetworkCreation.create(networkUuid, true);
     }

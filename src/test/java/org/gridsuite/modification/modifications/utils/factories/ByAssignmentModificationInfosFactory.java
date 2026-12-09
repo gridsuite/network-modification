@@ -6,15 +6,12 @@
  */
 package org.gridsuite.modification.modifications.utils.factories;
 
-import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.LoadType;
 import org.gridsuite.modification.dto.FilterInfos;
-import org.gridsuite.modification.dto.ModificationByAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.*;
 import org.gridsuite.modification.dto.byfilter.equipmentfield.*;
 import org.gridsuite.modification.modifications.data.assignment.DataType;
 
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
@@ -38,16 +35,7 @@ public final class ByAssignmentModificationInfosFactory {
 
     }
 
-    public static ModificationByAssignmentInfos buildModification(IdentifiableType identifiableType, List<AssignmentInfos<?>> assignmentInfos) {
-        return ModificationByAssignmentInfos.builder()
-                .equipmentType(identifiableType)
-                .assignmentInfosList(assignmentInfos)
-                .stashed(false)
-                .date(Instant.now())
-                .build();
-    }
-
-    private static List<AssignmentInfos<?>> getBasicAssignmentInfos() {
+    public static List<AssignmentInfos<?>> getBasicAssignmentInfos() {
         PropertyAssignmentInfos spyAssignmentInfos = spy(PropertyAssignmentInfos.builder()
                 .editedField(PropertyField.FREE_PROPERTIES.name())
                 .propertyName("propertyName")
@@ -58,7 +46,7 @@ public final class ByAssignmentModificationInfosFactory {
         return new ArrayList<>(List.of(spyAssignmentInfos));
     }
 
-    public static ModificationByAssignmentInfos buildBatteryModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildBatteryModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .filters(List.of(FILTER1, FILTER2))
                 .editedField(BatteryField.MAXIMUM_ACTIVE_POWER.name())
@@ -123,10 +111,10 @@ public final class ByAssignmentModificationInfosFactory {
         infosList.addAll(List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3, assignmentInfos4,
                 assignmentInfos5, assignmentInfos6, assignmentInfos7, assignmentInfos8, assignmentInfos9, assignmentInfos10));
 
-        return buildModification(IdentifiableType.BATTERY, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildGeneratorModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildGeneratorModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .editedField(GeneratorField.REACTIVE_POWER_SET_POINT.name())
                 .value(50.)
@@ -271,10 +259,10 @@ public final class ByAssignmentModificationInfosFactory {
                 assignmentInfos20
         ));
 
-        return buildModification(IdentifiableType.GENERATOR, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildLineModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildLineModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .filters(List.of(FILTER1))
                 .editedField(LineField.X.name())
@@ -347,10 +335,10 @@ public final class ByAssignmentModificationInfosFactory {
                 assignmentInfos9,
                 assignmentInfos10));
 
-        return buildModification(IdentifiableType.LINE, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildLoadModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildLoadModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .editedField(LoadField.ACTIVE_POWER_SET_POINT.name())
                 .value(25.)
@@ -372,10 +360,10 @@ public final class ByAssignmentModificationInfosFactory {
         List<AssignmentInfos<?>> infosList = getBasicAssignmentInfos();
         infosList.addAll(List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3));
 
-        return buildModification(IdentifiableType.LOAD, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildOperatingLimitsGroupsModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildOperatingLimitsGroupsModificationByAssignmentInfos() {
         PropertyAssignmentInfos assignmentInfos1 = PropertyAssignmentInfos.builder()
                 .filters(List.of(FILTER1))
                 .editedField(OPERATIONAL_LIMITS_GROUP_1_WITH_PROPERTIES.name())
@@ -397,10 +385,10 @@ public final class ByAssignmentModificationInfosFactory {
         List<AssignmentInfos<?>> infosList = getBasicAssignmentInfos();
         infosList.addAll(List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3));
 
-        return buildModification(IdentifiableType.LINE, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildShuntCompensatorModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildShuntCompensatorModificationByAssignmentInfos() {
 
         IntegerAssignmentInfos assignmentInfos1 = IntegerAssignmentInfos.builder()
                 .editedField(ShuntCompensatorField.MAXIMUM_SECTION_COUNT.name())
@@ -429,10 +417,10 @@ public final class ByAssignmentModificationInfosFactory {
         List<AssignmentInfos<?>> infosList = getBasicAssignmentInfos();
         infosList.addAll(List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3, assignmentInfos4));
 
-        return buildModification(IdentifiableType.SHUNT_COMPENSATOR, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildStaticVarCompensatorModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildStaticVarCompensatorModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .editedField(StaticVarCompensatorField.REACTIVE_POWER_MEASUREMENT_VALUE.name())
                 .value(NEW_POWER_MEASUREMENT_VALUE)
@@ -448,10 +436,10 @@ public final class ByAssignmentModificationInfosFactory {
         List<AssignmentInfos<?>> infosList = getBasicAssignmentInfos();
         infosList.addAll(List.of(assignmentInfos1, assignmentInfos2));
 
-        return buildModification(IdentifiableType.STATIC_VAR_COMPENSATOR, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildTwoWindingsTransformerModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildTwoWindingsTransformerModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .filters(List.of(FILTER1))
                 .editedField(TwoWindingsTransformerField.TARGET_V.name())
@@ -603,10 +591,10 @@ public final class ByAssignmentModificationInfosFactory {
                 assignmentInfos20,
                 assignmentInfos21));
 
-        return buildModification(IdentifiableType.TWO_WINDINGS_TRANSFORMER, infosList);
+        return infosList;
     }
 
-    public static ModificationByAssignmentInfos buildVoltageLevelModificationByAssignmentInfos() {
+    public static List<AssignmentInfos<?>> buildVoltageLevelModificationByAssignmentInfos() {
         DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
                 .editedField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name())
                 .value(10.)
@@ -661,7 +649,7 @@ public final class ByAssignmentModificationInfosFactory {
                 .filters(List.of(FILTER6))
                 .build();
 
-        return buildModification(IdentifiableType.VOLTAGE_LEVEL, List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3, assignmentInfos4, assignmentInfos5,
-                assignmentInfos6, assignmentInfos7, assignmentInfos8, assignmentInfos9));
+        return List.of(assignmentInfos1, assignmentInfos2, assignmentInfos3, assignmentInfos4, assignmentInfos5,
+                assignmentInfos6, assignmentInfos7, assignmentInfos8, assignmentInfos9);
     }
 }

@@ -11,9 +11,10 @@ import com.powsybl.iidm.network.StaticVarCompensator;
 import com.powsybl.iidm.network.extensions.Measurement;
 import com.powsybl.iidm.network.extensions.Measurements;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
 import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -49,7 +50,7 @@ class StaticVarCompensatorModificationByAssignmentTest extends AbstractModificat
     }
 
     @Override
-    protected ModificationInfos buildModification() {
+    protected List<AssignmentInfos<?>> getAssignmentInfos() {
         return ByAssignmentModificationInfosFactory.buildStaticVarCompensatorModificationByAssignmentInfos();
     }
 
