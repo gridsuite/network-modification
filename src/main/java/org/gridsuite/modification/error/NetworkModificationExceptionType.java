@@ -12,7 +12,6 @@ import java.util.Objects;
  * @author Ghiles Abdellah {@literal <ghiles.abdellah at rte-france.com>}
  */
 public enum NetworkModificationExceptionType {
-    GROOVY_SCRIPT_EMPTY("The groovy script is empty"),
     LINE_NOT_FOUND("The line could not be found"),
     LOAD_NOT_FOUND("The load could not be found"),
     BATTERY_NOT_FOUND("The battery could not be found"),
