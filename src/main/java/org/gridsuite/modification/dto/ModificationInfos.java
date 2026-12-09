@@ -36,7 +36,6 @@ import static org.gridsuite.modification.error.NetworkModificationExceptionType.
     include = JsonTypeInfo.As.EXISTING_PROPERTY
 )
 @JsonSubTypes({
-    @JsonSubTypes.Type(value = GroovyScriptInfos.class),
     @JsonSubTypes.Type(value = BatteryCreationInfos.class),
     @JsonSubTypes.Type(value = BatteryModificationInfos.class),
     @JsonSubTypes.Type(value = LoadCreationInfos.class),

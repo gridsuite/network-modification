@@ -190,7 +190,6 @@ Supported modification types in `ModificationType.java`:
 | `OPERATING_STATUS_MODIFICATION` | Operational |
 | `VOLTAGE_INIT_MODIFICATION` | Operational |
 | `EQUIPMENT_ATTRIBUTE_MODIFICATION` | Bulk & Programmatic |
-| `GROOVY_SCRIPT` | Bulk & Programmatic |
 | `TABULAR_MODIFICATION` | Bulk & Programmatic |
 | `TABULAR_CREATION` | Bulk & Programmatic |
 | `LIMIT_SETS_TABULAR_MODIFICATION` | Bulk & Programmatic |
@@ -600,7 +599,6 @@ Abstract base for power scaling.
 | DTO Class | Fields | Purpose |
 |---|---|---|
 | `EquipmentAttributeModificationInfos` | `equipmentAttributeName`, `equipmentAttributeValue`, `equipmentType` | Modify a specific attribute by name |
-| `GroovyScriptInfos` | `script` | Execute dynamic Groovy script on `network` |
 | `TabularModificationInfos` | `modificationType`, `modifications` | Batch modify multiple equipment from a table |
 | `TabularCreationInfos` | `creationType`, `creations` | Batch create multiple equipment from a table |
 | `LimitSetsTabularModificationInfos` | Inherits `TabularModificationInfos` | Bulk edit operational limit sets |
@@ -694,7 +692,6 @@ Carries `String name`, `String value`, and `boolean deletionMark` for arbitrary 
 
 | Type | Default Message |
 |---|---|
-| `GROOVY_SCRIPT_EMPTY` | The groovy script is empty |
 | `LINE_NOT_FOUND` | The line could not be found |
 | `LOAD_NOT_FOUND` | The load could not be found |
 | `BATTERY_NOT_FOUND` | The battery could not be found |
