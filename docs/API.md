@@ -489,6 +489,9 @@ These fields do not change physical tap positions or require the corresponding t
 | `nominalV` | `AttributeModification<Double>` | Nominal voltage |
 | `lowVoltageLimit` / `highVoltageLimit` | `AttributeModification<Double>` | Voltage operating limits |
 | `ipMin` / `ipMax` | `AttributeModification<Double>` | Current limits |
+| `busbarSectionVMeasurements` | `List<BusbarSectionVMeasurementInfos>` | Busbar section voltage measurements for state estimation |
+| `invalidityOn` | `AttributeModification<Boolean>` | `true` adds the `VoltageLevelInvalidity` extension (or updates it), `false` removes it (a warning is logged if the voltage level has none) |
+| `invalidityType` | `AttributeModification<VoltageLevelInvalidity.InvalidityType>` | `ERRONEOUS_TOPOLOGY_PV`, `ERRONEOUS_TOPOLOGY_PQ`, `NOT_FULLY_DESCRIBED` |
 
 ---
 
