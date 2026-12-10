@@ -92,6 +92,7 @@
                         <configuration>
                             <includes>
                                 <include>**/utils/factories/*</include>
+                                <include>**/utils/*</include>
                             </includes>
                         </configuration>
                     </execution>
