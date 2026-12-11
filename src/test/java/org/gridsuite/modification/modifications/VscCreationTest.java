@@ -187,6 +187,9 @@ class VscCreationTest extends AbstractNetworkModificationTest {
                 .voltageLevelId("v2")
                 .busOrBusbarSectionId("1B")
                 .voltageSetpoint(-100d)
+                .reactiveCapabilityCurve(false)
+                .minQ(0.0)
+                .maxQ(20.0)
                 .build())
             .converterStation2(EquipmentCreationInfosFactory.buildConverterStationCreationWithReactiveCapabilityCurve())
             .build();
@@ -203,6 +206,9 @@ class VscCreationTest extends AbstractNetworkModificationTest {
                 .voltageLevelId("v2")
                 .busOrBusbarSectionId("1B")
                 .voltageSetpoint(-100d)
+                .reactiveCapabilityCurve(false)
+                .minQ(0.0)
+                .maxQ(20.0)
                 .build())
             .build();
         VscCreation vscCreation8 = (VscCreation) vscCreationInfos8.toModification();
@@ -229,6 +235,9 @@ class VscCreationTest extends AbstractNetworkModificationTest {
                 .voltageLevelId("v2")
                 .busOrBusbarSectionId("1B")
                 .lossFactor(101f)
+                .reactiveCapabilityCurve(false)
+                .minQ(0.0)
+                .maxQ(20.0)
                 .build())
             .build();
         VscCreation vscCreation10 = (VscCreation) vscCreationInfos10.toModification();
@@ -244,6 +253,9 @@ class VscCreationTest extends AbstractNetworkModificationTest {
                 .voltageLevelId("v2")
                 .busOrBusbarSectionId("1B")
                 .lossFactor(-1f)
+                .reactiveCapabilityCurve(false)
+                .minQ(0.0)
+                .maxQ(20.0)
                 .build())
             .build();
         VscCreation vscCreation11 = (VscCreation) vscCreationInfos11.toModification();

@@ -1573,20 +1573,26 @@ public final class ModificationUtils {
                                             String equipmentId,
                                             String equipmentName) {
         // check min max reactive limits
-        if (modificationInfos.getMinQ() != null && modificationInfos.getMaxQ() != null) {
-            if (Double.isNaN(modificationInfos.getMinQ())) {
-                throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "minimum reactive power is not set");
-            } else if (Double.isNaN(modificationInfos.getMaxQ())) {
-                throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "maximum reactive power is not set");
-            } else if (modificationInfos.getMaxQ() < modificationInfos.getMinQ()) {
-                throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "maximum reactive power is expected to be greater than or equal to minimum reactive power");
+        if (Boolean.FALSE.equals(modificationInfos.getReactiveCapabilityCurve())) {
+            if (modificationInfos.getMinQ() != null && modificationInfos.getMaxQ() != null) {
+                if (Double.isNaN(modificationInfos.getMinQ())) {
+                    throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "minimum reactive power is not set");
+                } else if (Double.isNaN(modificationInfos.getMaxQ())) {
+                    throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "maximum reactive power is not set");
+                } else if (modificationInfos.getMaxQ() < modificationInfos.getMinQ()) {
+                    throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "maximum reactive power is expected to be greater than or equal to minimum reactive power");
+                }
+            } else {
+                throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "reactive power limits are not set");
             }
-        }
-
-        // check reactive capability curve limits
-        List<ReactiveCapabilityCurvePointsInfos> points = modificationInfos.getReactiveCapabilityCurvePoints();
-        if (!org.apache.commons.collections4.CollectionUtils.isEmpty(points)) {
-            checkReactiveCapabilityCurvePoints(points, exceptionType, equipmentId, equipmentName);
+        } else {
+            // check reactive capability curve limits
+            List<ReactiveCapabilityCurvePointsInfos> points = modificationInfos.getReactiveCapabilityCurvePoints();
+            if (!org.apache.commons.collections4.CollectionUtils.isEmpty(points)) {
+                checkReactiveCapabilityCurvePoints(points, exceptionType, equipmentId, equipmentName);
+            } else {
+                throw makeEquipmentException(exceptionType, equipmentId, equipmentName, "reactive capability curve points are not set");
+            }
         }
     }
 
