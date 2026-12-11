@@ -14,17 +14,19 @@ import com.powsybl.iidm.network.extensions.Measurements;
 import org.apache.commons.collections4.CollectionUtils;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
 import java.util.Collection;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.MODIFY_SHUNT_COMPENSATOR_ERROR;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.SHUNT_COMPENSATOR_NOT_FOUND;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.SHUNT_MEASUREMENT_Q_VALID;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.SHUNT_MEASUREMENT_Q_VALUE;
 import static org.gridsuite.modification.utils.NetworkUtil.createShuntCompensator;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -36,8 +38,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 class ShuntCompensatorModificationTest extends AbstractInjectionModificationTest {
     private static final String PROPERTY_NAME = "property-name";
     private static final String PROPERTY_VALUE = "property-value";
-    private static final Double MEASUREMENT_Q_VALUE = 10.0;
-    private static final Boolean MEASUREMENT_Q_VALID = true;
 
     @Override
     protected Network createNetwork(UUID networkUuid) {
@@ -209,20 +209,7 @@ class ShuntCompensatorModificationTest extends AbstractInjectionModificationTest
     @Override
     protected ModificationInfos buildModification() {
         VoltageLevel v2 = getNetwork().getVoltageLevel("v2");
-        createShuntCompensator(v2, "v7shunt", "v7shunt", 25, 225., 10, true, 1, 1, 2, 1, "feeder_v7shunt", 40, ConnectablePosition.Direction.BOTTOM);
-
-        return ShuntCompensatorModificationInfos.builder()
-                .stashed(false)
-                .equipmentId("v7shunt")
-                .shuntCompensatorType(new AttributeModification<>(ShuntCompensatorType.CAPACITOR, OperationType.SET))
-                .maxQAtNominalV(new AttributeModification<>(15.0, OperationType.SET))
-                .maximumSectionCount(new AttributeModification<>(1, OperationType.SET))
-                .sectionCount(new AttributeModification<>(1, OperationType.SET))
-                .qMeasurementValue(new AttributeModification<>(MEASUREMENT_Q_VALUE, OperationType.SET))
-                .qMeasurementValidity(new AttributeModification<>(MEASUREMENT_Q_VALID, OperationType.SET))
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .build();
-
+        return EquipmentModificatonInfosFactory.buildShuntCompensatorModification(v2);
     }
 
     @Override
@@ -271,6 +258,6 @@ class ShuntCompensatorModificationTest extends AbstractInjectionModificationTest
         assertNotNull(measurements);
         Collection<Measurement> reactivePowerMeasurements = measurements.getMeasurements(Measurement.Type.REACTIVE_POWER).stream().toList();
         assertFalse(CollectionUtils.isEmpty(reactivePowerMeasurements));
-        assertThat(reactivePowerMeasurements).allMatch(m -> m.getValue() == MEASUREMENT_Q_VALUE && m.isValid() == MEASUREMENT_Q_VALID);
+        assertThat(reactivePowerMeasurements).allMatch(m -> m.getValue() == SHUNT_MEASUREMENT_Q_VALUE && m.isValid() == SHUNT_MEASUREMENT_Q_VALID);
     }
 }

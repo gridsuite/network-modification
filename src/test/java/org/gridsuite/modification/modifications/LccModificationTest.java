@@ -27,17 +27,18 @@ import org.gridsuite.modification.dto.LccShuntCompensatorInfos;
 import org.gridsuite.modification.dto.LccShuntCompensatorModificationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.OperationType;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 class LccModificationTest extends AbstractInjectionModificationTest {
-    private static final String PROPERTY_NAME = "property-name";
-    private static final String PROPERTY_VALUE = "property-value";
 
     @Override
     protected Network createNetwork(UUID networkUuid) {
@@ -46,45 +47,7 @@ class LccModificationTest extends AbstractInjectionModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LccModificationInfos.builder()
-            .equipmentId("hvdcLine")
-            .equipmentName(new AttributeModification<>("newV1Lcc", OperationType.SET))
-            .nominalV(new AttributeModification<>(40., OperationType.SET))
-            .maxP(new AttributeModification<>(50., OperationType.SET))
-            .r(new AttributeModification<>(5., OperationType.SET))
-            .activePowerSetpoint(new AttributeModification<>(5., OperationType.SET))
-            .convertersMode(new AttributeModification<>(HvdcLine.ConvertersMode.SIDE_1_INVERTER_SIDE_2_RECTIFIER, OperationType.SET))
-            .converterStation1(buildLccConverterStationModificationInfos1())
-            .converterStation2(buildLccConverterStationModificationInfos2())
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-            .build();
-    }
-
-    private static LccConverterStationModificationInfos buildLccConverterStationModificationInfos1() {
-
-        LccShuntCompensatorModificationInfos filter1 = new LccShuntCompensatorModificationInfos("ShuntStation1Id1",
-            "ShuntStation1Name1", 0.1, true, false);
-
-        LccShuntCompensatorModificationInfos filter2 = new LccShuntCompensatorModificationInfos("ShuntStation1Id2",
-            "ShuntStation1Name2", 0.1, false, false);
-
-        return LccConverterStationModificationInfos.builder()
-            .equipmentId("v1lcc")
-            .equipmentName(new AttributeModification<>("lcc1Station1Name", OperationType.SET))
-            .lossFactor(new AttributeModification<>(40.f, OperationType.SET))
-            .powerFactor(new AttributeModification<>(1.f, OperationType.SET))
-            .shuntCompensatorsOnSide(List.of(filter1, filter2))
-            .build();
-    }
-
-    private static LccConverterStationModificationInfos buildLccConverterStationModificationInfos2() {
-        return LccConverterStationModificationInfos.builder()
-            .equipmentId("v2lcc")
-            .equipmentName(new AttributeModification<>("lcc2Station2Name", OperationType.SET))
-            .lossFactor(new AttributeModification<>(40.f, OperationType.SET))
-            .powerFactor(new AttributeModification<>(1.f, OperationType.SET))
-            .shuntCompensatorsOnSide(List.of())
-            .build();
+        return EquipmentModificatonInfosFactory.buildLccModification();
     }
 
     private LccConverterStationModificationInfos buildLccConverterStationModificationInfos2WithNullInfos() {

@@ -7,32 +7,27 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.powsybl.iidm.network.LoadType;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.ValidationException;
-import com.powsybl.iidm.network.extensions.ConnectablePosition;
-import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.dto.LoadCreationInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.BUSBAR_SECTION_NOT_FOUND;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.VOLTAGE_LEVEL_NOT_FOUND;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_NAME;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.PROPERTY_VALUE;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 class LoadCreationInNodeBreakerTest extends AbstractNetworkModificationTest {
-    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
-    private static String PROPERTY_NAME = "property-name";
-    @SuppressWarnings("checkstyle:AbbreviationAsWordInName")
-    private static String PROPERTY_VALUE = "property-value";
 
     @Override
     protected void checkModification() {
@@ -61,19 +56,7 @@ class LoadCreationInNodeBreakerTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LoadCreationInfos.builder()
-            .stashed(false)
-            .equipmentId("idLoad1")
-            .equipmentName("nameLoad1")
-            .voltageLevelId("v2")
-            .busOrBusbarSectionId("1B")
-            .loadType(LoadType.AUXILIARY)
-            .p0(100.0)
-            .q0(60.0)
-            .connectionDirection(ConnectablePosition.Direction.TOP)
-            .connectionName("top")
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-            .build();
+        return EquipmentCreationInfosFactory.buildLoadCreationInNodeBreaker();
     }
 
     @Override
