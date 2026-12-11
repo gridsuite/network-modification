@@ -10,16 +10,14 @@ import com.powsybl.iidm.network.Generator;
 import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.extensions.*;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.GeneratorField;
-import org.gridsuite.modification.dto.byfilter.formula.FormulaInfos;
-import org.gridsuite.modification.modifications.data.assignment.Operator;
-import org.gridsuite.modification.modifications.data.assignment.ReferenceFieldOrValue;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.gridsuite.modification.utils.NetworkUtil.createGenerator;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -117,98 +115,8 @@ class GeneratorByFormulaModificationTest extends AbstractByFormulaModificationTe
     }
 
     @Override
-    protected List<FormulaInfos> getFormulaInfos() {
-        FormulaInfos formulaInfos1 = getFormulaInfo(GeneratorField.ACTIVE_POWER_SET_POINT.name(),
-                List.of(filter1, filter2),
-                Operator.ADDITION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.MINIMUM_ACTIVE_POWER.name()).build(),
-                ReferenceFieldOrValue.builder().value(50.).build());
-
-        FormulaInfos formulaInfos2 = getFormulaInfo(GeneratorField.DROOP.name(),
-                List.of(filter3),
-                Operator.MULTIPLICATION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.DROOP.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        FormulaInfos formulaInfos3 = getFormulaInfo(GeneratorField.RATED_NOMINAL_POWER.name(),
-                List.of(filter5),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.MAXIMUM_ACTIVE_POWER.name()).build(),
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.MINIMUM_ACTIVE_POWER.name()).build());
-
-        FormulaInfos formulaInfos4 = getFormulaInfo(GeneratorField.MARGINAL_COST.name(),
-                List.of(filter1),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.MARGINAL_COST.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        FormulaInfos formulaInfos5 = getFormulaInfo(GeneratorField.VOLTAGE_SET_POINT.name(),
-                List.of(filter4),
-                Operator.MULTIPLICATION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.VOLTAGE_SET_POINT.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        FormulaInfos formulaInfos6 = getFormulaInfo(GeneratorField.PLANNED_ACTIVE_POWER_SET_POINT.name(),
-                List.of(filter1),
-                Operator.ADDITION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.PLANNED_ACTIVE_POWER_SET_POINT.name()).build(),
-                ReferenceFieldOrValue.builder().value(10.).build());
-
-        FormulaInfos formulaInfos7 = getFormulaInfo(GeneratorField.MINIMUM_ACTIVE_POWER.name(),
-                List.of(filter1, filter2),
-                Operator.ADDITION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.MINIMUM_ACTIVE_POWER.name()).build(),
-                ReferenceFieldOrValue.builder().value(50.).build());
-
-        FormulaInfos formulaInfos8 = getFormulaInfo(GeneratorField.PLANNED_OUTAGE_RATE.name(),
-                List.of(filter1),
-                Operator.MULTIPLICATION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.PLANNED_OUTAGE_RATE.name()).build(),
-                ReferenceFieldOrValue.builder().value(0.1).build());
-
-        FormulaInfos formulaInfos9 = getFormulaInfo(GeneratorField.FORCED_OUTAGE_RATE.name(),
-                List.of(filter1),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.FORCED_OUTAGE_RATE.name()).build(),
-                ReferenceFieldOrValue.builder().value(10.).build());
-
-        FormulaInfos formulaInfos10 = getFormulaInfo(GeneratorField.MAXIMUM_ACTIVE_POWER.name(),
-                List.of(filter1, filter2, filter3, filter4, filter5),
-                Operator.ADDITION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.MAXIMUM_ACTIVE_POWER.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        FormulaInfos formulaInfos11 = getFormulaInfo(GeneratorField.TRANSIENT_REACTANCE.name(),
-                List.of(filter2),
-                Operator.SUBTRACTION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.TRANSIENT_REACTANCE.name()).build(),
-                ReferenceFieldOrValue.builder().value(0.2).build());
-
-        FormulaInfos formulaInfos12 = getFormulaInfo(GeneratorField.STEP_UP_TRANSFORMER_REACTANCE.name(),
-                List.of(filter2),
-                Operator.MULTIPLICATION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.STEP_UP_TRANSFORMER_REACTANCE.name()).build(),
-                ReferenceFieldOrValue.builder().value(0.3).build());
-
-        FormulaInfos formulaInfos13 = getFormulaInfo(GeneratorField.Q_PERCENT.name(),
-                List.of(filter4),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().equipmentField(GeneratorField.Q_PERCENT.name()).build(),
-                ReferenceFieldOrValue.builder().value(0.25).build());
-
-        return List.of(formulaInfos1,
-                formulaInfos2,
-                formulaInfos3,
-                formulaInfos4,
-                formulaInfos5,
-                formulaInfos6,
-                formulaInfos7,
-                formulaInfos8,
-                formulaInfos9,
-                formulaInfos10,
-                formulaInfos11,
-                formulaInfos12,
-                formulaInfos13);
+    protected ModificationInfos buildModification() {
+        return ByFormulaModificationInfosFactory.buildGeneratorByFormulaModificationInfos();
     }
 
     @Override

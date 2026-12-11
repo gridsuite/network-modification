@@ -19,7 +19,7 @@
 
     <groupId>org.gridsuite</groupId>
     <artifactId>gridsuite-network-modification</artifactId>
-    <version>2.9.0-SNAPSHOT</version>
+    <version>2.13.0-SNAPSHOT</version>
 
     <packaging>jar</packaging>
     <name>Network modification library</name>
@@ -48,6 +48,7 @@
         <checkstyle.version>13.8.0</checkstyle.version>
         <powsybl-ws-dependencies.version>2.35.0-SNAPSHOT</powsybl-ws-dependencies.version>
         <gridsuite-filter.version>2.1.0-SNAPSHOT</gridsuite-filter.version>
+        <gridsuite-powsybl-extras.version>0.1.0</gridsuite-powsybl-extras.version>
         <swagger-annotations.version>2.2.36</swagger-annotations.version>
         <sonar.organization>gridsuite</sonar.organization>
         <sonar.projectKey>org.gridsuite:network-modification</sonar.projectKey>
@@ -79,6 +80,22 @@
                 <groupId>org.codehaus.mojo</groupId>
                 <artifactId>buildnumber-maven-plugin</artifactId>
             </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>test-jar</goal>
+                        </goals>
+                        <configuration>
+                            <includes>
+                                <include>**/utils/**</include>
+                            </includes>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
         </plugins>
     </build>
 
@@ -96,6 +113,12 @@
                <artifactId>gridsuite-filter</artifactId>
                <version>${gridsuite-filter.version}</version>
             </dependency>
+            <!-- FIXME: to be removed at next gridsuite-dependencies upgrade  -->
+            <dependency>
+                <groupId>org.gridsuite</groupId>
+                <artifactId>gridsuite-powsybl-extras</artifactId>
+                <version>${gridsuite-powsybl-extras.version}</version>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
@@ -105,6 +128,11 @@
             <groupId>io.swagger.core.v3</groupId>
             <artifactId>swagger-annotations-jakarta</artifactId>
             <version>${swagger-annotations.version}</version>
+        </dependency>
+        <!-- FIXME: to be removed at next gridsuite-dependencies upgrade  -->
+        <dependency>
+            <groupId>org.gridsuite</groupId>
+            <artifactId>gridsuite-powsybl-extras</artifactId>
         </dependency>
         <dependency>
             <groupId>org.gridsuite</groupId>

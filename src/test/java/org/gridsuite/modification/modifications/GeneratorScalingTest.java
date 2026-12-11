@@ -21,6 +21,7 @@ import org.gridsuite.modification.dto.GeneratorScalingInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.ScalingVariationInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.gridsuite.modification.utils.TestUtils;
@@ -33,6 +34,11 @@ import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Stream;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_2;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_3;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_4;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_5;
 import static org.gridsuite.modification.utils.TestUtils.assertLogMessage;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -45,11 +51,6 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
  */
 class GeneratorScalingTest extends AbstractNetworkModificationTest {
     private static final UUID GENERATOR_SCALING_ID = UUID.randomUUID();
-    private static final UUID FILTER_ID_1 = UUID.randomUUID();
-    private static final UUID FILTER_ID_2 = UUID.randomUUID();
-    private static final UUID FILTER_ID_3 = UUID.randomUUID();
-    private static final UUID FILTER_ID_4 = UUID.randomUUID();
-    private static final UUID FILTER_ID_5 = UUID.randomUUID();
     private static final UUID FILTER_ID_ALL_GEN = UUID.randomUUID();
     private static final UUID FILTER_NO_DK = UUID.randomUUID();
     private static final UUID FILTER_WRONG_ID_1 = UUID.randomUUID();
@@ -309,67 +310,7 @@ class GeneratorScalingTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        FilterInfos filter1 = FilterInfos.builder()
-                .id(FILTER_ID_1)
-                .name("filter1")
-                .build();
-
-        FilterInfos filter2 = FilterInfos.builder()
-                .id(FILTER_ID_2)
-                .name("filter2")
-                .build();
-
-        FilterInfos filter3 = FilterInfos.builder()
-                .id(FILTER_ID_3)
-                .name("filter3")
-                .build();
-
-        FilterInfos filter4 = FilterInfos.builder()
-                .id(FILTER_ID_4)
-                .name("filter4")
-                .build();
-
-        FilterInfos filter5 = FilterInfos.builder()
-                .id(FILTER_ID_5)
-                .name("filter5")
-                .build();
-
-        ScalingVariationInfos variation1 = ScalingVariationInfos.builder()
-                .variationMode(VariationMode.PROPORTIONAL_TO_PMAX)
-                .variationValue(50D)
-                .filters(List.of(filter1))
-                .build();
-
-        ScalingVariationInfos variation2 = ScalingVariationInfos.builder()
-                .variationMode(VariationMode.REGULAR_DISTRIBUTION)
-                .variationValue(50D)
-                .filters(List.of(filter2))
-                .build();
-
-        ScalingVariationInfos variation3 = ScalingVariationInfos.builder()
-                .variationMode(VariationMode.STACKING_UP)
-                .variationValue(50D)
-                .filters(List.of(filter3))
-                .build();
-
-        ScalingVariationInfos variation4 = ScalingVariationInfos.builder()
-                .variationMode(VariationMode.VENTILATION)
-                .variationValue(50D)
-                .filters(List.of(filter4))
-                .build();
-
-        ScalingVariationInfos variation5 = ScalingVariationInfos.builder()
-                .variationMode(VariationMode.PROPORTIONAL)
-                .variationValue(50D)
-                .filters(List.of(filter1, filter5))
-                .build();
-
-        return GeneratorScalingInfos.builder()
-                .stashed(false)
-                .date(Instant.now().truncatedTo(ChronoUnit.MICROS))
-                .variationType(VariationType.DELTA_P)
-                .variations(List.of(variation1, variation2, variation3, variation4, variation5))
-                .build();
+        return ModificationInfosFactory.buildGeneratorScaling();
     }
 
     @Test

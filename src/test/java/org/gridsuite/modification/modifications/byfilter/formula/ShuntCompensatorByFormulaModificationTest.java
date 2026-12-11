@@ -11,16 +11,14 @@ import com.powsybl.iidm.network.ShuntCompensator;
 import com.powsybl.iidm.network.ShuntCompensatorLinearModel;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.ShuntCompensatorField;
-import org.gridsuite.modification.dto.byfilter.formula.FormulaInfos;
-import org.gridsuite.modification.modifications.data.assignment.Operator;
-import org.gridsuite.modification.modifications.data.assignment.ReferenceFieldOrValue;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.gridsuite.modification.utils.NetworkUtil.createShuntCompensator;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -55,32 +53,8 @@ class ShuntCompensatorByFormulaModificationTest extends AbstractByFormulaModific
     }
 
     @Override
-    protected List<FormulaInfos> getFormulaInfos() {
-        FormulaInfos formulaInfos1 = getFormulaInfo(ShuntCompensatorField.MAXIMUM_SECTION_COUNT.name(),
-                List.of(filter1, filter2),
-                Operator.PERCENTAGE,
-                ReferenceFieldOrValue.builder().value(200.).build(),
-                ReferenceFieldOrValue.builder().equipmentField(ShuntCompensatorField.MAXIMUM_SECTION_COUNT.name()).build());
-
-        FormulaInfos formulaInfos2 = getFormulaInfo(ShuntCompensatorField.SECTION_COUNT.name(),
-                List.of(filter3),
-                Operator.SUBTRACTION,
-                ReferenceFieldOrValue.builder().equipmentField(ShuntCompensatorField.MAXIMUM_SECTION_COUNT.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        FormulaInfos formulaInfos3 = getFormulaInfo(ShuntCompensatorField.MAX_SUSCEPTANCE.name(),
-                List.of(filter4),
-                Operator.ADDITION,
-                ReferenceFieldOrValue.builder().equipmentField(ShuntCompensatorField.MAX_SUSCEPTANCE.name()).build(),
-                ReferenceFieldOrValue.builder().value(5.).build());
-
-        FormulaInfos formulaInfos4 = getFormulaInfo(ShuntCompensatorField.MAX_Q_AT_NOMINAL_V.name(),
-                List.of(filter5),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().equipmentField(ShuntCompensatorField.MAX_Q_AT_NOMINAL_V.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        return List.of(formulaInfos1, formulaInfos2, formulaInfos3, formulaInfos4);
+    protected ModificationInfos buildModification() {
+        return ByFormulaModificationInfosFactory.buildShuntCompensatorByFormulaModificationInfos();
     }
 
     @Override

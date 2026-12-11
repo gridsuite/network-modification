@@ -15,6 +15,7 @@ import org.gridsuite.modification.context.FilterLoader;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.junit.jupiter.api.Test;
 
@@ -24,6 +25,7 @@ import java.util.*;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.GENERATION_DISPATCH_ERROR;
+import static org.gridsuite.modification.modifications.utils.factories.ModificationInfosFactory.filterInfos;
 import static org.gridsuite.modification.utils.TestUtils.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -67,10 +69,6 @@ class GenerationDispatchTest extends AbstractNetworkModificationTest {
 
     @Getter
     private final FilterLoader filterLoader = createFilterLoader(EquipmentType.GENERATOR, GENERATORS_BY_FILTER);
-
-    private static FilterInfos filterInfos(UUID id, String name) {
-        return FilterInfos.builder().id(id).name(name).build();
-    }
 
     private static GenerationDispatch toModification(GenerationDispatchInfos modificationInfos, Map<UUID, Set<String>> generatorsByFilter) {
         ModificationContext modificationContext = ModificationContext.builder()
@@ -649,17 +647,7 @@ class GenerationDispatchTest extends AbstractNetworkModificationTest {
 
     @Override
     protected GenerationDispatchInfos buildModification() {
-        return GenerationDispatchInfos.builder()
-            .stashed(false)
-            .lossCoefficient(20.)
-            .defaultOutageRate(0.)
-            // filter 3 only contains generators missing in the test networks: the filter is loaded and serialized
-            // by the generic tests (apply, round trip serialization) without changing the dispatch
-            .generatorsWithoutOutage(List.of(filterInfos(FILTER_ID_3, "filter3")))
-            .generatorsWithFixedSupply(List.of())
-            .generatorsFrequencyReserve(List.of())
-            .substationsGeneratorsOrdering(List.of())
-            .build();
+        return ModificationInfosFactory.buildGenerationDispatch();
     }
 
     private void assertNetworkAfterCreationWithStandardLossCoefficient() {
