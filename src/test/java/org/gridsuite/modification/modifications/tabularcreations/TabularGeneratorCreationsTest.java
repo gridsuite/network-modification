@@ -85,7 +85,7 @@ class TabularGeneratorCreationsTest extends AbstractNetworkModificationTest {
                 .energySource(EnergySource.NUCLEAR).minP(0).maxP(500)
                 .targetP(300).targetQ(400D).voltageRegulationOn(false)
                 .plannedActivePowerSetPoint(200D).forcedOutageRate(3D)
-                .minQ(7D).participate(false)
+                .minQ(7D).maxQ(100D).participate(false)
                 .stepUpTransformerX(45D)
                 .reactiveCapabilityCurve(false).reactiveCapabilityCurvePoints(List.of())
                 .date(Instant.now())
