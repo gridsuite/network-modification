@@ -17,8 +17,10 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.error.NetworkModificationException;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.OperatingStatusModification;
+
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Set;
 
 import static org.gridsuite.modification.error.NetworkModificationExceptionType.OPERATING_ACTION_TYPE_EMPTY;
 
@@ -90,5 +92,10 @@ public class OperatingStatusModificationInfos extends EquipmentModificationInfos
         }
         return mapMessageValues;
 
+    }
+
+    @Override
+    protected Set<String> getModifiedAttributes() {
+        return Set.of("operatingStatus");
     }
 }

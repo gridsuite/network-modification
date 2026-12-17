@@ -19,6 +19,8 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
 import org.gridsuite.modification.modifications.byfilter.ModificationByAssignment;
+import org.gridsuite.modification.search.AttributeNames;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.List;
@@ -71,5 +73,13 @@ public class ModificationByAssignmentInfos extends ModificationInfos {
         Map<String, String> mapMessageValues = new HashMap<>();
         mapMessageValues.put("equipmentType", getEquipmentType().name());
         return mapMessageValues;
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return Stream.ofNullable(assignmentInfosList)
+            .flatMap(List::stream)
+            .flatMap(assignmentInfos -> ModificationTarget.filters(assignmentInfos.getFilters(), equipmentType,
+                AttributeNames.ofEditedField(equipmentType, assignmentInfos.getEditedField())));
     }
 }
