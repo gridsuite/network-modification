@@ -27,6 +27,7 @@ import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.dto.OperationType;
 import org.gridsuite.modification.dto.VoltageRegulationType;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.ModificationUtils;
 import org.gridsuite.modification.utils.PropertiesUtils;
 
@@ -200,8 +201,9 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
         if (standbyAutomaton == null && !isStandbyAutomatonAdded) {
             return;
         }
-        if (isStandbyAutomatonAdded) {
-            checkStandbyAutomatonCreationFields(errorMessage);
+        if (isStandbyAutomatonAdded && !getStandbyAutomatonCreationMissingFields().isEmpty()) {
+            // the automaton is not created : the error is reported when applying the modification
+            return;
         }
         if (standby != null && standby.getValue() == null) {
             throw new NetworkModificationException(MODIFY_STATIC_VAR_COMPENSATOR_ERROR, errorMessage + "Standby automaton standby can not be unset");
@@ -393,7 +395,17 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
         List<ReportNode> reports = new ArrayList<>();
         if (standbyAutomaton == null) {
             if (isStandbyAutomatonAddRequested()) {
-                addStandbyAutomaton(staticVarCompensator, nominalV, reports);
+                List<String> missingFields = getStandbyAutomatonCreationMissingFields();
+                if (missingFields.isEmpty()) {
+                    addStandbyAutomaton(staticVarCompensator, nominalV, reports);
+                } else {
+                    reports.add(ReportNode.newRootReportNode()
+                            .withResourceBundles(NetworkModificationReportResourceBundle.BASE_NAME)
+                            .withMessageTemplate("network.modification.StandbyAutomatonCreationMissingFields")
+                            .withUntypedValue("fields", String.join(", ", missingFields))
+                            .withSeverity(TypedValue.ERROR_SEVERITY)
+                            .build());
+                }
             }
         } else {
             modifyExistingStandbyAutomaton(standbyAutomaton, oldNominalV, nominalV, reports);
@@ -467,7 +479,7 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
         return isStandbyAutomatonOn() || isStandbyAutomatonFieldModified();
     }
 
-    private void checkStandbyAutomatonCreationFields(String errorMessage) {
+    private List<String> getStandbyAutomatonCreationMissingFields() {
         List<String> missingFields = new ArrayList<>();
         if (!hasValue(standby)) {
             missingFields.add(STANDBY_FIELD);
@@ -487,10 +499,7 @@ public class StaticVarCompensatorModification extends AbstractInjectionModificat
         if (!hasValue(highVoltageThreshold)) {
             missingFields.add(HIGH_VOLTAGE_THRESHOLD_FIELD);
         }
-        if (!missingFields.isEmpty()) {
-            throw new NetworkModificationException(MODIFY_STATIC_VAR_COMPENSATOR_ERROR, errorMessage
-                    + "Empty mandatory fields for automaton creation : no automaton created (" + String.join(", ", missingFields) + ")");
-        }
+        return missingFields;
     }
 
     private boolean isStandbyAutomatonRemoved() {
