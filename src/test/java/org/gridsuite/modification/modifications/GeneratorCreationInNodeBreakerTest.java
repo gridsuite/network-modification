@@ -133,6 +133,9 @@ class GeneratorCreationInNodeBreakerTest extends AbstractNetworkModificationTest
             .equipmentId("v4Generator")
             .voltageLevelId("v2")
             .busOrBusbarSectionId("1B")
+            .reactiveCapabilityCurve(false)
+            .minQ(0.0)
+            .maxQ(20.0)
             .droop(101f)
             .build();
         GeneratorCreation generatorCreation9 = (GeneratorCreation) generatorCreationInfos1.toModification();
@@ -144,6 +147,9 @@ class GeneratorCreationInNodeBreakerTest extends AbstractNetworkModificationTest
             .equipmentId("v4Generator")
             .voltageLevelId("v2")
             .busOrBusbarSectionId("1B")
+            .reactiveCapabilityCurve(false)
+            .minQ(0.0)
+            .maxQ(20.0)
             .droop(-1f)
             .build();
         GeneratorCreation generatorCreation10 = (GeneratorCreation) generatorCreationInfos2.toModification();
@@ -155,6 +161,9 @@ class GeneratorCreationInNodeBreakerTest extends AbstractNetworkModificationTest
             .equipmentId("v4Generator")
             .voltageLevelId("v2")
             .busOrBusbarSectionId("1B")
+            .reactiveCapabilityCurve(false)
+            .minQ(0.0)
+            .maxQ(20.0)
             .targetV(-100d)
             .build();
         GeneratorCreation generatorCreation11 = (GeneratorCreation) generatorCreationInfos3.toModification();
@@ -166,6 +175,9 @@ class GeneratorCreationInNodeBreakerTest extends AbstractNetworkModificationTest
             .equipmentId("v4Generator")
             .voltageLevelId("v2")
             .busOrBusbarSectionId("1B")
+            .reactiveCapabilityCurve(false)
+            .minQ(0.0)
+            .maxQ(20.0)
             .ratedS(-100d)
             .build();
         GeneratorCreation generatorCreation12 = (GeneratorCreation) generatorCreationInfos4.toModification();

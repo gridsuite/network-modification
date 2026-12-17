@@ -101,6 +101,7 @@ public final class TabularModificationInfosFactory {
                         .connectionName("feederId3").connectionDirection(ConnectablePosition.Direction.BOTTOM).connectionPosition(100).terminalConnected(false).terminalConnected(true)
                         .minP(0).maxP(200)
                         .targetP(150).targetQ(400D)
+                        .minQ(0.).maxQ(20.)
                         .reactiveCapabilityCurve(false).reactiveCapabilityCurvePoints(List.of())
                         .date(Instant.now())
                         .build(),
@@ -119,6 +120,7 @@ public final class TabularModificationInfosFactory {
                         .connectionName("name5").connectionDirection(ConnectablePosition.Direction.BOTTOM).connectionPosition(100).terminalConnected(false).terminalConnected(true)
                         .minP(0).maxP(200).targetQ(400D)
                         .targetP(150)
+                        .minQ(0.).maxQ(20.)
                         .reactiveCapabilityCurve(false).reactiveCapabilityCurvePoints(List.of())
                         .date(Instant.now())
                         .build(),
@@ -180,6 +182,7 @@ public final class TabularModificationInfosFactory {
                         .connectionName("feederId3").connectionDirection(ConnectablePosition.Direction.BOTTOM).connectionPosition(100).terminalConnected(false).terminalConnected(true)
                         .energySource(EnergySource.WIND).minP(0).maxP(200)
                         .targetP(150).voltageRegulationOn(true).targetV(375D)
+                        .minQ(0.).maxQ(20.)
                         .reactiveCapabilityCurve(false).reactiveCapabilityCurvePoints(List.of())
                         .date(Instant.now())
                         .build(),
@@ -201,6 +204,7 @@ public final class TabularModificationInfosFactory {
                         .connectionName("name5").connectionDirection(ConnectablePosition.Direction.BOTTOM).connectionPosition(100).terminalConnected(false).terminalConnected(true)
                         .energySource(EnergySource.WIND).minP(0).maxP(200)
                         .targetP(150).voltageRegulationOn(true).targetV(375D)
+                        .minQ(0.).maxQ(20.)
                         .reactiveCapabilityCurve(false).reactiveCapabilityCurvePoints(List.of())
                         .build(),
                 GeneratorCreationInfos.builder()
