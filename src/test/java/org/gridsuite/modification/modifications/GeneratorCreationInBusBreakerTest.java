@@ -86,7 +86,8 @@ class GeneratorCreationInBusBreakerTest extends AbstractNetworkModificationTest 
         generatorCreationInfos.setReactiveCapabilityCurvePoints(null);
 
         AbstractModification modification = generatorCreationInfos.toModification();
-        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(getNetwork()));
+        Network network = getNetwork();
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
         assertEquals("An error occurred while creating the generator : Generator 'idGeneratorNullPoints' : reactive capability curve points are not set", exception.getMessage());
     }
 
@@ -98,7 +99,8 @@ class GeneratorCreationInBusBreakerTest extends AbstractNetworkModificationTest 
         generatorCreationInfos.setReactiveCapabilityCurvePoints(List.of());
 
         AbstractModification modification = generatorCreationInfos.toModification();
-        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(getNetwork()));
+        Network network = getNetwork();
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
         assertEquals("An error occurred while creating the generator : Generator 'idGeneratorEmptyPoints' : reactive capability curve points are not set", exception.getMessage());
     }
 

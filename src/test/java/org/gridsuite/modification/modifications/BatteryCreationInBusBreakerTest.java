@@ -145,7 +145,8 @@ class BatteryCreationInBusBreakerTest extends AbstractNetworkModificationTest {
         batteryCreationInfos.setReactiveCapabilityCurvePoints(null);
 
         AbstractModification modification = batteryCreationInfos.toModification();
-        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(getNetwork()));
+        Network network = getNetwork();
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
         assertEquals("An error occurred while creating the battery : Battery 'idBatteryNullPoints' : reactive capability curve points are not set", exception.getMessage());
     }
 
@@ -157,7 +158,8 @@ class BatteryCreationInBusBreakerTest extends AbstractNetworkModificationTest {
         batteryCreationInfos.setReactiveCapabilityCurvePoints(List.of());
 
         AbstractModification modification = batteryCreationInfos.toModification();
-        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(getNetwork()));
+        Network network = getNetwork();
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
         assertEquals("An error occurred while creating the battery : Battery 'idBatteryEmptyPoints' : reactive capability curve points are not set", exception.getMessage());
     }
 
