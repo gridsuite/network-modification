@@ -19,7 +19,6 @@ The library provides a clean separation of concerns:
 - **Build & Dependency Management**: Apache Maven
 - **Core Power System Framework**: [PowSyBl](https://www.powsybl.org/) (IIDM API/Implementation, Load-Flow API, Open Load-Flow, Balances Adjustment)
 - **Serialization & Validation**: Jackson, Swagger/OpenAPI v3 annotations, Jakarta Validation API
-- **Scripting & Expressions**: Apache Groovy
 - **Code Generation**: Project Lombok
 - **Testing**: JUnit 5, Spring Boot Test, PowSyBl Config Test, JaCoCo
 
