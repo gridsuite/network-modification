@@ -108,13 +108,6 @@ public final class ModificationInfosFactory {
                 .build();
     }
 
-    public static GroovyScriptInfos buildGroovyScript() {
-        return GroovyScriptInfos.builder()
-                .stashed(false)
-                .script("network.getGenerator('idGenerator').targetP=12\n")
-                .build();
-    }
-
     public static LinesAttachToSplitLinesInfos buildLinesAttachToSplitLines() {
         return LinesAttachToSplitLinesInfos.builder()
                 .stashed(false)
