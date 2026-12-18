@@ -10,17 +10,15 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.powsybl.commons.report.ReportNode;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.StaticVarCompensator;
-import com.powsybl.iidm.network.extensions.ConnectablePosition;
-import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
 import org.gridsuite.modification.dto.StaticVarCompensatorCreationInfos;
 import org.gridsuite.modification.dto.VoltageRegulationType;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -43,25 +41,7 @@ class StaticVarCompensatorCreationInNodeBreakerTest extends AbstractNetworkModif
 
     @Override
     protected ModificationInfos buildModification() {
-        return StaticVarCompensatorCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("idStaticVarCompensator1")
-                .equipmentName("nameStaticVarCompensator1")
-                .voltageLevelId("v2")
-                .busOrBusbarSectionId("1B")
-                .connectionName("top")
-                .connectionDirection(ConnectablePosition.Direction.TOP)
-                .maxSusceptance(224.0)
-                .minSusceptance(200.0)
-                .maxQAtNominalV(null)
-                .minQAtNominalV(null)
-                .regulationMode(StaticVarCompensator.RegulationMode.VOLTAGE)
-                .voltageSetpoint(120.0)
-                .reactivePowerSetpoint(300.0)
-                .voltageRegulationType(VoltageRegulationType.LOCAL)
-                .standbyAutomatonOn(false)
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .build();
+        return EquipmentCreationInfosFactory.buildStaticVarCompensatorCreationInNodeBreaker();
     }
 
     @Override

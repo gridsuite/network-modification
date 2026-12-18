@@ -10,16 +10,14 @@ import com.powsybl.iidm.network.IdentifiableType;
 import com.powsybl.iidm.network.extensions.ActivePowerControl;
 import com.powsybl.iidm.network.extensions.ActivePowerControlAdder;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.BatteryField;
-import org.gridsuite.modification.dto.byfilter.formula.FormulaInfos;
-import org.gridsuite.modification.modifications.data.assignment.Operator;
-import org.gridsuite.modification.modifications.data.assignment.ReferenceFieldOrValue;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 
-import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.gridsuite.modification.utils.NetworkUtil.createBattery;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -65,41 +63,8 @@ class BatteryByFormulaModificationTest extends AbstractByFormulaModificationTest
     }
 
     @Override
-    protected List<FormulaInfos> getFormulaInfos() {
-        ReferenceFieldOrValue maxActivePowerRef = ReferenceFieldOrValue.builder().equipmentField(BatteryField.MAXIMUM_ACTIVE_POWER.name()).build();
-        ReferenceFieldOrValue minActivePowerRef = ReferenceFieldOrValue.builder().equipmentField(BatteryField.MINIMUM_ACTIVE_POWER.name()).build();
-
-        FormulaInfos formulaInfos1 = getFormulaInfo(BatteryField.MAXIMUM_ACTIVE_POWER.name(),
-                List.of(filter1, filter2),
-                Operator.ADDITION,
-                maxActivePowerRef,
-                ReferenceFieldOrValue.builder().value(50.).build());
-
-        FormulaInfos formulaInfos2 = getFormulaInfo(BatteryField.MINIMUM_ACTIVE_POWER.name(),
-                List.of(filter3),
-                Operator.PERCENTAGE,
-                ReferenceFieldOrValue.builder().value(30.).build(),
-                minActivePowerRef);
-
-        FormulaInfos formulaInfos3 = getFormulaInfo(BatteryField.ACTIVE_POWER_SET_POINT.name(),
-                List.of(filter5),
-                Operator.SUBTRACTION,
-                maxActivePowerRef,
-                minActivePowerRef);
-
-        FormulaInfos formulaInfos4 = getFormulaInfo(BatteryField.REACTIVE_POWER_SET_POINT.name(),
-                List.of(filter4),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().equipmentField(BatteryField.REACTIVE_POWER_SET_POINT.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        FormulaInfos formulaInfos5 = getFormulaInfo(BatteryField.DROOP.name(),
-                List.of(filter4),
-                Operator.MULTIPLICATION,
-                ReferenceFieldOrValue.builder().equipmentField(BatteryField.DROOP.name()).build(),
-                ReferenceFieldOrValue.builder().value(2.).build());
-
-        return List.of(formulaInfos1, formulaInfos2, formulaInfos3, formulaInfos4, formulaInfos5);
+    protected ModificationInfos buildModification() {
+        return ByFormulaModificationInfosFactory.buildBatteryByFormulaModificationInfos();
     }
 
     @Override
