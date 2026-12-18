@@ -49,6 +49,9 @@ class BatteryCreationInNodeBreakerTest extends AbstractNetworkModificationTest {
             .equipmentId("v4Battery")
             .voltageLevelId("v2")
             .busOrBusbarSectionId("1B")
+            .reactiveCapabilityCurve(false)
+            .minQ(0.0)
+            .maxQ(20.0)
             .targetQ(100.0)
             .droop(101f)
             .build();
@@ -62,6 +65,9 @@ class BatteryCreationInNodeBreakerTest extends AbstractNetworkModificationTest {
             .voltageLevelId("v2")
             .busOrBusbarSectionId("1B")
             .targetQ(100.0)
+            .reactiveCapabilityCurve(false)
+            .minQ(0.0)
+            .maxQ(20.0)
             .droop(-1f)
             .build();
         BatteryCreation batteryCreation2 = (BatteryCreation) batteryCreationInfos2.toModification();
@@ -193,6 +199,9 @@ class BatteryCreationInNodeBreakerTest extends AbstractNetworkModificationTest {
                 .busOrBusbarSectionId("1B")
                 .targetQ(100.0)
                 .targetV(-100d)
+                .reactiveCapabilityCurve(false)
+                .minQ(0.0)
+                .maxQ(20.0)
                 .build();
         BatteryCreation batteryCreation = (BatteryCreation) batteryCreationInfos5.toModification();
         Network network = getNetwork();
