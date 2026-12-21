@@ -25,7 +25,6 @@ It is intended to be consumed as a library by backend services (such as GridSuit
 | Filter Framework | `gridsuite-filter` | Equipment filtering engine |
 | Serialization & Schema | Jackson (`jackson-databind`, `jackson-datatype-jsr310`), Swagger/OpenAPI v3 annotations | Polymorphic JSON serialization |
 | Boilerplate Reduction | Project Lombok | Builder, Getter, Setter, EqualsAndHashCode |
-| Scripting Engine | Apache Groovy | Dynamic script-based network modifications |
 | Validation | Jakarta Validation API (`jakarta.validation-api`) | Constraint validation |
 | Reporting & i18n | PowSyBl `ReportNode`, Java `ResourceBundle` (`AutoService`) | Multi-language execution reports |
 | Testing | JUnit 5, Spring Boot Test, PowSyBl Config Test, JaCoCo | Unit and integration testing |
@@ -157,7 +156,6 @@ ModificationInfos
 ├── GenerationDispatchInfos                         # Generation dispatch with loss & outage optimization
 ├── BalancesAdjustmentModificationInfos             # Area net position balances adjustment
 ├── VoltageInitModificationInfos                    # Voltage initialization across buses and generators
-├── GroovyScriptInfos                               # Direct Groovy script execution on Network
 ├── TabularModificationInfos / TabularCreationInfos # Bulk tabular modifications and creations
 ├── LimitSetsTabularModificationInfos               # Bulk operational limit sets modifications
 ├── ByFormulaModificationInfos                      # Dynamic formula-based attribute calculations
@@ -207,7 +205,6 @@ Complex topological and structural rewiring operations:
 - `BY_FORMULA_MODIFICATION`: Computes attribute values dynamically using mathematical formulas and equipment references.
 - `MODIFICATION_BY_ASSIGNMENT`: Assigns values conditionally (String, Double, Boolean, Enum) to equipment matching filters.
 - `EQUIPMENT_ATTRIBUTE_MODIFICATION`: Dynamically modifies a named property/attribute on target equipment.
-- `GROOVY_SCRIPT`: Executes an arbitrary Groovy script against the `network` context for custom algorithms.
 
 ### 5. Operational & Power-Flow Adjustments
 

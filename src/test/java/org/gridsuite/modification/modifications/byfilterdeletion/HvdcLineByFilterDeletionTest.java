@@ -15,6 +15,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
 import static org.junit.jupiter.api.Assertions.assertNull;
 
 /**

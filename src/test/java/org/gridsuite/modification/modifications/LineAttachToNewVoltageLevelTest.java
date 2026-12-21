@@ -7,12 +7,17 @@
 package org.gridsuite.modification.modifications;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.powsybl.iidm.network.*;
+import com.powsybl.iidm.network.Country;
+import com.powsybl.iidm.network.Network;
+import com.powsybl.iidm.network.Substation;
+import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
-import org.gridsuite.modification.dto.*;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 
-import java.util.*;
+import java.util.Map;
+import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -21,67 +26,6 @@ import static org.junit.jupiter.api.Assertions.*;
  * @author Ayoub LABIDI <ayoub.labidi at rte-france.com>
  */
 class LineAttachToNewVoltageLevelTest extends AbstractNetworkModificationTest {
-    private static LineCreationInfos getAttachmentLine() {
-        return LineCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("attachmentLine")
-                .r(50.6)
-                .x(25.3)
-                .build();
-    }
-
-    private static VoltageLevelCreationInfos getAttachmentPoint() {
-        return VoltageLevelCreationInfos.builder()
-                .equipmentId("AttPointId")
-                .stashed(false)
-                .nominalV(0)
-                .substationCreation(SubstationCreationInfos.builder().stashed(false)
-                        .equipmentId("attachmentPointSubstation")
-                        .equipmentName("attachmentPointSubstationName")
-                        .country(Country.FR)
-                        .properties(List.of(FreePropertyInfos.builder()
-                                .added(true)
-                                .name("substationProp")
-                                .value("valueSubstation")
-                                .build()))
-                        .build())
-                .lowVoltageLimit(50.0)
-                .highVoltageLimit(100.0)
-                .ipMin(5.0)
-                .ipMax(20.0)
-                .busbarCount(1)
-                .sectionCount(1)
-                .properties(List.of(FreePropertyInfos.builder()
-                        .added(true)
-                        .name("voltageLevelProp")
-                        .value("valueVoltageLevel")
-                        .build()))
-                .build();
-    }
-
-    private static VoltageLevelCreationInfos getNewVoltageLevel() {
-        return VoltageLevelCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("newVoltageLevel")
-                .equipmentName("NewVoltageLevel")
-                .nominalV(379.3)
-                .substationId("s1")
-                .lowVoltageLimit(0.0)
-                .highVoltageLimit(10.0)
-                .ipMin(0.0)
-                .ipMax(10.0)
-                .busbarCount(2)
-                .sectionCount(2)
-                .switchKinds(List.of(SwitchKind.BREAKER))
-                .couplingDevices(Collections.singletonList(CouplingDeviceInfos.builder().busbarSectionId1("1A").busbarSectionId2("1B").build()))
-                .properties(List.of(FreePropertyInfos.builder()
-                        .added(true)
-                        .name("newVoltageLevelProp")
-                        .value("newVoltageLevelValue")
-                        .build()))
-                .build();
-    }
-
     @Override
     protected Network createNetwork(UUID networkUuid) {
         return NetworkCreation.create(networkUuid, true);
@@ -89,22 +33,7 @@ class LineAttachToNewVoltageLevelTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LineAttachToVoltageLevelInfos.builder()
-                .stashed(false)
-                .lineToAttachToId("line3")
-                .percent(20.0)
-                .attachmentPointId("AttPointId")
-                .attachmentPointName("attPointName")
-                .attachmentPointDetailInformation(getAttachmentPoint())
-                .mayNewVoltageLevelInfos(getNewVoltageLevel())  // create another new VL
-                .existingVoltageLevelId(null)
-                .bbsOrBusId("1.A")
-                .attachmentLine(getAttachmentLine())
-                .newLine1Id("nl1")
-                .newLine1Name("NewLine1")
-                .newLine2Id("nl2")
-                .newLine2Name("NewLine2")
-                .build();
+        return EquipmentCreationInfosFactory.buildLineAttachToNewVoltageLevel();
     }
 
     @Override

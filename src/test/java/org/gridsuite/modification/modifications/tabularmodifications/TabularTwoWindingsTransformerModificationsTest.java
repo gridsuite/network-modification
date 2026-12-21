@@ -11,14 +11,12 @@ import com.powsybl.commons.report.ReportNode;
 import com.powsybl.iidm.network.Network;
 import org.gridsuite.modification.ModificationType;
 import org.gridsuite.modification.dto.*;
-import org.gridsuite.modification.dto.tabular.TabularModificationInfos;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
+import org.gridsuite.modification.modifications.utils.factories.TabularModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
-import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
@@ -38,24 +36,7 @@ class TabularTwoWindingsTransformerModificationsTest extends AbstractNetworkModi
 
     @Override
     protected ModificationInfos buildModification() {
-        List<ModificationInfos> modifications = List.of(
-                buildOneModification("trf1", 0.0),
-                buildOneModification("trf2", 1.0),
-                buildOneModification("unknownTwt", 1.0)
-        );
-        return TabularModificationInfos.builder()
-                .modificationType(ModificationType.TWO_WINDINGS_TRANSFORMER_MODIFICATION)
-                .modifications(modifications)
-                .stashed(false)
-                .date(Instant.now())
-                .build();
-    }
-
-    protected TwoWindingsTransformerModificationInfos buildOneModification(String equipmentId, Double seriesResistance) {
-        return TwoWindingsTransformerModificationInfos.builder().equipmentId(equipmentId)
-                .r(new AttributeModification<>(seriesResistance, OperationType.SET))
-                .date(Instant.now())
-                .build();
+        return TabularModificationInfosFactory.buildTabularTwoWindingsTransformerModifications();
     }
 
     @Test

@@ -64,7 +64,6 @@ import org.gridsuite.modification.modifications.tabular.TabularModification;
     @JsonSubTypes.Type(value = GeneratorCreation.class, name = "GENERATOR_CREATION"),
     @JsonSubTypes.Type(value = GeneratorModification.class, name = "GENERATOR_MODIFICATION"),
     @JsonSubTypes.Type(value = GeneratorScaling.class, name = "GENERATOR_SCALING"),
-    @JsonSubTypes.Type(value = GroovyScript.class, name = "GROOVY_SCRIPT"),
     @JsonSubTypes.Type(value = LccCreation.class, name = "LCC_CREATION"),
     @JsonSubTypes.Type(value = LccModification.class, name = "LCC_MODIFICATION"),
     @JsonSubTypes.Type(value = LineAttachToVoltageLevel.class, name = "LINE_ATTACH_TO_VOLTAGE_LEVEL"),

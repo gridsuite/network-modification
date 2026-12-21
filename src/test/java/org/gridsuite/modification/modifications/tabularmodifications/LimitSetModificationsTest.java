@@ -14,6 +14,7 @@ import org.gridsuite.modification.ModificationType;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.dto.tabular.LimitSetsTabularModificationInfos;
 import org.gridsuite.modification.modifications.AbstractNetworkModificationTest;
+import org.gridsuite.modification.modifications.utils.factories.TabularModificationInfosFactory;
 import org.gridsuite.modification.report.NetworkModificationReportResourceBundle;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Assertions;
@@ -22,7 +23,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.UUID;
@@ -43,171 +43,7 @@ class LimitSetModificationsTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return LimitSetsTabularModificationInfos.builder()
-                .modificationType(ModificationType.LINE_MODIFICATION)
-                .modifications(List.of(
-                        LineModificationInfos.builder().equipmentId("line1")
-                                .selectedOperationalLimitsGroupId1(new AttributeModification<>("", OperationType.UNSET))
-                                .operationalLimitsGroups(
-                                        List.of(
-                                                OperationalLimitsGroupModificationInfos.builder()
-                                                        .id("DEFAULT")
-                                                        .applicability(OperationalLimitsGroupInfos.Applicability.SIDE1)
-                                                        .modificationType(OperationalLimitsGroupModificationType.MODIFY)
-                                                        .temporaryLimitsModificationType(TemporaryLimitModificationType.REPLACE)
-                                                        .currentLimits(CurrentLimitsModificationInfos.builder()
-                                                                .temporaryLimits(List.of(
-                                                                        CurrentTemporaryLimitModificationInfos.builder()
-                                                                                .modificationType(TemporaryLimitModificationType.REPLACE)
-                                                                                .name(toAttributeModification("test1", OperationType.SET))
-                                                                                .acceptableDuration(toAttributeModification(2, OperationType.SET))
-                                                                                .value(toAttributeModification(10., OperationType.SET))
-                                                                                .build()
-                                                                )).build())
-                                                        .build(),
-                                                OperationalLimitsGroupModificationInfos.builder()
-                                                        .id("DEFAULT")
-                                                        .applicability(OperationalLimitsGroupInfos.Applicability.SIDE1)
-                                                        .modificationType(OperationalLimitsGroupModificationType.MODIFY)
-                                                        .temporaryLimitsModificationType(TemporaryLimitModificationType.ADD)
-                                                        .currentLimits(CurrentLimitsModificationInfos.builder()
-                                                                .temporaryLimits(List.of(
-                                                                        CurrentTemporaryLimitModificationInfos.builder()
-                                                                                .modificationType(TemporaryLimitModificationType.ADD)
-                                                                                .name(toAttributeModification("test2", OperationType.SET))
-                                                                                .acceptableDuration(toAttributeModification(1, OperationType.SET))
-                                                                                .value(toAttributeModification(10., OperationType.SET))
-                                                                                .build()
-                                                                )).build())
-                                                        .build()))
-                                .date(Instant.now())
-                                .build(),
-                        LineModificationInfos.builder()
-                                .equipmentId("line2")
-                                .selectedOperationalLimitsGroupId1(new AttributeModification<>("DEFAULT", OperationType.SET))
-                                .selectedOperationalLimitsGroupId2(new AttributeModification<>("", OperationType.UNSET))
-                                .operationalLimitsGroups(List.of(
-                                        OperationalLimitsGroupModificationInfos.builder()
-                                                .id("DEFAULT")
-                                                .applicability(OperationalLimitsGroupInfos.Applicability.SIDE1)
-                                                .modificationType(OperationalLimitsGroupModificationType.ADD)
-                                                .temporaryLimitsModificationType(TemporaryLimitModificationType.ADD)
-                                                .currentLimits(CurrentLimitsModificationInfos.builder()
-                                                        .permanentLimit(99.)
-                                                        .temporaryLimits(List.of(
-                                                                CurrentTemporaryLimitModificationInfos.builder()
-                                                                        .modificationType(TemporaryLimitModificationType.ADD)
-                                                                        .name(toAttributeModification("test1", OperationType.SET))
-                                                                        .acceptableDuration(toAttributeModification(1, OperationType.SET))
-                                                                        .value(toAttributeModification(10., OperationType.SET))
-                                                                        .build()
-                                                        )).build())
-                                                .build()))
-                                .date(Instant.now())
-                                .build(),
-                        // Should generate an warning because there's no match for this temporary limit modification
-                        LineModificationInfos.builder().equipmentId("line1").operationalLimitsGroups(List.of(OperationalLimitsGroupModificationInfos.builder()
-                                        .id("DEFAULT")
-                                        .applicability(OperationalLimitsGroupInfos.Applicability.SIDE1)
-                                        .modificationType(OperationalLimitsGroupModificationType.MODIFY)
-                                        .temporaryLimitsModificationType(TemporaryLimitModificationType.MODIFY)
-                                        .currentLimits(CurrentLimitsModificationInfos.builder()
-                                                .temporaryLimits(List.of(
-                                                        // throws a warning
-                                                        CurrentTemporaryLimitModificationInfos.builder()
-                                                                .modificationType(TemporaryLimitModificationType.MODIFY)
-                                                                .name(toAttributeModification("test0", OperationType.SET))
-                                                                .acceptableDuration(toAttributeModification(3, OperationType.SET))
-                                                                .value(toAttributeModification(10., OperationType.SET))
-                                                                .build(),
-                                                        // valid modification
-                                                        CurrentTemporaryLimitModificationInfos.builder()
-                                                                .modificationType(TemporaryLimitModificationType.MODIFY)
-                                                                .name(toAttributeModification("test1", OperationType.SET))
-                                                                .acceptableDuration(toAttributeModification(2, OperationType.SET))
-                                                                .value(toAttributeModification(50., OperationType.SET))
-                                                                .build(),
-                                                        CurrentTemporaryLimitModificationInfos.builder()
-                                                                .modificationType(TemporaryLimitModificationType.ADD)
-                                                                .name(toAttributeModification("test2_plus", OperationType.SET))
-                                                                .acceptableDuration(toAttributeModification(1, OperationType.SET))
-                                                                .value(toAttributeModification(25., OperationType.SET))
-                                                                .build(),
-                                                        CurrentTemporaryLimitModificationInfos.builder()
-                                                                .modificationType(TemporaryLimitModificationType.DELETE)
-                                                                .name(toAttributeModification("test2", OperationType.SET))
-                                                                .acceptableDuration(toAttributeModification(1, OperationType.SET))
-                                                                .value(toAttributeModification(15., OperationType.SET))
-                                                                .build()
-                                                )).build())
-                                        .build()))
-                                .date(Instant.now())
-                                .build(),
-                        //Should fail since provided operational limit group already exists on this side
-                        LineModificationInfos.builder()
-                                .equipmentId("line2")
-                                .selectedOperationalLimitsGroupId1(new AttributeModification<>("DEFAULT", OperationType.SET))
-                                .selectedOperationalLimitsGroupId2(new AttributeModification<>("DEFAULT", OperationType.SET))
-                                .operationalLimitsGroups(List.of(OperationalLimitsGroupModificationInfos.builder()
-                                        .id("DEFAULT")
-                                        .applicability(OperationalLimitsGroupInfos.Applicability.SIDE1)
-                                        .modificationType(OperationalLimitsGroupModificationType.ADD)
-                                        .temporaryLimitsModificationType(TemporaryLimitModificationType.ADD)
-                                        .build()))
-                                .date(Instant.now())
-                                .build(),
-                        //group0 already exists in network for this equipment
-                        LineModificationInfos.builder()
-                                .equipmentId("line2")
-                                .selectedOperationalLimitsGroupId2(new AttributeModification<>("group0", OperationType.SET))
-                                .operationalLimitsGroups(List.of(
-                                        OperationalLimitsGroupModificationInfos.builder()
-                                                .id("group0")
-                                                .applicability(OperationalLimitsGroupInfos.Applicability.SIDE2)
-                                                .modificationType(OperationalLimitsGroupModificationType.REPLACE)
-                                                .temporaryLimitsModificationType(TemporaryLimitModificationType.ADD)
-                                                .currentLimits(CurrentLimitsModificationInfos.builder()
-                                                        .permanentLimit(99.)
-                                                        .temporaryLimits(List.of(
-                                                                CurrentTemporaryLimitModificationInfos.builder()
-                                                                        .modificationType(TemporaryLimitModificationType.ADD)
-                                                                        .name(toAttributeModification("test1", OperationType.SET))
-                                                                        .acceptableDuration(toAttributeModification(1, OperationType.SET))
-                                                                        .value(toAttributeModification(10., OperationType.SET))
-                                                                        .build()
-                                                        )).build())
-                                                .build()))
-                                .date(Instant.now())
-                                .build(),
-                        //group0 already exists in network for this equipment, so MODIFY_OR_ADD will be a modification
-                        LineModificationInfos.builder()
-                                .equipmentId("line2")
-                                .selectedOperationalLimitsGroupId2(new AttributeModification<>("group0", OperationType.SET))
-                                .operationalLimitsGroups(List.of(
-                                        OperationalLimitsGroupModificationInfos.builder()
-                                                .id("group0")
-                                                .applicability(OperationalLimitsGroupInfos.Applicability.SIDE2)
-                                                .modificationType(OperationalLimitsGroupModificationType.MODIFY_OR_ADD)
-                                                .temporaryLimitsModificationType(TemporaryLimitModificationType.ADD)
-                                                .currentLimits(CurrentLimitsModificationInfos.builder()
-                                                        .permanentLimit(100.)
-                                                        .build())
-                                                .build()))
-                                .date(Instant.now())
-                                .build(),
-                        LineModificationInfos.builder()
-                                .equipmentId("line2")
-                                .selectedOperationalLimitsGroupId2(new AttributeModification<>("group0", OperationType.SET))
-                                .operationalLimitsGroups(List.of(
-                                        OperationalLimitsGroupModificationInfos.builder()
-                                                .id("UNKNOWN")
-                                                .applicability(OperationalLimitsGroupInfos.Applicability.SIDE2)
-                                                .build()))
-                                .date(Instant.now())
-                                .build())
-                )
-                .date(Instant.now())
-                .build();
+        return TabularModificationInfosFactory.buildLimitSetModifications();
     }
 
     @Test
