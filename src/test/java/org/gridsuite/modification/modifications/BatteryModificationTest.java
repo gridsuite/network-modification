@@ -12,6 +12,7 @@ import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.*;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentModificatonInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.CollectionUtils;
@@ -140,41 +141,7 @@ class BatteryModificationTest extends AbstractInjectionModificationTest {
 
     @Override
     protected BatteryModificationInfos buildModification() {
-        return BatteryModificationInfos.builder()
-            .stashed(false)
-            .equipmentId("v3Battery")
-            .equipmentName(new AttributeModification<>("newV1Battery", OperationType.SET))
-            .voltageLevelId(new AttributeModification<>("v2", OperationType.SET))
-            .busOrBusbarSectionId(new AttributeModification<>("1B", OperationType.SET))
-            .targetP(new AttributeModification<>(80.0, OperationType.SET))
-            .targetQ(new AttributeModification<>(40.0, OperationType.SET))
-            .minP(new AttributeModification<>(0., OperationType.SET))
-            .maxP(new AttributeModification<>(100., OperationType.SET))
-            .minQ(new AttributeModification<>(-100., OperationType.SET))
-            .maxP(new AttributeModification<>(100., OperationType.SET))
-            .reactiveCapabilityCurvePoints(List.of(
-                            new ReactiveCapabilityCurvePointsInfos(100., 100.,
-                                            0.1),
-                            new ReactiveCapabilityCurvePointsInfos(100., 100.,
-                                            150.)))
-            .droop(new AttributeModification<>(0.1f, OperationType.SET))
-            .directTransX(new AttributeModification<>(0.1, OperationType.SET))
-            .stepUpTransformerX(new AttributeModification<>(0.2, OperationType.SET))
-            .participate(new AttributeModification<>(true, OperationType.SET))
-            .reactiveCapabilityCurve(new AttributeModification<>(true, OperationType.SET))
-            .pMeasurementValue(new AttributeModification<>(MEASUREMENT_P_VALUE, OperationType.SET))
-            .pMeasurementValidity(new AttributeModification<>(MEASUREMENT_P_VALID, OperationType.SET))
-            .qMeasurementValue(new AttributeModification<>(MEASUREMENT_Q_VALUE, OperationType.SET))
-            .qMeasurementValidity(new AttributeModification<>(MEASUREMENT_Q_VALID, OperationType.SET))
-            .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-            .targetV(new AttributeModification<>(48.0, OperationType.SET))
-            .voltageRegulationOn(new AttributeModification<>(true, OperationType.SET))
-            .voltageRegulationType(
-                    new AttributeModification<>(VoltageRegulationType.DISTANT, OperationType.SET))
-            .regulatingTerminalId(new AttributeModification<>("v2load", OperationType.SET))
-            .regulatingTerminalType(new AttributeModification<>("LOAD", OperationType.SET))
-            .regulatingTerminalVlId(new AttributeModification<>("v1", OperationType.SET))
-            .build();
+        return EquipmentModificatonInfosFactory.buildBatteryModification();
     }
 
     @Override

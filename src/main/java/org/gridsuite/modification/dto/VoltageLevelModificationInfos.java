@@ -9,6 +9,7 @@ package org.gridsuite.modification.dto;
 
 import com.fasterxml.jackson.annotation.JsonTypeName;
 import com.powsybl.commons.report.ReportNode;
+import com.rte_france.powsybl.iidm.network.extensions.api.VoltageLevelInvalidity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -48,6 +49,12 @@ public class VoltageLevelModificationInfos extends BasicEquipmentModificationInf
     @Schema(description = "Busbar sections voltage measurements")
     private List<BusbarSectionVMeasurementInfos> busbarSectionVMeasurements;
 
+    @Schema(description = "Voltage level invalidity on: true to add or update the invalidity, false to remove it")
+    private AttributeModification<Boolean> invalidityOn;
+
+    @Schema(description = "Voltage level invalidity type, required when the invalidity is on")
+    private AttributeModification<VoltageLevelInvalidity.InvalidityType> invalidityType;
+
     @Override
     public AbstractModification toModification() {
         return VoltageLevelModification.builder()
@@ -60,6 +67,8 @@ public class VoltageLevelModificationInfos extends BasicEquipmentModificationInf
                 .ipMin(getIpMin())
                 .ipMax(getIpMax())
                 .busbarSectionVMeasurements(getBusbarSectionVMeasurements())
+                .invalidityOn(getInvalidityOn())
+                .invalidityType(getInvalidityType())
                 .build();
     }
 

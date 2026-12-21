@@ -12,10 +12,8 @@ import com.powsybl.iidm.network.VoltageLevel;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuit;
 import com.powsybl.iidm.network.extensions.IdentifiableShortCircuitAdder;
 import org.gridsuite.filter.utils.EquipmentType;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.VoltageLevelField;
-import org.gridsuite.modification.dto.byfilter.formula.FormulaInfos;
-import org.gridsuite.modification.modifications.data.assignment.Operator;
-import org.gridsuite.modification.modifications.data.assignment.ReferenceFieldOrValue;
+import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.modifications.utils.factories.ByFormulaModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 
 import java.util.List;
@@ -23,6 +21,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
@@ -93,94 +92,6 @@ class VoltageLevelByFormulaModificationTest extends AbstractByFormulaModificatio
     }
 
     @Override
-    protected List<FormulaInfos> getFormulaInfos() {
-        FormulaInfos formulaInfos1 = getFormulaInfo(VoltageLevelField.LOW_VOLTAGE_LIMIT.name(),
-            List.of(filter1, filter2),
-            Operator.ADDITION,
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name()).build(),
-            ReferenceFieldOrValue.builder().value(10.).build()
-        );
-
-        FormulaInfos formulaInfos2 = getFormulaInfo(VoltageLevelField.HIGH_VOLTAGE_LIMIT.name(),
-            List.of(filter3),
-            Operator.MULTIPLICATION,
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.HIGH_VOLTAGE_LIMIT.name()).build(),
-            ReferenceFieldOrValue.builder().value(2.).build()
-        );
-
-        FormulaInfos formulaInfos3 = getFormulaInfo(VoltageLevelField.NOMINAL_VOLTAGE.name(),
-            List.of(filter4),
-            Operator.PERCENTAGE,
-            ReferenceFieldOrValue.builder().value(150.).build(),
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name()).build()
-        );
-
-        FormulaInfos formulaInfos4 = getFormulaInfo(VoltageLevelField.LOW_SHORT_CIRCUIT_CURRENT_LIMIT.name(),
-            List.of(filter5),
-            Operator.DIVISION,
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_SHORT_CIRCUIT_CURRENT_LIMIT.name()).build(),
-            ReferenceFieldOrValue.builder().value(2.).build()
-        );
-
-        FormulaInfos formulaInfos5 = getFormulaInfo(VoltageLevelField.HIGH_SHORT_CIRCUIT_CURRENT_LIMIT.name(),
-            List.of(filter4, filter5),
-            Operator.SUBTRACTION,
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.HIGH_SHORT_CIRCUIT_CURRENT_LIMIT.name()).build(),
-            ReferenceFieldOrValue.builder().value(5.).build()
-        );
-
-        FormulaInfos formulaInfos6 = getFormulaInfo(VoltageLevelField.LOW_VOLTAGE_LIMIT.name(),
-            List.of(filter6),
-            Operator.ADDITION,
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name()).build(),
-            ReferenceFieldOrValue.builder().value(10.).build()
-        );
-
-        FormulaInfos formulaInfos7 = getFormulaInfo(VoltageLevelField.LOW_VOLTAGE_LIMIT.name(),
-            List.of(filter6),
-            Operator.ADDITION,
-            ReferenceFieldOrValue.builder().value(100.).build(),
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_VOLTAGE_LIMIT.name()).build()
-        );
-
-        FormulaInfos formulaInfos8 = getFormulaInfo(VoltageLevelField.LOW_VOLTAGE_LIMIT.name(),
-            List.of(filter6),
-            Operator.ADDITION,
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_SHORT_CIRCUIT_CURRENT_LIMIT.name()).build(),
-            ReferenceFieldOrValue.builder().value(100.).build()
-        );
-
-        FormulaInfos formulaInfos9 = getFormulaInfo(VoltageLevelField.LOW_VOLTAGE_LIMIT.name(),
-            List.of(filter6),
-            Operator.ADDITION,
-            ReferenceFieldOrValue.builder().value(100.).build(),
-            ReferenceFieldOrValue.builder().equipmentField(VoltageLevelField.LOW_SHORT_CIRCUIT_CURRENT_LIMIT.name()).build()
-        );
-
-        FormulaInfos formulaInfos10 = getFormulaInfo(VoltageLevelField.LOW_VOLTAGE_LIMIT.name(),
-            List.of(filter7),
-            Operator.MULTIPLICATION,
-            ReferenceFieldOrValue.builder().value(100.).build(),
-            ReferenceFieldOrValue.builder().value(1.1).build());
-
-        FormulaInfos formulaInfos11 = getFormulaInfo(VoltageLevelField.HIGH_VOLTAGE_LIMIT.name(),
-            List.of(filter7),
-            Operator.DIVISION,
-            ReferenceFieldOrValue.builder().value(1000.).build(),
-            ReferenceFieldOrValue.builder().value(3.).build());
-
-        // test error divide by 0
-        FormulaInfos formulaInfos12 = getFormulaInfo(VoltageLevelField.HIGH_VOLTAGE_LIMIT.name(),
-                List.of(filter7),
-                Operator.DIVISION,
-                ReferenceFieldOrValue.builder().value(1000.).build(),
-                ReferenceFieldOrValue.builder().value(0.).build());
-
-        return List.of(formulaInfos1, formulaInfos2, formulaInfos3, formulaInfos4, formulaInfos5,
-            formulaInfos6, formulaInfos7, formulaInfos8, formulaInfos9, formulaInfos10, formulaInfos11, formulaInfos12);
-    }
-
-    @Override
     protected IdentifiableType getIdentifiableType() {
         return IdentifiableType.VOLTAGE_LEVEL;
     }
@@ -188,6 +99,11 @@ class VoltageLevelByFormulaModificationTest extends AbstractByFormulaModificatio
     @Override
     protected EquipmentType getEquipmentType() {
         return EquipmentType.VOLTAGE_LEVEL;
+    }
+
+    @Override
+    protected ModificationInfos buildModification() {
+        return ByFormulaModificationInfosFactory.buildVoltageLevelByFormulaModificationInfos();
     }
 
     @Override

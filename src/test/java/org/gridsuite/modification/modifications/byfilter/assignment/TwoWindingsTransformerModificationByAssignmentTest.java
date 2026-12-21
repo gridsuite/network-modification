@@ -14,13 +14,14 @@ import org.gridsuite.modification.dto.ModificationByAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.assignment.IntegerAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.StringAssignmentInfos;
 import org.gridsuite.modification.dto.byfilter.equipmentfield.TwoWindingsTransformerField;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 import org.gridsuite.modification.utils.TestUtils;
 import org.junit.jupiter.api.Test;
 
 import java.util.*;
 
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.*;
 import static org.gridsuite.modification.utils.NetworkUtil.createTwoWindingsTransformer;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -53,7 +54,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
         DoubleAssignmentInfos assignmentInfos = DoubleAssignmentInfos.builder()
                 .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())
                 .value(1.)
-                .filters(List.of(filter4))
+                .filters(List.of(FILTER4))
                 .build();
 
         ModificationByAssignmentInfos modificationInfos = ModificationByAssignmentInfos.builder()
@@ -73,7 +74,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
         DoubleAssignmentInfos assignmentInfos2 = DoubleAssignmentInfos.builder()
                 .editedField(TwoWindingsTransformerField.PHASE_TAP_POSITION.name())
                 .value(1.)
-                .filters(List.of(filter1))
+                .filters(List.of(FILTER1))
                 .build();
 
         ModificationByAssignmentInfos modificationInfos2 = ModificationByAssignmentInfos.builder()
@@ -93,7 +94,7 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
     @Test
     void testPartialModificationOfTwt() {
         IntegerAssignmentInfos assignmentInfos = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter1, filter4))
+                .filters(List.of(FILTER1, FILTER4))
                 .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())
                 .value(4)
                 .build();
@@ -199,162 +200,6 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
     }
 
     @Override
-    protected List<AssignmentInfos<?>> getAssignmentInfos() {
-        DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1))
-                .editedField(TwoWindingsTransformerField.TARGET_V.name())
-                .value(2.)
-                .build();
-
-        IntegerAssignmentInfos assignmentInfos2 = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter2))
-                .editedField(TwoWindingsTransformerField.RATIO_TAP_POSITION.name())
-                .value(4)
-                .build();
-
-        IntegerAssignmentInfos assignmentInfos3 = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter2))
-                .editedField(TwoWindingsTransformerField.RATIO_LOW_TAP_POSITION.name())
-                .value(4)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos4 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1))
-                .editedField(TwoWindingsTransformerField.RATIO_TARGET_DEADBAND.name())
-                .value(5.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos5 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(TwoWindingsTransformerField.REGULATION_VALUE.name())
-                .value(2.)
-                .build();
-
-        IntegerAssignmentInfos assignmentInfos6 = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter3))
-                .editedField(TwoWindingsTransformerField.PHASE_TAP_POSITION.name())
-                .value(2)
-                .build();
-
-        IntegerAssignmentInfos assignmentInfos7 = IntegerAssignmentInfos.builder()
-                .filters(List.of(filter3))
-                .editedField(TwoWindingsTransformerField.PHASE_LOW_TAP_POSITION.name())
-                .value(2)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos8 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4))
-                .editedField(TwoWindingsTransformerField.PHASE_TARGET_DEADBAND.name())
-                .value(10.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos9 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1, filter4))
-                .editedField(TwoWindingsTransformerField.X.name())
-                .value(20.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos10 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter2, filter3))
-                .editedField(TwoWindingsTransformerField.R.name())
-                .value(2.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos11 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter4, filter2))
-                .editedField(TwoWindingsTransformerField.G.name())
-                .value(25.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos12 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1, filter3))
-                .editedField(TwoWindingsTransformerField.B.name())
-                .value(2.5)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos13 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter2))
-                .editedField(TwoWindingsTransformerField.RATED_U1.name())
-                .value(15.)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos14 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter3, filter2))
-                .editedField(TwoWindingsTransformerField.RATED_U2.name())
-                .value(0.5)
-                .build();
-
-        DoubleAssignmentInfos assignmentInfos15 = DoubleAssignmentInfos.builder()
-                .filters(List.of(filter1, filter2))
-                .editedField(TwoWindingsTransformerField.RATED_S.name())
-                .value(2.)
-                .build();
-
-        StringAssignmentInfos assignmentInfos16 = StringAssignmentInfos.builder()
-            .filters(List.of(filter1))
-            .editedField(TwoWindingsTransformerField.SELECTED_OPERATIONAL_LIMITS_GROUP_ID1.name())
-            .value("group1")
-            .build();
-
-        StringAssignmentInfos assignmentInfos17 = StringAssignmentInfos.builder()
-            .filters(List.of(filter2))
-            .editedField(TwoWindingsTransformerField.SELECTED_OPERATIONAL_LIMITS_GROUP_ID2.name())
-            .value("group2")
-            .build();
-
-        StringAssignmentInfos assignmentInfos18 = StringAssignmentInfos.builder()
-            .filters(List.of(filter3))
-            .editedField(TwoWindingsTransformerField.SELECTED_OPERATIONAL_LIMITS_GROUP_ID1.name())
-            .value(null)
-            .build();
-
-        StringAssignmentInfos assignmentInfos19 = StringAssignmentInfos.builder()
-            .filters(List.of(filter3))
-            .editedField(TwoWindingsTransformerField.SELECTED_OPERATIONAL_LIMITS_GROUP_ID2.name())
-            .value("")
-            .build();
-
-        // High tap position is always equals to lowTapPosition + steps.size() - 1 and its modification is ignored
-        IntegerAssignmentInfos assignmentInfos20 = IntegerAssignmentInfos.builder()
-            .filters(List.of(filter1))
-            .editedField(TwoWindingsTransformerField.RATIO_HIGH_TAP_POSITION.name())
-            .value(10)
-            .build();
-
-        // High tap position is always equals to lowTapPosition + steps.size() - 1 and its modification is ignored
-        IntegerAssignmentInfos assignmentInfos21 = IntegerAssignmentInfos.builder()
-            .filters(List.of(filter3))
-            .editedField(TwoWindingsTransformerField.PHASE_HIGH_TAP_POSITION.name())
-            .value(10)
-            .build();
-
-        List<AssignmentInfos<?>> infosList = super.getAssignmentInfos();
-        infosList.addAll(List.of(assignmentInfos1,
-                assignmentInfos2,
-                assignmentInfos3,
-                assignmentInfos4,
-                assignmentInfos5,
-                assignmentInfos6,
-                assignmentInfos7,
-                assignmentInfos8,
-                assignmentInfos9,
-                assignmentInfos10,
-                assignmentInfos11,
-                assignmentInfos12,
-                assignmentInfos13,
-                assignmentInfos14,
-                assignmentInfos15,
-                assignmentInfos16,
-                assignmentInfos17,
-                assignmentInfos18,
-                assignmentInfos19,
-                assignmentInfos20,
-                assignmentInfos21));
-
-        return infosList;
-    }
-
-    @Override
     protected IdentifiableType getIdentifiableType() {
         return IdentifiableType.TWO_WINDINGS_TRANSFORMER;
     }
@@ -362,6 +207,11 @@ class TwoWindingsTransformerModificationByAssignmentTest extends AbstractModific
     @Override
     protected EquipmentType getEquipmentType() {
         return EquipmentType.TWO_WINDINGS_TRANSFORMER;
+    }
+
+    @Override
+    protected List<AssignmentInfos<?>> getAssignmentInfos() {
+        return ByAssignmentModificationInfosFactory.buildTwoWindingsTransformerModificationByAssignmentInfos();
     }
 
     @Override

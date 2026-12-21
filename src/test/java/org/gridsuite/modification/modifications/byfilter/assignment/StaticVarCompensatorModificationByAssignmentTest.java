@@ -12,9 +12,7 @@ import com.powsybl.iidm.network.extensions.Measurement;
 import com.powsybl.iidm.network.extensions.Measurements;
 import org.gridsuite.filter.utils.EquipmentType;
 import org.gridsuite.modification.dto.byfilter.assignment.AssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.BooleanAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.assignment.DoubleAssignmentInfos;
-import org.gridsuite.modification.dto.byfilter.equipmentfield.StaticVarCompensatorField;
+import org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory;
 
 import java.util.List;
 import java.util.Map;
@@ -22,6 +20,9 @@ import java.util.Set;
 import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory.NEW_POWER_MEASUREMENT_VALIDITY;
+import static org.gridsuite.modification.modifications.utils.factories.ByAssignmentModificationInfosFactory.NEW_POWER_MEASUREMENT_VALUE;
+import static org.gridsuite.modification.modifications.utils.factories.FactoriesConstants.FILTER_ID_1;
 import static org.gridsuite.modification.utils.MeasurementUtils.getExistingMeasurement;
 import static org.gridsuite.modification.utils.NetworkUtil.createStaticVarCompensator;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -32,8 +33,7 @@ import static org.junit.jupiter.api.Assertions.assertNotNull;
 class StaticVarCompensatorModificationByAssignmentTest extends AbstractModificationByAssignmentTest {
     private static final String SVC_ID_1 = "svc1";
     private static final String SVC_ID_2 = "svc2";
-    private static final Double NEW_POWER_MEASUREMENT_VALUE = 25.;
-    private static final boolean NEW_POWER_MEASUREMENT_VALIDITY = false;
+
     private static final Map<UUID, Set<String>> FILTER_MAPPING = Map.of(
             FILTER_ID_1, Set.of(SVC_ID_1, SVC_ID_2)
     );
@@ -51,22 +51,7 @@ class StaticVarCompensatorModificationByAssignmentTest extends AbstractModificat
 
     @Override
     protected List<AssignmentInfos<?>> getAssignmentInfos() {
-        DoubleAssignmentInfos assignmentInfos1 = DoubleAssignmentInfos.builder()
-                .editedField(StaticVarCompensatorField.REACTIVE_POWER_MEASUREMENT_VALUE.name())
-                .value(NEW_POWER_MEASUREMENT_VALUE)
-                .filters(List.of(filter1))
-                .build();
-
-        BooleanAssignmentInfos assignmentInfos2 = BooleanAssignmentInfos.builder()
-                .editedField(StaticVarCompensatorField.REACTIVE_POWER_MEASUREMENT_VALIDITY.name())
-                .value(NEW_POWER_MEASUREMENT_VALIDITY)
-                .filters(List.of(filter1))
-                .build();
-
-        List<AssignmentInfos<?>> infosList = super.getAssignmentInfos();
-        infosList.addAll(List.of(assignmentInfos1, assignmentInfos2));
-
-        return infosList;
+        return ByAssignmentModificationInfosFactory.buildStaticVarCompensatorModificationByAssignmentInfos();
     }
 
     @Override

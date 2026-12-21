@@ -12,14 +12,12 @@ import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.extensions.ActivePowerControl;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
 import org.gridsuite.modification.dto.BatteryCreationInfos;
-import org.gridsuite.modification.dto.FreePropertyInfos;
 import org.gridsuite.modification.dto.ModificationInfos;
-import org.gridsuite.modification.dto.ReactiveCapabilityCurvePointsInfos;
 import org.gridsuite.modification.error.NetworkModificationException;
+import org.gridsuite.modification.modifications.utils.factories.EquipmentCreationInfosFactory;
 import org.gridsuite.modification.utils.NetworkCreation;
 import org.junit.jupiter.api.Test;
 
-import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -65,34 +63,7 @@ class BatteryCreationInBusBreakerTest extends AbstractNetworkModificationTest {
 
     @Override
     protected ModificationInfos buildModification() {
-        return BatteryCreationInfos.builder()
-                .stashed(false)
-                .equipmentId("idBattery2")
-                .equipmentName("nameBattery2")
-                .voltageLevelId("v1")
-                .busOrBusbarSectionId("bus1")
-                .minP(100.0)
-                .maxP(600.0)
-                .targetP(400.)
-                .targetQ(50.)
-                .minQ(20.0)
-                .maxQ(25.0)
-                .droop(5f)
-                .voltageRegulationOn(true)
-                .targetV(225.)
-                .regulatingTerminalId("idGenerator1")
-                .regulatingTerminalType("GENERATOR")
-                .regulatingTerminalVlId("v1")
-                .stepUpTransformerX(60.0)
-                .directTransX(61.0)
-                .participate(true)
-                .reactiveCapabilityCurve(true)
-                .reactiveCapabilityCurvePoints(Arrays.asList(new ReactiveCapabilityCurvePointsInfos(2.0, 3.0, 3.1),
-                        new ReactiveCapabilityCurvePointsInfos(5.6, 9.8, 10.8)))
-                .connectionName("top")
-                .connectionDirection(ConnectablePosition.Direction.TOP)
-                .properties(List.of(FreePropertyInfos.builder().name(PROPERTY_NAME).value(PROPERTY_VALUE).build()))
-                .build();
+        return EquipmentCreationInfosFactory.buildBatteryCreationInBusBreaker();
     }
 
     @Override
@@ -174,9 +145,9 @@ class BatteryCreationInBusBreakerTest extends AbstractNetworkModificationTest {
         batteryCreationInfos.setReactiveCapabilityCurvePoints(null);
 
         AbstractModification modification = batteryCreationInfos.toModification();
-        assertDoesNotThrow(() -> modification.check(getNetwork()));
-        assertDoesNotThrow(() -> modification.apply(getNetwork()));
-        assertNotNull(getNetwork().getBattery("idBatteryNullPoints"));
+        Network network = getNetwork();
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
+        assertEquals("An error occurred while creating the battery : Battery 'idBatteryNullPoints' : reactive capability curve points are not set", exception.getMessage());
     }
 
     @Test
@@ -187,9 +158,9 @@ class BatteryCreationInBusBreakerTest extends AbstractNetworkModificationTest {
         batteryCreationInfos.setReactiveCapabilityCurvePoints(List.of());
 
         AbstractModification modification = batteryCreationInfos.toModification();
-        assertDoesNotThrow(() -> modification.check(getNetwork()));
-        assertDoesNotThrow(() -> modification.apply(getNetwork()));
-        assertNotNull(getNetwork().getBattery("idBatteryEmptyPoints"));
+        Network network = getNetwork();
+        NetworkModificationException exception = assertThrows(NetworkModificationException.class, () -> modification.check(network));
+        assertEquals("An error occurred while creating the battery : Battery 'idBatteryEmptyPoints' : reactive capability curve points are not set", exception.getMessage());
     }
 
     @Override
