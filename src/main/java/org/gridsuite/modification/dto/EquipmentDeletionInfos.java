@@ -19,6 +19,8 @@ import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.modifications.AbstractModification;
 import org.gridsuite.modification.modifications.EquipmentDeletion;
 
+import java.util.Set;
+
 /**
  * @author Franck Lecuyer <franck.lecuyer at rte-france.com>
  */
@@ -53,5 +55,15 @@ public class EquipmentDeletionInfos extends EquipmentModificationInfos {
                 .withMessageTemplate("network.modification.equipmentDeletion")
                 .withUntypedValue("equipmentId", this.getEquipmentId())
                 .add();
+    }
+
+    @Override
+    protected IdentifiableType getTargetedEquipmentType() {
+        return equipmentType;
+    }
+
+    @Override
+    protected Set<String> getModifiedAttributes() {
+        return Set.of();
     }
 }

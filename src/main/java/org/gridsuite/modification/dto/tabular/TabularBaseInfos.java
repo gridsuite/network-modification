@@ -15,8 +15,10 @@ import lombok.NonNull;
 import lombok.experimental.SuperBuilder;
 import org.gridsuite.modification.ModificationType;
 import org.gridsuite.modification.dto.ModificationInfos;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.List;
+import java.util.stream.Stream;
 
 /**
  * @author David Braquart <david.braquart_externe at rte-france.com>
@@ -55,5 +57,10 @@ public class TabularBaseInfos extends ModificationInfos {
             case SUBSTATION_MODIFICATION -> getModifications().size() > 1 ? "substations" : "substation";
             default -> "equipments of unknown type";
         };
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return ModificationTarget.of(modifications);
     }
 }

@@ -18,6 +18,8 @@ import org.gridsuite.modification.context.ModificationContext;
 import org.gridsuite.modification.dto.byfilter.formula.FormulaInfos;
 import org.gridsuite.modification.modifications.byfilter.ByFormulaModification;
 import org.gridsuite.modification.modifications.data.assignment.FormulaAssignmentData;
+import org.gridsuite.modification.search.AttributeNames;
+import org.gridsuite.modification.search.ModificationTarget;
 
 import java.util.HashMap;
 import java.util.List;
@@ -77,5 +79,13 @@ public class ByFormulaModificationInfos extends ModificationInfos {
         Map<String, String> mapMessageValues = new HashMap<>();
         mapMessageValues.put("equipmentType", getIdentifiableType().name());
         return mapMessageValues;
+    }
+
+    @Override
+    public Stream<ModificationTarget> getTargetsStream() {
+        return Stream.ofNullable(formulaInfosList)
+            .flatMap(List::stream)
+            .flatMap(formulaInfos -> ModificationTarget.filters(formulaInfos.getFilters(), identifiableType,
+                AttributeNames.ofEditedField(identifiableType, formulaInfos.getEditedField())));
     }
 }
