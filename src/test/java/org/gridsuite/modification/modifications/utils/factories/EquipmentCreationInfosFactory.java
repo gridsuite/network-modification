@@ -8,6 +8,7 @@ package org.gridsuite.modification.modifications.utils.factories;
 
 import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
+import com.powsybl.iidm.network.regulation.RegulationMode;
 import org.gridsuite.modification.dto.*;
 import org.gridsuite.modification.dto.OperationalLimitsGroupInfos.Applicability;
 import org.gridsuite.modification.utils.ModificationCreation;
@@ -641,7 +642,7 @@ public final class EquipmentCreationInfosFactory {
                 .minSusceptance(null)
                 .maxQAtNominalV(224.0)
                 .minQAtNominalV(200.0)
-                .regulationMode(StaticVarCompensator.RegulationMode.VOLTAGE)
+                .regulationMode(RegulationMode.VOLTAGE)
                 .voltageSetpoint(120.0)
                 .reactivePowerSetpoint(300.0)
                 .voltageRegulationType(VoltageRegulationType.DISTANT)
@@ -672,7 +673,7 @@ public final class EquipmentCreationInfosFactory {
                 .minSusceptance(200.0)
                 .maxQAtNominalV(null)
                 .minQAtNominalV(null)
-                .regulationMode(StaticVarCompensator.RegulationMode.VOLTAGE)
+                .regulationMode(RegulationMode.VOLTAGE)
                 .voltageSetpoint(120.0)
                 .reactivePowerSetpoint(300.0)
                 .voltageRegulationType(VoltageRegulationType.LOCAL)

@@ -8,6 +8,7 @@ package org.gridsuite.modification.modifications.utils.factories;
 
 import com.powsybl.iidm.network.*;
 import com.powsybl.iidm.network.extensions.ConnectablePosition;
+import com.powsybl.iidm.network.regulation.RegulationMode;
 import org.gridsuite.modification.dto.*;
 
 import java.time.Instant;
@@ -251,7 +252,7 @@ public final class EquipmentModificatonInfosFactory {
                 .equipmentName(new AttributeModification<>("newName", OperationType.SET))
                 .minSusceptance(new AttributeModification<>(1., OperationType.SET))
                 .maxSusceptance(new AttributeModification<>(40., OperationType.SET))
-                .regulationMode(new AttributeModification<>(StaticVarCompensator.RegulationMode.REACTIVE_POWER, OperationType.SET))
+                .regulationMode(new AttributeModification<>(RegulationMode.REACTIVE_POWER, OperationType.SET))
                 .regulating(new AttributeModification<>(true, OperationType.SET))
                 .voltageSetpoint(new AttributeModification<>(390., OperationType.SET))
                 .reactivePowerSetpoint(new AttributeModification<>(50., OperationType.SET))
