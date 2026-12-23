@@ -50,7 +50,7 @@
         <gridsuite-filter.version>2.0.0</gridsuite-filter.version>
         <!-- FIXME: to be removed at next gridsuite-dependencies upgrade  -->
         <gridsuite-powsybl-extras.version>0.1.0</gridsuite-powsybl-extras.version>
-        <swagger-annotations.version>2.2.36</swagger-annotations.version>
+        <swagger-annotations.version>2.2.47</swagger-annotations.version>
         <sonar.organization>gridsuite</sonar.organization>
         <sonar.projectKey>org.gridsuite:network-modification</sonar.projectKey>
     </properties>
