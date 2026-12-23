@@ -7,7 +7,9 @@
 package org.gridsuite.modification.modifications;
 
 import com.powsybl.commons.report.PowsyblCoreReportResourceBundle;
+import com.powsybl.commons.report.ReportConstants;
 import com.powsybl.commons.report.ReportNode;
+import com.powsybl.commons.report.TypedValue;
 import com.powsybl.iidm.network.Network;
 import com.powsybl.iidm.network.StaticVarCompensator;
 import com.powsybl.iidm.network.extensions.StandbyAutomaton;
@@ -201,26 +203,34 @@ class StaticVarCompensatorModificationTest extends AbstractInjectionModification
 
     @Test
     void testAddStandbyAutomatonWithMissingFields() {
-        assertCheckFails(completeStandbyAutomaton().highVoltageThreshold(null).build(),
-                "Empty mandatory fields for automaton creation : no automaton created (High voltage threshold)");
-        assertCheckFails(completeStandbyAutomaton().b0(null).build(),
-                "Empty mandatory fields for automaton creation : no automaton created (Fixed part of susceptance)");
-        assertCheckFails(completeStandbyAutomaton().standby(null).build(),
-                "Empty mandatory fields for automaton creation : no automaton created (Standby)");
-        assertCheckFails(builder().standbyAutomatonOn(new AttributeModification<>(true, OperationType.SET)).build(),
-                "Empty mandatory fields for automaton creation : no automaton created (Standby, Fixed part of susceptance, "
-                        + "Low voltage set point, High voltage set point, Low voltage threshold, High voltage threshold)");
+        assertStandbyAutomatonNotCreated(completeStandbyAutomaton().highVoltageThreshold(null).build(),
+                "High voltage threshold");
+        assertStandbyAutomatonNotCreated(completeStandbyAutomaton().b0(null).build(),
+                "Fixed part of susceptance");
+        assertStandbyAutomatonNotCreated(completeStandbyAutomaton().standby(null).build(),
+                "Standby");
+        assertStandbyAutomatonNotCreated(builder().standbyAutomatonOn(new AttributeModification<>(true, OperationType.SET)).build(),
+                "Standby, Fixed part of susceptance, Low voltage set point, High voltage set point, Low voltage threshold, High voltage threshold");
     }
 
     @Test
     void testModifyStandbyAutomatonFieldsWithoutExtension() {
-        assertCheckFails(builder().lowVoltageSetpoint(set(370.)).build(),
-                "Empty mandatory fields for automaton creation : no automaton created (Standby, Fixed part of susceptance, "
-                        + "High voltage set point, Low voltage threshold, High voltage threshold)");
-        assertCheckFails(builder().standbyAutomatonOn(new AttributeModification<>(true, OperationType.SET)).lowVoltageSetpoint(set(370.)).build(),
-                "Empty mandatory fields for automaton creation : no automaton created (Standby, Fixed part of susceptance, "
-                        + "High voltage set point, Low voltage threshold, High voltage threshold)");
+        assertStandbyAutomatonNotCreated(builder().lowVoltageSetpoint(set(370.)).build(),
+                "Standby, Fixed part of susceptance, High voltage set point, Low voltage threshold, High voltage threshold");
+        assertStandbyAutomatonNotCreated(builder().standbyAutomatonOn(new AttributeModification<>(true, OperationType.SET)).lowVoltageSetpoint(set(370.)).build(),
+                "Standby, Fixed part of susceptance, High voltage set point, Low voltage threshold, High voltage threshold");
+    }
+
+    @Test
+    void testAddStandbyAutomatonWithMissingFieldsAfterRemoval() {
+        addStandbyAutomatonExtension(false);
+        builder().standbyAutomatonOn(new AttributeModification<>(false, OperationType.SET))
+                .build().toModification().apply(getNetwork());
         assertNull(getSvc().getExtension(StandbyAutomaton.class));
+
+        assertStandbyAutomatonNotCreated(builder().standbyAutomatonOn(new AttributeModification<>(true, OperationType.SET))
+                        .highVoltageThreshold(set(400.)).build(),
+                "Standby, Fixed part of susceptance, Low voltage set point, High voltage set point, Low voltage threshold");
     }
 
     @Test
@@ -461,6 +471,36 @@ class StaticVarCompensatorModificationTest extends AbstractInjectionModification
 
     private static AttributeModification<Double> unset() {
         return new AttributeModification<>(null, OperationType.UNSET);
+    }
+
+    private void assertStandbyAutomatonNotCreated(StaticVarCompensatorModificationInfos infos, String expectedMissingFields) {
+        infos.setEquipmentName(new AttributeModification<>("newName", OperationType.SET));
+        AbstractModification modification = infos.toModification();
+        assertDoesNotThrow(() -> modification.check(getNetwork()));
+        ReportNode rootReportNode = ReportNode.newRootReportNode()
+                .withResourceBundles(NetworkModificationReportResourceBundle.BASE_NAME, PowsyblCoreReportResourceBundle.BASE_NAME)
+                .withMessageTemplate("test")
+                .build();
+        modification.apply(getNetwork(), infos.createSubReportNode(rootReportNode));
+
+        // no automaton is created, but the rest of the modification is applied
+        assertNull(getSvc().getExtension(StandbyAutomaton.class));
+        assertEquals("newName", getSvc().getOptionalName().orElseThrow());
+
+        ReportNode errorReport = null;
+        for (ReportNode child : rootReportNode.getChildren().getFirst().getChildren()) {
+            if ("network.modification.StandbyAutomatonModification".equals(child.getMessageKey())) {
+                for (ReportNode automatonChild : child.getChildren()) {
+                    if ("network.modification.StandbyAutomatonCreationMissingFields".equals(automatonChild.getMessageKey())) {
+                        errorReport = automatonChild;
+                    }
+                }
+            }
+        }
+        assertNotNull(errorReport);
+        assertEquals(TypedValue.ERROR_SEVERITY, errorReport.getValue(ReportConstants.SEVERITY_KEY).orElseThrow());
+        assertEquals("Empty mandatory fields for automaton creation : no automaton created (" + expectedMissingFields + ")",
+                errorReport.getMessage());
     }
 
     private void assertCheckFails(StaticVarCompensatorModificationInfos infos, String expectedMessagePart) {
